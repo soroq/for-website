@@ -1,13 +1,17 @@
-import type { ComponentType } from "react";
+import { lazy, type ComponentType } from "react";
 
 import { OperatorConsolePage } from "@/console/OperatorConsolePage";
-import { MarketingHome, ProductPageRoute } from "@/marketing/components";
+import { ProductPageRoute } from "@/marketing/components";
 import { productPages } from "@/marketing/data";
 import {
   isOperatorRoute,
   normalizePath,
   type ProductPageConfig,
 } from "@/shared/pageTypes";
+
+// Lazy so the landing page's own stylesheet (Geist, its theme tokens) only loads on the marketing home,
+// never on the console or docs hosts, which share this entry.
+export const LandingPage = lazy(() => import("@/landing/LandingPage"));
 
 export type Surface = "marketing" | "docs" | "console";
 
@@ -26,7 +30,7 @@ export type RouteEntry = {
 // resolve. The clean URL for each docs page drops `.html` (vercel.json rewrites
 // `/getting-started` -> `/getting-started.html`, etc.).
 export const routes: RouteEntry[] = [
-  { path: "/", htmlEntry: "index.html", surface: "marketing", component: MarketingHome },
+  { path: "/", htmlEntry: "index.html", surface: "marketing", component: LandingPage },
   { path: "/quickstart.html", htmlEntry: "quickstart.html", surface: "marketing", component: ProductPageRoute },
   { path: "/control-plane.html", htmlEntry: "control-plane.html", surface: "marketing", component: ProductPageRoute },
   { path: "/compatibility.html", htmlEntry: "compatibility.html", surface: "marketing", component: ProductPageRoute },

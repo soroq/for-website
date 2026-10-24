@@ -9,7 +9,7 @@ function Frame({ children }: { children: ReactNode }) {
   return (
     <main className="operator-backdrop grid min-h-screen place-items-center overflow-x-hidden px-4 py-10 text-[#111111]">
       <section className="operator-panel w-full max-w-md p-6 sm:p-8">
-        <a href="/" className="focus-ring inline-flex items-center gap-3" aria-label="Back to soroq.dev home">
+        <a href="https://soroq.dev/" className="focus-ring inline-flex items-center gap-3" aria-label="Back to soroq.dev home">
           <SoroqMark className="size-9" />
           <span>
             <span className="block text-sm font-semibold tracking-tight">Soroq</span>
