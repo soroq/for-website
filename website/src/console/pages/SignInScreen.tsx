@@ -42,12 +42,6 @@ export function SignInScreen({ auth }: { auth: OperatorAuth }) {
         See how your updates are doing on real devices, find the one that broke something, and roll it back.
       </p>
 
-      {auth.cliLoginPending ? (
-        <div className="mt-4">
-          <StateNotice tone="warning" message="CLI login in progress. Sign in here to return the session to your terminal." />
-        </div>
-      ) : null}
-
       <Button
         type="button"
         className="focus-ring mt-6 h-10 w-full bg-black px-5 text-white hover:bg-[#2b2b2d]"

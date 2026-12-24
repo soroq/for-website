@@ -4,6 +4,8 @@
 // This intentionally does NOT import App.tsx (184k operator surface) so it cannot
 // regress the operator page.
 
+import { FIREBASE_SCRIPTS } from "@/shared/firebaseScripts";
+
 export type FirebaseNamespace = any;
 
 export type FirebaseAuthUser = {
@@ -24,14 +26,9 @@ declare global {
   }
 }
 
-const firebaseCompatScripts = [
-  "https://www.gstatic.com/firebasejs/10.12.4/firebase-app-compat.js",
-  "https://www.gstatic.com/firebasejs/10.12.4/firebase-auth-compat.js",
-] as const;
-
 const scriptLoads = new Map<string, Promise<void>>();
 
-function loadScript(src: string): Promise<void> {
+function loadScript({ src, integrity }: { src: string; integrity: string }): Promise<void> {
   const existing = scriptLoads.get(src);
   if (existing) {
     return existing;
@@ -46,6 +43,8 @@ function loadScript(src: string): Promise<void> {
     }
 
     const script = current || document.createElement("script");
+    script.integrity = integrity;
+    script.crossOrigin = "anonymous";
     script.src = src;
     script.async = true;
     script.onload = () => {
@@ -64,8 +63,8 @@ function loadScript(src: string): Promise<void> {
 }
 
 async function loadFirebaseCompat(): Promise<FirebaseNamespace> {
-  for (const src of firebaseCompatScripts) {
-    await loadScript(src);
+  for (const script of FIREBASE_SCRIPTS) {
+    await loadScript(script);
   }
 
   if (!window.firebase) {

@@ -138,14 +138,13 @@ describe("route", () => {
     expect(parseRoute("?tab=nonsense")).toEqual(HOME_ROUTE);
   });
 
-  it("writes only what it owns and keeps the CLI login handshake", () => {
+  it("writes only what it owns and keeps what it does not own", () => {
     const search = routeToSearch(
       { tab: "releases", appId: "app", releaseId: "a-43", patchId: "" },
-      "?cli_login_callback=x&cli_login_state=y&patch=old&channel=beta",
+      "?utm_source=x&patch=old&channel=beta",
     );
     const params = new URLSearchParams(search);
-    expect(params.get("cli_login_callback")).toBe("x");
-    expect(params.get("cli_login_state")).toBe("y");
+    expect(params.get("utm_source")).toBe("x");
     expect(params.get("patch")).toBeNull();
     expect(params.get("channel")).toBeNull();
     expect(parseRoute(search)).toEqual({ tab: "releases", appId: "app", releaseId: "a-43", patchId: "" });
