@@ -1,9 +1,8 @@
 // THE OPERATOR'S SESSION.
 //
 // Firebase signs the operator in (Google); the hosted proxy's /me then says whether that account is an
-// enabled operator. The console is "signed in" only once both have answered. When the page was opened by
-// `soroq login` (cli_login_callback + cli_login_state in the URL), the session is also handed to the CLI's
-// loopback listener, exactly once.
+// enabled operator. The console is "signed in" only once both have answered. The session never leaves this
+// page: `soroq login` has its own page (/cli/login), which hands the CLI a one-time code after a click.
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type {
@@ -13,6 +12,7 @@ import type {
   FirebaseNamespace,
   OperatorProfile,
 } from "@/operator/types";
+import { FIREBASE_SCRIPTS } from "@/shared/firebaseScripts";
 import { createOperatorApi, errorMessage, fetchFirebaseConfig } from "./api";
 import { idleState } from "./useResource";
 
@@ -22,14 +22,9 @@ declare global {
   }
 }
 
-const FIREBASE_SCRIPTS = [
-  "https://www.gstatic.com/firebasejs/10.12.4/firebase-app-compat.js",
-  "https://www.gstatic.com/firebasejs/10.12.4/firebase-auth-compat.js",
-] as const;
-
 const scriptLoads = new Map<string, Promise<void>>();
 
-function loadScript(src: string): Promise<void> {
+function loadScript({ src, integrity }: { src: string; integrity: string }): Promise<void> {
   const existing = scriptLoads.get(src);
   if (existing) return existing;
   const promise = new Promise<void>((resolve, reject) => {
@@ -39,6 +34,8 @@ function loadScript(src: string): Promise<void> {
       return;
     }
     const script = current || document.createElement("script");
+    script.integrity = integrity;
+    script.crossOrigin = "anonymous";
     script.src = src;
     script.async = true;
     script.onload = () => {
@@ -53,42 +50,9 @@ function loadScript(src: string): Promise<void> {
 }
 
 async function loadFirebase(): Promise<FirebaseNamespace> {
-  for (const src of FIREBASE_SCRIPTS) await loadScript(src);
+  for (const script of FIREBASE_SCRIPTS) await loadScript(script);
   if (!window.firebase) throw new Error("Firebase browser SDK did not initialize.");
   return window.firebase;
-}
-
-function readCliLogin() {
-  const params = new URLSearchParams(window.location.search);
-  return { callback: params.get("cli_login_callback") || "", state: params.get("cli_login_state") || "" };
-}
-
-async function deliverCliLogin(user: FirebaseAuthUser, token: string, config: FirebaseConfigResponse) {
-  const { callback, state } = readCliLogin();
-  if (!callback || !state) return;
-  const url = new URL(callback);
-  if (url.protocol !== "http:" || !["127.0.0.1", "localhost"].includes(url.hostname)) {
-    throw new Error("CLI login callback must target local loopback HTTP.");
-  }
-  const response = await fetch(url.toString(), {
-    method: "POST",
-    mode: "cors",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({
-      state,
-      idToken: token,
-      refreshToken: user.refreshToken || "",
-      email: user.email || "",
-      apiKey: config.firebase.apiKey || "",
-      projectId: config.firebase.projectId || "",
-    }),
-  });
-  if (!response.ok) throw new Error(`CLI login callback returned HTTP ${response.status}.`);
-  const params = new URLSearchParams(window.location.search);
-  params.delete("cli_login_callback");
-  params.delete("cli_login_state");
-  const rest = params.toString();
-  window.history.replaceState(null, "", `${window.location.pathname}${rest ? `?${rest}` : ""}`);
 }
 
 export function useOperatorAuth() {
@@ -100,11 +64,6 @@ export function useOperatorAuth() {
   // sign-in screen flash before their session is restored.
   const [resolved, setResolved] = useState(false);
   const userRef = useRef<FirebaseAuthUser | null>(null);
-  const cliDelivered = useRef(false);
-  const [cliLoginPending] = useState(() => {
-    const { callback, state } = readCliLogin();
-    return Boolean(callback && state);
-  });
 
   const getToken = useCallback(async () => (userRef.current ? userRef.current.getIdToken() : null), []);
   const api = useMemo(() => createOperatorApi(getToken), [getToken]);
@@ -154,10 +113,6 @@ export function useOperatorAuth() {
             const me = await api.me(token);
             if (cancelled) return;
             setProfile({ status: "ready", data: me, error: null, receivedAt: new Date().toISOString() });
-            if (!cliDelivered.current) {
-              cliDelivered.current = true;
-              await deliverCliLogin(next, token, firebaseConfig);
-            }
           } catch (error) {
             if (!cancelled) setProfile({ status: "error", data: null, error: errorMessage(error) });
           }
@@ -233,7 +188,6 @@ export function useOperatorAuth() {
     configProblem,
     localPreview,
     authError: authError || profile.error || "",
-    cliLoginPending,
     signIn,
     signOut,
   };

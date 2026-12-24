@@ -1,6 +1,7 @@
 const { methodNotAllowed, notConfigured, json } = require("../_lib/http");
 const { getFirebaseAdminApp } = require("../_lib/firebase-admin");
 const { forwardJSON } = require("../_lib/control-plane");
+const { IdentityError, googleIdentity } = require("../_lib/identity");
 
 // Reads a JSON body whether Vercel already parsed it (object / string) or it
 // arrives as a raw stream. Never throws on malformed input — returns {} so the
@@ -53,12 +54,12 @@ module.exports = async function handler(req, res) {
   let email;
   try {
     const decoded = await getFirebaseAdminApp().auth().verifyIdToken(idToken);
-    email = (decoded.email || "").trim().toLowerCase();
-    if (!email) {
-      json(res, 401, { error: "Signed-in account has no verified email." });
+    email = googleIdentity(decoded).email;
+  } catch (error) {
+    if (error instanceof IdentityError) {
+      json(res, 403, { error: error.message });
       return;
     }
-  } catch (error) {
     json(res, 401, {
       error: "Sign-in verification failed.",
       detail: error.message,

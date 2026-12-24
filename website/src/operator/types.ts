@@ -16,7 +16,6 @@ export type FirebaseAuthUser = {
   email?: string | null;
   displayName?: string | null;
   photoURL?: string | null;
-  refreshToken?: string | null;
   getIdToken: () => Promise<string>;
 };
 

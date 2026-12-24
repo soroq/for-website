@@ -1,6 +1,7 @@
 const { csv } = require("./env");
 const { json } = require("./http");
 const { getFirebaseAdminApp } = require("./firebase-admin");
+const { googleIdentity } = require("./identity");
 
 function readBearerToken(req) {
   const header = req.headers.authorization || "";
@@ -28,11 +29,11 @@ async function requireOperator(req, res) {
     return null;
   }
 
-  const email = (decoded.email || "").trim().toLowerCase();
-  if (!email || decoded.email_verified === false) {
-    json(res, 403, {
-      error: "The signed-in Firebase account is not an eligible operator.",
-    });
+  let email;
+  try {
+    email = googleIdentity(decoded).email;
+  } catch (error) {
+    json(res, 403, { error: error.message });
     return null;
   }
 

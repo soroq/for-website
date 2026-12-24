@@ -95,7 +95,9 @@ async function forwardRaw(res, path, options = {}) {
     ...(options.contentType ? { "Content-Type": options.contentType } : {}),
     ...(options.range ? { Range: options.range } : {}),
   };
-  const operatorToken = controlPlaneOperatorToken();
+  // Without a signed-in operator the request goes out with no credential of ours: the control plane reads
+  // the site's token plus a missing email as the site itself.
+  const operatorToken = options.operator ? controlPlaneOperatorToken() : "";
   if (operatorToken) {
     headers.Authorization = `Bearer ${operatorToken}`;
   }
