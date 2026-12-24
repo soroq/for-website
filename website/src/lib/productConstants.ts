@@ -8,6 +8,8 @@ export const PRODUCT = {
   iosToolchainId: "soroq-ios-3.44.2-profile-f74781f6-3499c008-local-r3-dynmodules",
   apiBaseUrl: "https://api.soroq.dev",
   hostedLoginUrl: "https://soroq.dev",
+  consoleUrl: "https://console.soroq.dev/",
+  docsUrl: "https://docs.soroq.dev/",
   installRepo: "https://github.com/soroq/install",
   installScriptUrl: "https://raw.githubusercontent.com/soroq/install/main/install.sh",
   platforms: { macos: "supported", linux: "supported", windows: "pending" },
