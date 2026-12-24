@@ -1,7 +1,6 @@
 import { useEffect } from "react";
 
 import type { ResolvedRoute } from "@/routes";
-import { normalizePath, type ProductPageKey } from "@/shared/pageTypes";
 
 // Each page declares ONE canonical host so the two host experiences are not
 // indexed as duplicate SEO surfaces. Docs live under docs.soroq.dev; everything
@@ -13,20 +12,12 @@ const MARKETING_ORIGIN = "https://soroq.dev";
 const DOCS_ORIGIN = "https://docs.soroq.dev";
 const CONSOLE_ORIGIN = "https://console.soroq.dev";
 
-const DOCS_PAGE_KEYS = new Set<ProductPageKey>([
-  "getting-started",
-  "cli",
-  "android-quickstart",
-  "ios-quickstart",
-  "troubleshooting",
-]);
-
 const DOCS_HOME_TITLE = "Soroq | Docs";
 const DOCS_HOME_DESCRIPTION =
-  "Soroq docs: install the CLI, run the Android and iOS hard-OTA quickstarts, and troubleshoot base-to-patch-to-rollback flows.";
+  "Soroq docs: install the CLI, build a store release, publish a patch for Android and iOS, and roll it back.";
 const CONSOLE_TITLE = "Soroq | Console";
 const CONSOLE_DESCRIPTION =
-  "Sign in to the Soroq operator console to inspect releases, patch health, staged rollouts, and rollback state.";
+  "Sign in to the Soroq console to see your releases, patches, rollouts and device reports.";
 
 type HeadMeta = { canonical: string; title?: string; description?: string };
 
@@ -44,13 +35,6 @@ export function headForRoute(route: ResolvedRoute): HeadMeta {
         title: CONSOLE_TITLE,
         description: CONSOLE_DESCRIPTION,
       };
-    case "product": {
-      const path = normalizePath(route.page.path);
-      const origin = DOCS_PAGE_KEYS.has(route.page.key)
-        ? DOCS_ORIGIN
-        : MARKETING_ORIGIN;
-      return { canonical: `${origin}${path}` };
-    }
     case "home":
     default:
       return { canonical: `${MARKETING_ORIGIN}/` };

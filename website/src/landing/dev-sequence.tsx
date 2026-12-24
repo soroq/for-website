@@ -1,30 +1,39 @@
 
 import { useInView } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
+import { PRODUCT } from "@/lib/productConstants";
 import { TypedLines, type Line } from "./typed-lines";
 
-// PLACEHOLDER: command output is illustrative, not real CLI output.
+// Output lines are the CLI's own (v0.17.1), shortened.
 const STEPS: { cmd: string; title: string; body: string; out: Line[] }[] = [
   {
-    cmd: "soroq setup",
-    title: "Install the toolchain",
-    body: "Installs the matching engine and frontend from a signed toolchain catalog.",
-    out: [{ text: "✔ Installed engine for Flutter 3.44.9", tone: "ok" }],
-  },
-  {
-    cmd: "soroq doctor",
-    title: "Check your project",
-    body: "Tells you exactly what’s unsupported, before you build.",
+    cmd: "soroq setup --platforms=android,ios",
+    title: "Install the build tools",
+    body: "Downloads the engine for each platform and checks its signature.",
     out: [
-      { text: "✔ Android: supported", tone: "ok" },
-      { text: "✔ iOS: supported", tone: "ok" },
+      { text: "verified pair: build_mode=release tier=production", tone: "muted" },
+      { text: "android ready", tone: "ok" },
+      { text: "ios ready", tone: "ok" },
     ],
   },
   {
-    cmd: "soroq flutter use 3.44.9",
-    title: "Pin your Flutter version",
-    body: "One exact version in soroq.lock. No ranges.",
-    out: [{ text: "✔ Pinned 3.44.9 in soroq.lock", tone: "ok" }],
+    cmd: "soroq init",
+    title: "Add Soroq to your app",
+    body: "Writes the config and adds the package. You write no Dart code.",
+    out: [
+      { text: "Wrote soroq.yaml", tone: "ok" },
+      { text: "Added soroq_flutter dependency to pubspec.yaml", tone: "ok" },
+    ],
+  },
+  {
+    cmd: "soroq doctor",
+    title: "Check the project",
+    body: "Lists what is ready and tells you how to fix the rest.",
+    out: [
+      { text: `✓ soroq_flutter version: ^${PRODUCT.packages.soroqFlutter}`, tone: "ok" },
+      { text: "✓ Engine toolchain: 2 installed + signature-valid", tone: "ok" },
+      { text: "status: ready", tone: "muted" },
+    ],
   },
 ];
 
@@ -69,7 +78,7 @@ export function DevSequence() {
               </span>
               <p className="font-medium">{s.title}</p>
               <p className="mt-1 text-sm text-zinc-500">{s.body}</p>
-              <code className="mt-4 block font-mono text-xs text-zinc-400">❯ {s.cmd}</code>
+              <code className="mt-4 block max-w-full break-words font-mono text-xs text-zinc-500">❯ {s.cmd}</code>
             </button>
           );
         })}
@@ -79,7 +88,7 @@ export function DevSequence() {
         <div className="hairline-b border-white/10 px-4 py-3">
           <span className="font-mono text-xs text-zinc-500">~/my_flutter_app</span>
         </div>
-        <div className="h-32 p-5 font-mono text-[13px] leading-6 text-zinc-200 [&_.text-emerald-600]:text-emerald-400">
+        <div className="min-h-40 overflow-x-auto p-5 font-mono text-[13px] leading-6 text-zinc-200 [&_.text-emerald-600]:text-emerald-400">
           <TypedLines key={step} play={inView} lines={[{ text: STEPS[step].cmd, tone: "cmd" }, ...STEPS[step].out]} />
         </div>
       </div>

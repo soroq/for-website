@@ -4,7 +4,7 @@
 // forbidden content. No external dependencies. Run before tsc/vite in `build`.
 //
 // Source of truth for current values: website/src/lib/productConstants.ts
-//   cli v0.2.2 | soroq_flutter 0.2.3 | soroq_sdk 0.1.6
+//   cli v0.17.1 | Flutter 3.50.3 | soroq_flutter 0.3.6 | soroq_sdk 0.1.7
 
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join, extname, relative } from "node:path";
@@ -30,9 +30,11 @@ const RULES = [
       /0\.1\.16(?!\d)/.test(l) ||
       /0\.1\.3(?!\d)/.test(l) ||
       /soroq_flutter\s+0\.1\./.test(l) ||
-      /soroq_sdk\s+0\.1\.[0-5](?!\d)/.test(l) ||
+      /soroq_flutter\s+0\.2\./.test(l) ||
+      /soroq_sdk\s+0\.1\.[0-6](?!\d)/.test(l) ||
+      /3\.44\.\d/.test(l) || // Flutter 3.44.x is no longer served
       /\bcli-v?[0-9]/.test(l) || // old CLI release-tag format (cli-0.2.x / cli-v...)
-      /\bv0\.2\.1(?!\d)/.test(l), // current CLI is v0.2.2
+      /\bv0\.2\.\d/.test(l), // current CLI is v0.17.1
   },
   // --- Private repo links (protected) ---------------------------------------
   {
@@ -70,7 +72,11 @@ const RULES = [
     test: (l) =>
       /package-post-publish-proof/.test(l) ||
       /should make it obvious/i.test(l) ||
-      /launch page should/i.test(l),
+      /launch page should/i.test(l) ||
+      /placeholder (data|pricing)/i.test(l) ||
+      /PLACEHOLDER:/.test(l) ||
+      /hard[- ]OTA/i.test(l) ||
+      /fresh-user proven/i.test(l),
   },
   // --- .html link targets in JSX/TS: deferred migration -> non-blocking ------
   {

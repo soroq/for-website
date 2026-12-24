@@ -1,7 +1,6 @@
 import { OperatorConsolePage } from "@/console/OperatorConsolePage";
 import { DocsHome } from "@/docs/docs";
 import { Suspense } from "react";
-import { ProductPageRoute } from "@/marketing/components";
 import { LandingPage, resolveRoute } from "@/routes";
 import { useCanonicalHead } from "@/shared/head";
 
@@ -15,10 +14,6 @@ function App() {
 
   if (route.kind === "docs-home") {
     return <DocsHome />;
-  }
-
-  if (route.kind === "product") {
-    return <ProductPageRoute page={route.page} />;
   }
 
   return (

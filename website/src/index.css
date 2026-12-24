@@ -1,9 +1,9 @@
-@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=Geist+Mono:wght@100..900&display=swap");
 @import "tailwindcss";
 
 @theme inline {
-  --font-sans: "Space Grotesk", "Segoe UI", sans-serif;
-  --font-mono: "IBM Plex Mono", "SFMono-Regular", monospace;
+  --font-sans: "Geist", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, monospace;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-page: var(--page);
@@ -43,37 +43,38 @@
 }
 
 :root {
-  --radius: 0.85rem;
-  --background: #b6b4b2;
-  --page: #f3f0eb;
-  --foreground: #262322;
-  --card: #fffdf8;
-  --card-foreground: #262322;
-  --popover: #fffdf8;
-  --popover-foreground: #262322;
-  --primary: #2c2a29;
-  --primary-foreground: #fffaf1;
-  --secondary: #ebe5dc;
-  --secondary-foreground: #262322;
-  --muted: #ebe5dc;
-  --muted-foreground: #665f58;
-  --accent: #f6d8c8;
-  --accent-foreground: #2c2a29;
-  --destructive: #bc4b42;
-  --border: rgba(44, 42, 41, 0.16);
-  --input: rgba(44, 42, 41, 0.2);
-  --ring: #ff8b5d;
-  --signal: #27b67a;
-  --coral: #ff7f68;
-  --coral-soft: #ffd9d1;
-  --coral-foreground: #2c1b17;
-  --violet: #a98bef;
-  --violet-soft: #dcd8ff;
+  /* Ink on white, with the blue of the logo's patch tile as the only accent. */
+  --radius: 0.75rem;
+  --background: #ffffff;
+  --page: #ffffff;
+  --foreground: #131316;
+  --card: #ffffff;
+  --card-foreground: #131316;
+  --popover: #ffffff;
+  --popover-foreground: #131316;
+  --primary: #18181b;
+  --primary-foreground: #ffffff;
+  --secondary: #f4f4f5;
+  --secondary-foreground: #18181b;
+  --muted: #f4f4f5;
+  --muted-foreground: #5d5d66;
+  --accent: #eef1ff;
+  --accent-foreground: #131316;
+  --destructive: #b42318;
+  --border: rgba(19, 19, 22, 0.12);
+  --input: rgba(19, 19, 22, 0.18);
+  --ring: #0034fc;
+  --signal: #0f7a4d;
+  --coral: #0034fc;
+  --coral-soft: #eef1ff;
+  --coral-foreground: #ffffff;
+  --violet: #6d4fc4;
+  --violet-soft: #ece7fb;
   --success: #bff0c8;
   --warning: #ffd98f;
-  --warning-foreground: #2c2a29;
-  --blueprint: #96a6ff;
-  --electric: #ff7f68;
+  --warning-foreground: #3d2c00;
+  --blueprint: #0034fc;
+  --electric: #0034fc;
 }
 
 @layer base {
@@ -101,18 +102,10 @@
 @layer utilities {
   .surface-grid {
     background:
-      radial-gradient(circle at 12% 8%, rgba(255, 127, 104, 0.18), transparent 26%),
-      radial-gradient(circle at 88% 12%, rgba(150, 166, 255, 0.18), transparent 28%),
-      linear-gradient(180deg, #c2c0bf 0%, #adaaaa 100%);
-    background-size: auto;
-  }
-
-  .deck-grid {
-    background:
-      linear-gradient(90deg, rgba(255, 255, 250, 0.06) 1px, transparent 1px),
-      linear-gradient(180deg, rgba(255, 255, 250, 0.05) 1px, transparent 1px),
-      linear-gradient(180deg, #171b13 0%, #0d100b 100%);
-    background-size: 28px 28px, 28px 28px, auto;
+      linear-gradient(to right, rgb(0 0 0 / 0.04) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(0 0 0 / 0.04) 1px, transparent 1px),
+      #fafafa;
+    background-size: 48px 48px, 48px 48px, auto;
   }
 
   .focus-ring {

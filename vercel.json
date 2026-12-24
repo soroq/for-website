@@ -11,23 +11,8 @@
       "permanent": true
     },
     {
-      "source": "/quickstart.html",
-      "destination": "/quickstart",
-      "permanent": true
-    },
-    {
       "source": "/cli.html",
       "destination": "/cli",
-      "permanent": true
-    },
-    {
-      "source": "/control-plane.html",
-      "destination": "/control-plane",
-      "permanent": true
-    },
-    {
-      "source": "/compatibility.html",
-      "destination": "/compatibility",
       "permanent": true
     },
     {
@@ -94,16 +79,42 @@
       "source": "/troubleshooting.html",
       "destination": "/troubleshooting",
       "permanent": true
+    },
+    {
+      "source": "/quickstart",
+      "destination": "https://docs.soroq.dev/getting-started",
+      "permanent": true
+    },
+    {
+      "source": "/quickstart.html",
+      "destination": "https://docs.soroq.dev/getting-started",
+      "permanent": true
+    },
+    {
+      "source": "/control-plane",
+      "destination": "https://docs.soroq.dev/what-is-soroq",
+      "permanent": true
+    },
+    {
+      "source": "/control-plane.html",
+      "destination": "https://docs.soroq.dev/what-is-soroq",
+      "permanent": true
+    },
+    {
+      "source": "/compatibility",
+      "destination": "https://docs.soroq.dev/compatibility-limitations",
+      "permanent": true
+    },
+    {
+      "source": "/compatibility.html",
+      "destination": "https://docs.soroq.dev/compatibility-limitations",
+      "permanent": true
     }
   ],
   "rewrites": [
     {
       "source": "/api/operator/healthz",
       "destination": "/api/operator/product-readiness?__op=healthz"
-    },
-    {
-      "source": "/quickstart",
-      "destination": "/quickstart.html"
     },
     {
       "source": "/cli/login",
@@ -160,14 +171,6 @@
     {
       "source": "/troubleshooting",
       "destination": "/troubleshooting.html"
-    },
-    {
-      "source": "/control-plane",
-      "destination": "/control-plane.html"
-    },
-    {
-      "source": "/compatibility",
-      "destination": "/compatibility.html"
     },
     {
       "source": "/operator",

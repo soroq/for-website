@@ -3,40 +3,40 @@ import { useInView } from "framer-motion";
 import { useRef, useState } from "react";
 import { TypedLines } from "./typed-lines";
 
+// Commands and output lines are the CLI's own (v0.17.1), shortened. The app is an example.
 const STEPS = [
   {
     title: "Release",
-    body: "Register the build you shipped to the store.",
-    cmd: "soroq release ios",
-    out: ["✔ Registered release 1.4.0 (ios)", "✔ Pinned Flutter 3.44.9 in soroq.lock"],
+    body: "Build the version you send to the store. Soroq keeps a record of it.",
+    cmd: "soroq release --platforms=android",
+    out: ["release_artifact: .soroq/releases/…/app-release.aab"],
   },
   {
     title: "Patch",
-    body: "Publish a Dart code, asset or config change against it.",
-    cmd: "soroq patch ios",
-    out: ["✔ Built patch #42 against release 1.4.0 (18 KB)", "✔ Signed with Ed25519"],
+    body: "Fix the Dart code, then build the patch. Soroq lists exactly what changed.",
+    cmd: "soroq patch --platforms=ios",
+    out: ["changed patchable (1):", "  package:my_app/cart.dart::Cart::total"],
   },
   {
     title: "Roll out",
-    body: "Ship to a channel, to a percentage of devices.",
-    cmd: "soroq patch ios --channel stable --rollout 10",
-    out: ["✔ Rolling out patch #42 to 10% of stable"],
+    body: "Publish to a small part of your users first.",
+    cmd: "soroq patch --platforms=ios --rollout 10",
+    out: ["hosted freehand patch published", "  rollout_percent: 10"],
   },
   {
-    title: "Monitor",
-    body: "Boot success, crashes and refusals per patch, per platform.",
+    title: "Watch",
+    body: "See how many devices started the patch, how many failed, and why.",
     cmd: "soroq analytics",
-    out: ["patch #42   boots 4,812   crashes 0   refusals 0"],
+    out: ["PATCH  CHANNEL  BOOTED  FAILED  SUCCESS", "#1     stable   48      0       100%"],
   },
   {
     title: "Roll back",
-    body: "Server-side, whenever you need it. Optionally verified.",
-    cmd: "soroq rollback --verify",
-    out: ["✔ Rolled back patch #42", "✔ Verified: devices back on release 1.4.0"],
+    body: "Return devices to the store build whenever you need to.",
+    cmd: "soroq rollback android",
+    out: ["Rolled back patch my_app-stable-patch-1", "rolled_back: yes"],
   },
 ];
 
-// PLACEHOLDER: command output is illustrative, not real CLI output.
 export function HowItWorks() {
   const [active, setActive] = useState(0);
   const s = STEPS[active];
@@ -59,7 +59,7 @@ export function HowItWorks() {
                   i === active ? "border-accent bg-accent" : "border-zinc-300"
                 }`}
               />
-              <span className="font-mono text-sm uppercase tracking-[0.12em] text-zinc-800 transition-colors duration-150 group-hover:text-zinc-500">{step.title}</span>
+              <span className="font-medium text-zinc-800 transition-colors duration-150 group-hover:text-zinc-500">{step.title}</span>
             </button>
             <div
               className={`grid transition-[grid-template-rows] duration-200 ease-out ${

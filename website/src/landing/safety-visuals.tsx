@@ -1,3 +1,5 @@
+import { PRODUCT } from "@/lib/productConstants";
+
 const at = (ms: number, more: Record<string, string | number> = {}) => ({ "--t": `${ms}ms`, ...more }) as React.CSSProperties;
 
 const ICON = {
@@ -192,14 +194,14 @@ export function GuardVisual() {
   );
 }
 
-const VERSION = ["3", ".", "4", "4", ".", "9"];
+const VERSION = PRODUCT.flutterVersion.split("");
 const DIGIT_TIMES = [200, 450, 700, 950];
 
 export function VersionVisual() {
   let digit = 0;
 
   return (
-    <Scene label="soroq.lock pins Flutter to exactly 3.44.9">
+    <Scene label={`soroq.lock pins Flutter to exactly ${PRODUCT.flutterVersion}`}>
       <div className="bv-fade relative grid h-[300px] w-[460px] place-items-center">
         <div className="flex flex-col items-center">
           <span className="bv-label bv-in mb-3" style={at(0)}>soroq.lock</span>

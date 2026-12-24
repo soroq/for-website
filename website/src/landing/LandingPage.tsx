@@ -4,34 +4,32 @@ import "./landing.css";
 import { CopyCommand } from "./copy-command";
 import { HeroPhone } from "./hero-phone";
 import { HowItWorks } from "./how-it-works";
-import { BenchChart } from "./bench-chart";
 import { DevSequence } from "./dev-sequence";
 import { AndroidLogo, AppleLogo } from "./platform-logos";
 import { SafetyShelf } from "./safety-shelf";
 
-// PLACEHOLDER: benchmark numbers pending team sign-off. iPhone 15 Pro, ms, lower is better.
-const BENCH = [
-  { name: "Collections", them: 2264, us: 397.6 },
-  { name: "Strings", them: 289, us: 62.4 },
-  { name: "Virtual calls", them: 63, us: 57.4 },
-  { name: "JSON", them: 48, us: 35.8 },
+const IN_A_PATCH = [
+  "Screens, logic and text written in Dart",
+  "Many pure Dart packages, added or upgraded",
+  "Obfuscated builds, on both platforms",
 ];
 
-// PLACEHOLDER: prices and limits pending decision.
-const PLANS = [
-  { name: "Free", price: "$0", note: "For side projects", items: ["1 app", "5,000 patch installs / mo", "Community support"] },
-  { name: "Pro", price: "$29", note: "For shipping teams", items: ["3 apps", "50,000 patch installs / mo", "Staged rollouts", "Email support"], featured: true },
-  { name: "Scale", price: "$199", note: "For apps at scale", items: ["Unlimited apps", "500,000 patch installs / mo", "90-day analytics retention"] },
-  { name: "Enterprise", price: "Custom", note: "For regulated teams", items: ["SSO", "SLA", "Dedicated support"] },
+const IN_THE_STORE = [
+  "Native code, and plugins that contain it",
+  "Images, fonts and new icons",
+  "A new Flutter version",
 ];
 
 const FAQ = [
-  { q: "What can I patch?", a: "Dart code, assets and config. Native code and plugin changes still ship through the store." },
-  { q: "What happens if a patch crashes my app?", a: "If a patched launch crashes before first frame, the device rolls back to the last good version automatically and won’t download that patch again. You can also roll back server-side at any time." },
-  { q: "Does it work on iOS?", a: "Yes. Patched Dart code runs through the Soroq engine on device, including obfuscated apps." },
-  { q: "Which Flutter versions are supported?", a: "Exact versions, not ranges. Run soroq flutter use <version> to pin one; soroq doctor tells you if your setup is supported." },
-  { q: "What isn’t supported yet?", a: "Add-to-app and multi-engine or multi-scene iOS hosts. Soroq refuses these before building rather than shipping something unsafe." },
+  { q: "When do my users get a patch?", a: "The app downloads it while it runs and starts it at the next launch. You choose the percentage of devices that get it, and raise it when the reports look right." },
+  { q: "What happens if a patch crashes my app?", a: "The phone goes back to the last good version by itself: after the first crash of a new patch on Android, and after two failed launches in a row on iOS. You can also roll back everyone with one command." },
+  { q: "Does it work on iOS?", a: "Yes. The full cycle, from patch to rollback, passed on a real iPhone 15 Pro with normal and obfuscated builds. Apple decides about each app, so read App Review Guideline 2.5.2 before you ship." },
+  { q: "Will my app get slower?", a: "Code a patch does not touch stays compiled. On iOS, code a patch changes is interpreted: fine for screens and normal logic, much slower for long calculations. Put heavy calculations in a store release." },
+  { q: "Which Flutter versions are supported?", a: `Flutter ${PRODUCT.flutterVersion} today. Soroq supports exact versions, and soroq flutter versions list shows them.` },
+  { q: "Which apps can’t use it?", a: "Flutter screens inside a native app, and iOS apps with several Flutter engines or windows. Soroq tells you before it builds anything." },
 ];
+
+const START = `${PRODUCT.docsUrl}getting-started`;
 
 export default function LandingPage() {
   return (
@@ -46,13 +44,13 @@ export default function LandingPage() {
             <div className="hidden items-center gap-5 font-medium text-zinc-600 sm:flex">
               <a href="#how" className={link}>How it works</a>
               <a href="#safety" className={link}>Safety</a>
-              <a href="#pricing" className={link}>Pricing</a>
+              <a href="#patches" className={link}>What you can patch</a>
               <a href={PRODUCT.docsUrl} className={link}>Docs</a>
             </div>
           </div>
           <div className="flex items-center gap-4 font-medium">
             <a href={PRODUCT.consoleUrl} className={link}>Sign in</a>
-            <a href={PRODUCT.consoleUrl} className={btnDark}>Get started</a>
+            <a href={START} className={btnDark}>Get started</a>
           </div>
         </nav>
       </header>
@@ -66,12 +64,12 @@ export default function LandingPage() {
               Fix your Flutter app today, not after review
             </h1>
             <p className="mx-auto mt-6 max-w-2xl text-lg text-zinc-500 text-pretty">
-              Soroq ships signed code patches straight to your users’ devices on Android and iOS,
-              with staged rollout, patch health and one-command rollback.
+              Soroq sends signed Dart code fixes to the app your users already have, on Android and iOS.
+              Start with a few devices, watch the reports, and roll back with one command.
             </p>
             <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-              <a href={PRODUCT.consoleUrl} className={btnDark}>Get started</a>
-              <CopyCommand command="flutter pub add soroq_flutter" />
+              <a href={START} className={btnDark}>Get started</a>
+              <CopyCommand command={PRODUCT.installCommand} />
             </div>
 
             <div className="relative mt-16 flex justify-center">
@@ -88,29 +86,31 @@ export default function LandingPage() {
         {/* Safety: dark band */}
         <section id="safety" data-comment="Safety" className="band scroll-mt-20 bg-[#131316] py-32 text-white">
           <div className="mx-auto max-w-6xl px-6">
-            <h2 className="mx-auto mb-14 max-w-2xl text-center text-3xl font-display text-balance md:text-4xl">Built to fail closed</h2>
+            <h2 className="mx-auto mb-14 max-w-2xl text-center text-3xl font-display text-balance md:text-4xl">Safe when something goes wrong</h2>
             <SafetyShelf />
           </div>
         </section>
 
-        {/* Benchmarks */}
-        <Section eyebrow="Benchmarks" title="Patched code that stays fast" body="Measured on an iPhone 15 Pro running patched code. Lower is better.">
-          <div className={card}>
-            <div className="mb-6 flex flex-wrap gap-6 text-xs text-zinc-500">
-              <Legend className="bg-accent" label="Soroq" />
-              <Legend className="bg-zinc-300" label="Other OTA" />
-              <span className="w-full font-mono uppercase sm:ml-auto sm:w-auto tracking-[0.12em] text-zinc-400">ms · placeholder data</span>
-            </div>
-            <BenchChart rows={BENCH} />
+        {/* What fits in a patch */}
+        <Section id="patches" eyebrow="What you can patch" title="Dart code ships now. The rest goes through the store.">
+          <div className="grid gap-4 md:grid-cols-2">
+            <PatchList title="In a patch" items={IN_A_PATCH} mark="✔" />
+            <PatchList title="In a store release" items={IN_THE_STORE} mark="–" muted />
           </div>
+          <p className="mt-6 text-sm text-zinc-500">
+            Soroq checks this for you and refuses a patch that can’t work.{" "}
+            <a href={`${PRODUCT.docsUrl}compatibility-limitations`} className="font-medium text-zinc-900 underline underline-offset-4">
+              See the full list
+            </a>
+          </p>
         </Section>
 
         {/* Platforms */}
-        <Section eyebrow="Platforms" title="One plugin. Both stores.">
+        <Section eyebrow="Platforms" title="Android and iOS, one set of commands">
           <div className="grid gap-4 md:grid-cols-2">
             {[
-              { name: "Android", Logo: AndroidLogo, body: "Dart code, asset and config patches. Multi-ABI, flavors and obfuscated builds covered. Tampered patches are refused on device." },
-              { name: "iOS", Logo: AppleLogo, body: "Real Dart code patching through the Soroq engine, obfuscated apps included. Boot, crash and refusal reports land in the same analytics as Android." },
+              { name: "Android", Logo: AndroidLogo, body: "App bundles and APKs, flavors and obfuscated builds. The full cycle, from patch to rollback, passed on a real Pixel 7." },
+              { name: "iOS", Logo: AppleLogo, body: "A signed IPA from one command, obfuscated builds included. The full cycle, from patch to rollback, passed on a real iPhone 15 Pro." },
             ].map(({ name, Logo, body }) => (
               <div key={name} className={`${card} group`}>
                 <div className="grid size-14 place-items-center rounded-2xl bg-zinc-50 shadow-[0_0_0_1px_rgb(0_0_0/0.05)] transition-[transform,background-color] duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] group-hover:-translate-y-1 group-hover:-rotate-6 group-hover:bg-zinc-100">
@@ -124,30 +124,8 @@ export default function LandingPage() {
         </Section>
 
         {/* Developer experience */}
-        <Section id="docs" eyebrow="Developer experience" title="Know it’s supported before you build">
+        <Section id="docs" eyebrow="Developer experience" title="Three commands to set up">
           <DevSequence />
-        </Section>
-
-        {/* Pricing */}
-        <Section id="pricing" eyebrow="Pricing" title="Start free. Pay when it matters." body="Placeholder pricing.">
-          <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
-            {PLANS.map((p) => (
-              <div key={p.name} className={`${card} flex flex-col ${p.featured ? "shadow-[0_0_0_2px_var(--color-accent),0_4px_10px_-4px_rgb(0_0_0/0.1)]" : ""}`}>
-                <p className="font-mono text-xs uppercase tracking-[0.12em] text-zinc-500">{p.name}</p>
-                <p className="mt-1 text-sm text-zinc-400">{p.note}</p>
-                <p className="mt-6 text-4xl font-bold tracking-tight tabular-nums">
-                  {p.price}
-                  {p.price.startsWith("$") && <span className="text-sm font-normal text-zinc-400"> /mo</span>}
-                </p>
-                <ul className="mt-6 flex-1 space-y-2 text-sm text-zinc-600">
-                  {p.items.map((i) => <li key={i} className="flex gap-2"><span className="text-zinc-400">✔</span>{i}</li>)}
-                </ul>
-                <a href={PRODUCT.consoleUrl} className={`mt-8 text-center ${p.featured ? btnDark : btnLight}`}>
-                  {p.name === "Enterprise" ? "Talk to us" : "Get started"}
-                </a>
-              </div>
-            ))}
-          </div>
         </Section>
 
         {/* FAQ */}
@@ -170,10 +148,10 @@ export default function LandingPage() {
           <div className="bg-grid pointer-events-none absolute inset-0" aria-hidden />
           <div className="relative px-6">
             <h2 className="text-4xl font-display text-balance md:text-5xl">Your next bug fix doesn’t have to wait</h2>
-            <p className="mt-4 text-zinc-500">Add Soroq to your Flutter app in a minute.</p>
+            <p className="mt-4 text-zinc-500">Install the CLI, add Soroq to your app, and make your next store build patchable.</p>
             <div className="mt-8 flex flex-wrap justify-center gap-3">
-              <CopyCommand command="flutter pub add soroq_flutter" />
-              <a href={`${PRODUCT.docsUrl}getting-started`} className={btnLight}>Read the docs</a>
+              <CopyCommand command={PRODUCT.installCommand} />
+              <a href={START} className={btnLight}>Read the guide</a>
             </div>
           </div>
         </section>
@@ -187,7 +165,7 @@ export default function LandingPage() {
             </span>
           <div className="flex gap-6">
             <a href={PRODUCT.docsUrl} className={link}>Docs</a>
-            <a href="#pricing" className={link}>Pricing</a>
+            <a href={PRODUCT.consoleUrl} className={link}>Console</a>
             <a href="https://github.com/soroq" className={link}>GitHub</a>
           </div>
           <span>© 2026 Soroq</span>
@@ -216,11 +194,18 @@ function Section({ id, eyebrow, title, body, children }: { id?: string; eyebrow:
   );
 }
 
-function Legend({ className, label }: { className: string; label: string }) {
+function PatchList({ title, items, mark, muted }: { title: string; items: string[]; mark: string; muted?: boolean }) {
   return (
-    <span className="flex items-center gap-2">
-      <span className={`size-2 rounded-full ${className}`} />
-      {label}
-    </span>
+    <div className={card}>
+      <h3 className="font-medium">{title}</h3>
+      <ul className="mt-4 space-y-3 text-zinc-600">
+        {items.map((item) => (
+          <li key={item} className="flex gap-3">
+            <span aria-hidden className={muted ? "text-zinc-400" : "text-emerald-600"}>{mark}</span>
+            {item}
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 }

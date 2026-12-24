@@ -13,7 +13,7 @@ function Frame({ children }: { children: ReactNode }) {
           <SoroqMark className="size-9" />
           <span>
             <span className="block text-sm font-semibold tracking-tight">Soroq</span>
-            <span className="block text-xs text-[#7a7a80]">Operator console</span>
+            <span className="block text-xs text-[#7a7a80]">Console</span>
           </span>
         </a>
         {children}
@@ -37,7 +37,7 @@ export function CheckingSession() {
 export function SignInScreen({ auth }: { auth: OperatorAuth }) {
   return (
     <Frame>
-      <h1 className="mt-6 text-xl font-semibold tracking-[-0.02em]">Sign in to the operator console</h1>
+      <h1 className="mt-6 text-xl font-semibold tracking-[-0.02em]">Sign in to the Soroq console</h1>
       <p className="mt-2 text-sm leading-6 text-[#6d6d72]">
         See how your updates are doing on real devices, find the one that broke something, and roll it back.
       </p>
@@ -60,8 +60,8 @@ export function SignInScreen({ auth }: { auth: OperatorAuth }) {
 
       <p className="mt-6 border-t border-black/10 pt-4 text-sm text-[#6d6d72]">
         Prefer the terminal? See the{" "}
-        <a href="https://docs.soroq.dev/cli" className="focus-ring font-medium text-black underline underline-offset-4 hover:text-[#2b2b2d]">
-          CLI &amp; browser-login docs
+        <a href="https://docs.soroq.dev/authentication" className="focus-ring font-medium text-black underline underline-offset-4 hover:text-[#2b2b2d]">
+          sign-in guide
         </a>
         .
       </p>

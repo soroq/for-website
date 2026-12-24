@@ -4,10 +4,10 @@ import { useRef, useState } from "react";
 import { GuardVisual, RollbackVisual, SignedVisual, VersionVisual } from "./safety-visuals";
 
 const FEATURES = [
-  { key: "rollback", title: "Automatic rollback", body: "A patched launch that crashes before first frame rolls back on its own. A known-bad patch is never downloaded again, and you can roll back server-side at any time.", Visual: RollbackVisual, x: 0, y: 0 },
-  { key: "signed", title: "Signed and bound", body: "Ed25519 manifests. Each device checks the signature, the SHA-256, and that the patch belongs to this exact release, runtime and channel. Missing trust fails closed.", Visual: SignedVisual, x: 700, y: -140 },
-  { key: "guards", title: "Fail-closed build guards", body: "Unsupported shapes like add-to-app or multi-engine iOS hosts are refused before anything is built.", Visual: GuardVisual, x: 1400, y: 20 },
-  { key: "versions", title: "Exact Flutter versions", body: "A patch compiles against one engine and one Dart revision, pinned in soroq.lock. No ranges, no guessing.", Visual: VersionVisual, x: 2100, y: -120 },
+  { key: "rollback", title: "Automatic rollback", body: "If a patch keeps the app from starting, the phone returns to the last good version by itself. You can also roll back everyone with one command.", Visual: RollbackVisual, x: 0, y: 0 },
+  { key: "signed", title: "Signed and bound", body: "The phone checks the Ed25519 signature, the SHA-256, and that the patch belongs to this exact build and channel. If a check fails, the patch is not used.", Visual: SignedVisual, x: 700, y: -140 },
+  { key: "guards", title: "Refused early", body: "If your app or your change can’t be patched safely, the CLI stops and says why, before anything is published.", Visual: GuardVisual, x: 1400, y: 20 },
+  { key: "versions", title: "Exact Flutter versions", body: "A patch is built with the same engine and Dart revision as its release, recorded in soroq.lock.", Visual: VersionVisual, x: 2100, y: -120 },
 ];
 
 const STAGE_LIGHT = "radial-gradient(70% 55% at 50% 0%, rgb(255 255 255 / 0.06), transparent), radial-gradient(50% 45% at 50% 100%, rgb(93 227 255 / 0.06), transparent)";

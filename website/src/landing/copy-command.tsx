@@ -12,13 +12,13 @@ export function CopyCommand({ command }: { command: string }) {
   }
 
   return (
-    <div className="inline-flex items-center gap-3 rounded-[10px] bg-white py-1.5 pl-3 pr-1.5 font-mono text-sm shadow-control">
+    <div className="inline-flex max-w-full min-w-0 items-center gap-3 rounded-[10px] bg-white py-1.5 pl-3 pr-1.5 font-mono text-sm shadow-control">
       <span className="text-zinc-400">❯</span>
-      <span className="text-zinc-800">{command}</span>
+      <span className="min-w-0 overflow-x-auto whitespace-nowrap text-zinc-800 [scrollbar-width:none]">{command}</span>
       <button
         onClick={copy}
         aria-label={copied ? "Copied" : "Copy command"}
-        className="relative grid size-7 place-items-center before:absolute before:-inset-1.5 rounded-[4px] text-zinc-400 transition-[color,background-color,scale] duration-150 ease-out hover:bg-zinc-100 hover:text-zinc-900 active:scale-[0.96]"
+        className="relative grid size-7 shrink-0 place-items-center before:absolute before:-inset-1.5 rounded-[4px] text-zinc-400 transition-[color,background-color,scale] duration-150 ease-out hover:bg-zinc-100 hover:text-zinc-900 active:scale-[0.96]"
       >
         <AnimatePresence initial={false} mode="popLayout">
           <motion.span

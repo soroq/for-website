@@ -1,11 +1,10 @@
 
-import { AnimatePresence, animate, motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 import { TypedLines } from "./typed-lines";
 
 // Hero story, decided in /proto/phone (see DESIGN-DECISIONS.md): the developer runs one command,
-// the signed patch travels to the phone, the broken total rolls to the fixed one, and a counter
-// keeps the scene alive. One loud beat (the roll); everything else is quiet. Plays once per session.
+// the signed patch travels to the phone, the broken total rolls to the fixed one. One loud beat (the roll); everything else is quiet. Plays once per session.
 const PHASES: [string, number][] = [
   ["idle", 400],
   ["broken", 900],
@@ -18,13 +17,13 @@ const LAST = PHASES.length - 1;
 const ease = [0.23, 1, 0.32, 1] as const;
 const BOUNCE = 0.3;
 const STAGGER = 0.04; // s between rolling digits
-const DEVICES = 12408;
 
+// The app is an example; the command and the output lines are the CLI's own, shortened.
 const LINES = [
-  { text: "soroq patch ios --release 1.4.0", tone: "cmd" as const },
-  { text: "✔ signed ed25519:3f2a…c91e", tone: "ok" as const },
-  { text: "✔ sha256 9f3c…a210 · 18 KB", tone: "ok" as const },
-  { text: "→ rolling out to stable", tone: "muted" as const },
+  { text: "soroq patch --platforms=ios --rollout 10", tone: "cmd" as const },
+  { text: "changed patchable (1):", tone: "muted" as const },
+  { text: "  cart.dart::Cart::total", tone: "ok" as const },
+  { text: "rollout_percent: 10", tone: "ok" as const },
 ];
 
 export function HeroPhone() {
@@ -67,9 +66,9 @@ export function HeroPhone() {
         className="flex select-none items-center"
       >
         {/* Terminal */}
-        <div className="hidden w-[330px] overflow-hidden rounded-xl bg-white text-left shadow-floating md:block">
+        <div className="hidden w-[370px] overflow-hidden rounded-xl bg-white text-left shadow-floating md:block">
           <div className="hairline-b border-zinc-100 px-4 py-3 font-mono text-xs text-zinc-400">~/checkout_app</div>
-          <div className="h-36 p-5 font-mono text-[12px] leading-6">
+          <div className="h-44 p-5 font-mono text-[12px] leading-6">
             {step !== null && <TypedLines key={run} lines={LINES} play={at("type")} instant={instant} />}
           </div>
         </div>
@@ -105,7 +104,7 @@ export function HeroPhone() {
       </div>
 
       <div className="flex h-5 items-center gap-4 font-mono text-[11px] text-zinc-500">
-        {at("roll") && <Devices instant={instant} />}
+        {at("roll") && <span>Fixed at the next launch, no store update</span>}
         <button
           onClick={() => setRun((r) => r + 1)}
           disabled={step !== LAST}
@@ -157,7 +156,7 @@ function FixedRow({ animateIn }: { animateIn: boolean }) {
           </AnimatePresence>
         </span>
       </div>
-      <p className="mt-1 text-xs text-emerald-600/80">Fixed by patch #42</p>
+      <p className="mt-1 text-xs text-emerald-600/80">Fixed by patch 1</p>
       {animateIn && (
         <motion.span
           aria-hidden
@@ -169,17 +168,6 @@ function FixedRow({ animateIn }: { animateIn: boolean }) {
       )}
     </motion.div>
   );
-}
-
-// Keeps the scene alive after the fix: devices picking up the patch.
-function Devices({ instant }: { instant: boolean }) {
-  const [n, setN] = useState(instant ? DEVICES : 0);
-  useEffect(() => {
-    if (instant) return;
-    const c = animate(0, DEVICES, { duration: 2.5, ease, onUpdate: (v) => setN(Math.round(v)) });
-    return () => c.stop();
-  }, [instant]);
-  return <span className="tabular-nums">{n.toLocaleString("en-US")} devices patched</span>;
 }
 
 // True once the whole element is on screen (or as much of it as the viewport can hold, on short screens).

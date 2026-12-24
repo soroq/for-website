@@ -1,13 +1,7 @@
 import { lazy, type ComponentType } from "react";
 
 import { OperatorConsolePage } from "@/console/OperatorConsolePage";
-import { ProductPageRoute } from "@/marketing/components";
-import { productPages } from "@/marketing/data";
-import {
-  isOperatorRoute,
-  normalizePath,
-  type ProductPageConfig,
-} from "@/shared/pageTypes";
+import { isOperatorRoute } from "@/shared/pageTypes";
 
 // Lazy so the landing page's own stylesheet (Geist, its theme tokens) only loads on the marketing home,
 // never on the console or docs hosts, which share this entry.
@@ -23,17 +17,14 @@ export type RouteEntry = {
 };
 
 // Single source of truth for the build inputs (see vite.config.ts). Three
-// entrypoints exist: the shared App (`src/main.tsx`) for marketing + the docs
-// home; the docs system (`src/docs/main.tsx`) for the 5 migrated docs content
+// entrypoints exist: the shared App (`src/main.tsx`) for the landing page, the docs
+// home and the console; the docs system (`src/docs/main.tsx`) for the docs content
 // pages, which render through DocsLayout and never touch App; and cli-login
 // (`src/cli-login/main.tsx`). `component: null` marks entries that App does not
 // resolve. The clean URL for each docs page drops `.html` (vercel.json rewrites
 // `/getting-started` -> `/getting-started.html`, etc.).
 export const routes: RouteEntry[] = [
   { path: "/", htmlEntry: "index.html", surface: "marketing", component: LandingPage },
-  { path: "/quickstart.html", htmlEntry: "quickstart.html", surface: "marketing", component: ProductPageRoute },
-  { path: "/control-plane.html", htmlEntry: "control-plane.html", surface: "marketing", component: ProductPageRoute },
-  { path: "/compatibility.html", htmlEntry: "compatibility.html", surface: "marketing", component: ProductPageRoute },
   { path: "/operator.html", htmlEntry: "operator.html", surface: "console", component: OperatorConsolePage },
   // Docs content pages: own entry (src/docs/main.tsx) -> DocsLayout.
   { path: "/what-is-soroq.html", htmlEntry: "what-is-soroq.html", surface: "docs", component: null },
@@ -55,7 +46,6 @@ export const routes: RouteEntry[] = [
 export type ResolvedRoute =
   | { kind: "home" }
   | { kind: "docs-home" }
-  | { kind: "product"; page: ProductPageConfig }
   | { kind: "console" };
 
 // The docs host. Vercel rewrites clean paths transparently, so on BOTH hosts
@@ -72,22 +62,12 @@ export function isConsoleHost(hostname?: string): boolean {
   return hostname === CONSOLE_HOST;
 }
 
-// Pathname-first resolution, with a load-bearing hostname branch for the root.
-// Known product/docs paths still resolve by pathname on ANY host, so previews
-// like `<preview>.vercel.app/getting-started` keep working. Only the ambiguous
-// root ("/") is disambiguated by hostname: docs host -> docs home, console
-// host -> operator console, else marketing home.
+// The console has its own path on every host, so previews work. The root ("/") is
+// told apart by hostname: docs host -> docs home, console host -> console, else
+// the landing page. The docs content pages have their own entry and never get here.
 export function resolveRoute(pathname: string, hostname?: string): ResolvedRoute {
-  const page = productPages.find(
-    (candidate) =>
-      normalizePath(candidate.path) === normalizePath(pathname) ||
-      (candidate.key === "operator" && isOperatorRoute(pathname)),
-  );
-
-  if (page) {
-    return page.key === "operator"
-      ? { kind: "console" }
-      : { kind: "product", page };
+  if (isOperatorRoute(pathname)) {
+    return { kind: "console" };
   }
 
   if (isConsoleHost(hostname)) {
