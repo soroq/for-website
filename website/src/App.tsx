@@ -1,7 +1,7 @@
 import { OperatorConsolePage } from "@/console/OperatorConsolePage";
 import { DocsHome } from "@/docs/docs";
-import { MarketingHome, ProductPageRoute } from "@/marketing/components";
-import { resolveRoute } from "@/routes";
+import { Suspense } from "react";
+import { LandingPage, resolveRoute } from "@/routes";
 import { useCanonicalHead } from "@/shared/head";
 
 function App() {
@@ -16,11 +16,11 @@ function App() {
     return <DocsHome />;
   }
 
-  if (route.kind === "product") {
-    return <ProductPageRoute page={route.page} />;
-  }
-
-  return <MarketingHome />;
+  return (
+    <Suspense fallback={null}>
+      <LandingPage />
+    </Suspense>
+  );
 }
 
 export default App;

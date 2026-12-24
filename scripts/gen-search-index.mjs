@@ -57,7 +57,7 @@ function sectionText(section) {
   for (const e of section.env ?? []) parts.push(`${e.name} ${e.note}`);
   for (const c of section.callouts ?? []) parts.push(`${c.title ?? ""} ${c.body}`);
   for (const r of section.rows ?? []) parts.push(`${r.term} ${r.detail}`);
-  return parts.join(" ").replace(/\s+/g, " ").trim();
+  return parts.join(" ").replace(/`/g, "").replace(/\s+/g, " ").trim();
 }
 
 async function main() {

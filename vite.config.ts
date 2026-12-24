@@ -22,10 +22,7 @@ export default defineConfig({
     rollupOptions: {
       input: {
         main: path.resolve(__dirname, "website/index.html"),
-        quickstart: path.resolve(__dirname, "website/quickstart.html"),
         cli: path.resolve(__dirname, "website/cli.html"),
-        "control-plane": path.resolve(__dirname, "website/control-plane.html"),
-        compatibility: path.resolve(__dirname, "website/compatibility.html"),
         operator: path.resolve(__dirname, "website/operator.html"),
         "cli-login": path.resolve(__dirname, "website/cli-login.html"),
         "what-is-soroq": path.resolve(__dirname, "website/what-is-soroq.html"),

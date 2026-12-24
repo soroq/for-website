@@ -1,5 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 
+import { SoroqMark } from "@/components/SoroqMark";
+
 import {
   getFirebaseAuth,
   signInWithGoogle,
@@ -186,10 +188,10 @@ export function CliLogin() {
     <main className="min-h-screen w-full surface-grid flex items-center justify-center px-4 py-12">
       <div className="w-full max-w-md rounded-2xl border border-border bg-card text-card-foreground shadow-card p-8">
         <div className="flex items-center gap-3">
-          <img src="/favicon.svg" alt="Soroq" className="h-8 w-8" />
+          <SoroqMark className="size-9" />
           <div>
-            <h1 className="text-lg font-semibold tracking-tight">Soroq CLI login</h1>
-            <p className="text-sm text-muted-foreground">Authorize the command-line tool</p>
+            <h1 className="text-lg font-semibold tracking-tight">Sign in to the Soroq CLI</h1>
+            <p className="text-sm text-muted-foreground">You started this from your terminal</p>
           </div>
         </div>
 
@@ -225,7 +227,7 @@ export function CliLogin() {
             ) : !user ? (
               <div className="mt-6">
                 <p className="text-sm text-muted-foreground">
-                  Sign in with your Soroq operator account to continue.
+                  Sign in with the Google account that is enabled for Soroq.
                   {params.emailHint ? (
                     <>
                       {" "}

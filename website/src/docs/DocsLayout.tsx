@@ -72,6 +72,21 @@ function readStoredPlatform(): Platform {
   }
 }
 
+/* ------------------------------------------------------------- inline code */
+
+// Text between backticks is shown in the code face.
+function Prose({ text }: { text: string }) {
+  return text.split("`").map((part, i) =>
+    i % 2 === 1 ? (
+      <code key={i} className="rounded bg-secondary px-1 py-0.5 font-mono text-[0.88em] text-foreground [overflow-wrap:anywhere]">
+        {part}
+      </code>
+    ) : (
+      part
+    ),
+  );
+}
+
 /* ---------------------------------------------------------------- callouts */
 
 const TONE: Record<
@@ -91,16 +106,11 @@ function Callout({ callout }: { callout: DocCallout }) {
   const t = TONE[callout.tone];
   const Icon = t.Icon;
   return (
-    <div className={`flex gap-3 rounded-r-xl border-l-4 ${t.border} ${t.bg} px-4 py-3.5`}>
+    <div className={`flex gap-3 rounded-xl ${t.bg} px-4 py-3.5`}>
       <Icon className={`mt-0.5 size-4 shrink-0 ${t.icon}`} />
       <div className="min-w-0">
-        <p className={`font-mono text-[0.62rem] font-semibold uppercase tracking-wide ${t.icon}`}>
-          {t.label}
-        </p>
-        {callout.title ? (
-          <p className="mt-0.5 text-sm font-bold text-foreground">{callout.title}</p>
-        ) : null}
-        <p className="mt-1 text-sm leading-6 text-muted-foreground">{callout.body}</p>
+        <p className="text-sm font-semibold text-foreground">{callout.title ?? t.label}</p>
+        <p className="mt-1 text-sm leading-6 text-muted-foreground"><Prose text={callout.body} /></p>
       </div>
     </div>
   );
@@ -130,9 +140,9 @@ function EnvBlock({ env }: { env: DocEnvVar[] }) {
             >
               <div className="flex flex-col gap-1">
                 <code className="font-mono text-[0.72rem] font-semibold text-foreground">{e.name}</code>
-                <span className={`font-mono text-[0.6rem] uppercase tracking-wide ${o.cls}`}>{o.text}</span>
+                <span className={`text-xs ${o.cls}`}>{o.text}</span>
               </div>
-              <span className="text-sm leading-6 text-muted-foreground">{e.note}</span>
+              <span className="text-sm leading-6 text-muted-foreground"><Prose text={e.note} /></span>
             </div>
           );
         })}
@@ -156,7 +166,7 @@ function CodeTabs({ section }: { section: DocSection }) {
             key={tab.platform}
             type="button"
             onClick={() => !locked && setPlatform(tab.platform)}
-            className={`focus-ring rounded-md px-3 py-1.5 font-mono text-[0.68rem] uppercase tracking-wide transition-colors ${
+            className={`focus-ring rounded-md px-3 py-1.5 text-sm font-medium transition-colors ${
               tab.platform === active.platform
                 ? "bg-primary text-primary-foreground"
                 : "bg-card text-muted-foreground hover:bg-accent"
@@ -176,22 +186,23 @@ function CodeTabs({ section }: { section: DocSection }) {
 function OutputLine({ text }: { text: string }) {
   return (
     <div className="mt-3 flex items-start gap-2 rounded-lg border border-primary/10 bg-secondary/50 px-3.5 py-2.5">
-      <span className="mt-0.5 font-mono text-[0.6rem] font-semibold uppercase tracking-wide text-signal">
-        out
-      </span>
-      <code className="font-mono text-[0.74rem] leading-6 text-foreground/80">{text}</code>
+      <span className="shrink-0 text-[0.8rem] leading-6 text-muted-foreground">Prints</span>
+      <code className="min-w-0 font-mono text-[0.78rem] leading-6 text-foreground [overflow-wrap:anywhere]">{text}</code>
     </div>
   );
 }
+
+// Commands, flags, paths and config keys are shown in the code face.
+const CODE_TERM = /^(soroq( |\.lock)|--|\.soroq|[a-z]+_[a-z_.]+$|channel$|flavors$)/;
 
 function SectionView({ section }: { section: DocSection }) {
   const id = section.anchor || anchorFor(section.heading);
   return (
     <section id={id} className="scroll-mt-24 pt-10">
-      <h2 className="group flex items-center gap-2 text-[1.35rem] font-bold leading-tight text-foreground">
+      <h2 className="group relative text-[1.35rem] font-bold leading-tight text-foreground">
         <a
           href={`#${id}`}
-          className="focus-ring -ml-6 hidden pr-2 text-coral opacity-0 transition-opacity group-hover:opacity-100 sm:inline"
+          className="focus-ring absolute -left-5 hidden text-coral opacity-0 transition-opacity group-hover:opacity-100 sm:inline"
           aria-label={`Link to ${section.heading}`}
         >
           #
@@ -200,13 +211,11 @@ function SectionView({ section }: { section: DocSection }) {
       </h2>
 
       {section.cwd ? (
-        <p className="mt-2 font-mono text-[0.68rem] text-muted-foreground">
-          <span className="text-blueprint">cwd</span> {section.cwd}
-        </p>
+        <p className="mt-1.5 text-[0.8rem] text-muted-foreground">Run in the directory that holds pubspec.yaml</p>
       ) : null}
 
       {section.intro ? (
-        <p className="mt-3 text-[0.95rem] leading-7 text-muted-foreground">{section.intro}</p>
+        <p className="mt-3 text-[0.95rem] leading-7 text-muted-foreground"><Prose text={section.intro} /></p>
       ) : null}
 
       {section.env && section.env.length > 0 ? <EnvBlock env={section.env} /> : null}
@@ -230,8 +239,10 @@ function SectionView({ section }: { section: DocSection }) {
               key={row.term}
               className={`grid gap-1 px-4 py-3.5 sm:grid-cols-[0.4fr_1fr] sm:gap-4 ${i > 0 ? "border-t border-primary/10" : ""}`}
             >
-              <span className="font-semibold text-foreground">{row.term}</span>
-              <span className="text-sm leading-6 text-muted-foreground">{row.detail}</span>
+              <span className={`min-w-0 text-foreground [overflow-wrap:anywhere] ${CODE_TERM.test(row.term) ? "font-mono text-[0.8rem] font-medium leading-6" : "text-sm font-semibold leading-6"}`}>
+                {row.term}
+              </span>
+              <span className="min-w-0 text-sm leading-6 text-muted-foreground [overflow-wrap:anywhere]"><Prose text={row.detail} /></span>
             </div>
           ))}
         </div>
@@ -275,7 +286,7 @@ function LeftNav({ activeSlug, onNavigate }: { activeSlug?: string; onNavigate?:
       </a>
       {groups.map((g) => (
         <div key={g.group}>
-          <p className="px-3 font-mono text-[0.62rem] font-semibold uppercase tracking-wider text-muted-foreground/70">
+          <p className="px-3 text-xs font-medium text-muted-foreground">
             {g.group}
           </p>
           <ul className="mt-2 space-y-0.5">
@@ -287,10 +298,10 @@ function LeftNav({ activeSlug, onNavigate }: { activeSlug?: string; onNavigate?:
                     href={`/${p.slug}`}
                     onClick={onNavigate}
                     aria-current={active ? "page" : undefined}
-                    className={`focus-ring flex items-center gap-2 rounded-md border-l-2 px-3 py-1.5 transition-colors ${
+                    className={`focus-ring flex items-center gap-2 rounded-md px-3 py-1.5 transition-colors ${
                       active
-                        ? "border-l-coral bg-accent font-semibold text-accent-foreground"
-                        : "border-l-transparent text-muted-foreground hover:bg-secondary/60 hover:text-foreground"
+                        ? "bg-accent font-semibold text-accent-foreground"
+                        : "text-muted-foreground hover:bg-secondary/60 hover:text-foreground"
                     }`}
                   >
                     {p.title}
@@ -302,38 +313,6 @@ function LeftNav({ activeSlug, onNavigate }: { activeSlug?: string; onNavigate?:
         </div>
       ))}
     </nav>
-  );
-}
-
-/* --------------------------------------------------------- platform select */
-
-function PlatformSelector() {
-  const { platform, setPlatform, locked } = usePlatform();
-  const opts: { id: Platform; label: string }[] = [
-    { id: "android", label: "Android" },
-    { id: "ios", label: "iOS" },
-  ];
-  return (
-    <div
-      className="inline-flex rounded-lg border border-primary/12 bg-card p-0.5"
-      role="group"
-      aria-label="Platform"
-      title={locked ? "This page is single-platform" : "Choose your platform"}
-    >
-      {opts.map((o) => (
-        <button
-          key={o.id}
-          type="button"
-          disabled={locked && o.id !== platform}
-          onClick={() => setPlatform(o.id)}
-          className={`rounded-md px-2.5 py-1 font-mono text-[0.66rem] uppercase tracking-wide transition-colors disabled:opacity-40 ${
-            platform === o.id ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:text-foreground"
-          }`}
-        >
-          {o.label}
-        </button>
-      ))}
-    </div>
   );
 }
 
@@ -402,7 +381,7 @@ function SearchPalette({ open, onClose }: { open: boolean; onClose: () => void }
                 <span className="min-w-0 flex-1">
                   <span className="block truncate text-sm font-semibold text-foreground">{hit.heading}</span>
                   <span className="block truncate text-xs text-muted-foreground">
-                    {hit.title} · {hit.group}
+                    {hit.title}
                   </span>
                 </span>
                 {i === cursor ? <CornerDownLeft className="size-3.5 shrink-0 text-coral" /> : null}
@@ -430,8 +409,6 @@ function SearchButton({ onOpen }: { onOpen: () => void }) {
 }
 
 /* ------------------------------------------------------------------ shell */
-
-const STATUS_BADGE = "border-warning/60 bg-warning/20 text-[#8a5a00]";
 
 export function DocsShell({
   activeSlug,
@@ -512,11 +489,10 @@ export function DocsShell({
               <SoroqMark className="size-7" />
               <span className="text-[0.95rem] font-bold">Soroq Docs</span>
             </a>
-            <span className={`ml-1 hidden rounded-full border px-2 py-0.5 font-mono text-[0.58rem] uppercase tracking-wide sm:inline ${STATUS_BADGE}`}>
-              experimental · CLI {PRODUCT.cliVersion}
-            </span>
+            <a href="/product-status" className="focus-ring ml-1 hidden rounded text-sm text-muted-foreground hover:text-foreground sm:inline">
+              {PRODUCT.cliVersion}
+            </a>
             <div className="ml-auto flex items-center gap-2 sm:gap-3">
-              <PlatformSelector />
               <SearchButton onOpen={() => setSearch(true)} />
               <a
                 href={PRODUCT.hostedLoginUrl}
@@ -540,7 +516,7 @@ export function DocsShell({
             <main className="min-w-0 flex-1 py-8">{children}</main>
             {toc && toc.length > 0 ? (
               <aside className="sticky top-14 hidden h-[calc(100vh-3.5rem)] w-52 shrink-0 overflow-y-auto py-10 xl:block">
-                <p className="font-mono text-[0.62rem] font-semibold uppercase tracking-wider text-muted-foreground/70">
+                <p className="text-xs font-medium text-muted-foreground">
                   On this page
                 </p>
                 <ul className="mt-3 space-y-1 border-l border-primary/10 text-sm">
@@ -618,7 +594,7 @@ function PrevNext({ slug }: { slug: string }) {
           href={`/${prev.slug}`}
           className="focus-ring group flex flex-col rounded-xl border border-primary/10 bg-card px-4 py-3 transition-colors hover:bg-secondary/50"
         >
-          <span className="flex items-center gap-1.5 font-mono text-[0.62rem] uppercase tracking-wide text-muted-foreground">
+          <span className="flex items-center gap-1.5 text-xs text-muted-foreground">
             <ArrowLeft className="size-3" /> Previous
           </span>
           <span className="mt-1 font-semibold text-foreground">{prev.title}</span>
@@ -631,7 +607,7 @@ function PrevNext({ slug }: { slug: string }) {
           href={`/${next.slug}`}
           className="focus-ring group flex flex-col rounded-xl border border-primary/10 bg-card px-4 py-3 text-right transition-colors hover:bg-secondary/50"
         >
-          <span className="flex items-center justify-end gap-1.5 font-mono text-[0.62rem] uppercase tracking-wide text-muted-foreground">
+          <span className="flex items-center justify-end gap-1.5 text-xs text-muted-foreground">
             Next <ArrowRight className="size-3" />
           </span>
           <span className="mt-1 font-semibold text-foreground">{next.title}</span>
@@ -645,7 +621,7 @@ function PrevNext({ slug }: { slug: string }) {
 
 export function DocsLayout({ page }: { page: DocPage }) {
   useEffect(() => {
-    document.title = `Soroq | ${page.title}`;
+    document.title = `${page.title} | Soroq docs`;
     let link = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]');
     if (!link) {
       link = document.createElement("link");
@@ -663,19 +639,7 @@ export function DocsLayout({ page }: { page: DocPage }) {
     <DocsShell activeSlug={page.slug} lockPlatform={page.platform} toc={toc}>
       <article className={READING}>
         <Breadcrumb page={page} />
-        <div className="mt-4 flex flex-wrap items-center gap-2">
-          {page.platform ? (
-            <span className="rounded-full border border-blueprint/40 bg-blueprint/10 px-2.5 py-0.5 font-mono text-[0.6rem] uppercase tracking-wide text-blueprint">
-              {page.platform}
-            </span>
-          ) : null}
-          {page.status ? (
-            <span className={`rounded-full border px-2.5 py-0.5 font-mono text-[0.6rem] uppercase tracking-wide ${STATUS_BADGE}`}>
-              {page.status}
-            </span>
-          ) : null}
-        </div>
-        <h1 className="mt-3 text-[2rem] font-bold leading-[1.1] text-foreground sm:text-[2.4rem]">
+        <h1 className="mt-3 text-[2rem] font-bold leading-[1.1] tracking-[-0.03em] text-foreground sm:text-[2.4rem]">
           {page.title}
         </h1>
         <p className="mt-3 text-base leading-7 text-muted-foreground">{page.summary}</p>
@@ -686,7 +650,7 @@ export function DocsLayout({ page }: { page: DocPage }) {
 
         {page.related && page.related.length > 0 ? (
           <div className="mt-12 border-t border-primary/10 pt-6">
-            <p className="font-mono text-[0.62rem] font-semibold uppercase tracking-wider text-muted-foreground/70">
+            <p className="text-xs font-medium text-muted-foreground">
               Related
             </p>
             <div className="mt-3 flex flex-wrap gap-2">
