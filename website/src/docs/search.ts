@@ -52,31 +52,46 @@ function subsequence(hay: string, needle: string): boolean {
 }
 
 export function searchIndex(index: SearchEntry[], query: string, limit = 8): SearchHit[] {
+  const destinations = new Set<string>();
   return index
     .map((entry) => ({ ...entry, score: scoreEntry(entry, query) }))
     .filter((h) => h.score > 0)
     .sort((a, b) => b.score - a.score)
+    // Each guide and its first section can lead to the same anchor. Keep
+    // whichever match scored higher before limiting the result count.
+    .filter(({ slug, anchor }) => {
+      const href = slug + "#" + anchor;
+      if (destinations.has(href)) return false;
+      destinations.add(href);
+      return true;
+    })
     .slice(0, limit);
 }
 
 // Fetches and caches the static index once per session.
 let cache: SearchEntry[] | null = null;
 
-export function useSearchIndex(): SearchEntry[] {
-  const [index, setIndex] = useState<SearchEntry[]>(cache ?? []);
+export function useSearchIndex() {
+  const [index, setIndex] = useState<SearchEntry[] | null>(cache);
+  const [failed, setFailed] = useState(false);
   useEffect(() => {
     if (cache) return;
-    let alive = true;
-    void fetch("/search-index.json")
-      .then((r) => (r.ok ? r.json() : []))
-      .then((data: SearchEntry[]) => {
-        cache = Array.isArray(data) ? data : [];
-        if (alive) setIndex(cache);
+    const controller = new AbortController();
+    void fetch("/search-index.json", { signal: controller.signal })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data: SearchEntry[] | null) => {
+        if (controller.signal.aborted) return;
+        if (!Array.isArray(data) || !data.length) {
+          setFailed(true);
+          return;
+        }
+        cache = data;
+        setIndex(data);
       })
-      .catch(() => undefined);
-    return () => {
-      alive = false;
-    };
+      .catch(() => {
+        if (!controller.signal.aborted) setFailed(true);
+      });
+    return () => controller.abort();
   }, []);
-  return index;
+  return { index, failed };
 }

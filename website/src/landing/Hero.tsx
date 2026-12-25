@@ -1,3 +1,4 @@
+import { siteLinks } from "@/shared/siteLinks";
 import { useEffect, useRef, useState } from "react";
 import { ArrowRight, ArrowUpRight, CirclePlay, Menu, X } from "lucide-react";
 import { Wordmark } from "@/components/SoroqMark";
@@ -10,7 +11,7 @@ const links = [
   ["How it works", "#how"],
   ["Compatibility", "#patches"],
   ["FAQ", "#faq"],
-  ["Docs", PRODUCT.docsUrl],
+  ["Docs", siteLinks.docs],
 ];
 
 export function Header() {
@@ -76,12 +77,12 @@ export function Header() {
               onClick={() => setOpen(false)}
             >
               {label}
-              {href === PRODUCT.docsUrl && <ArrowUpRight size={15} />}
+              {href === siteLinks.docs && <ArrowUpRight size={15} />}
             </a>
           ))}
         </div>
         <div className="account">
-          <a className="action compact" href={PRODUCT.consoleUrl}>
+          <a className="action compact" href={siteLinks.console}>
             Sign in <ArrowUpRight size={16} />
           </a>
         </div>
@@ -110,13 +111,13 @@ export function Hero() {
             </a>
           </div>
           <div className="platforms">
-            <a href={PRODUCT.docsUrl + "ios-quickstart"}>
+            <a href={siteLinks.guide("ios-quickstart")}>
               <AppleLogo className="size-4" /> iOS
             </a>
-            <a href={PRODUCT.docsUrl + "android-quickstart"}>
+            <a href={siteLinks.guide("android-quickstart")}>
               <AndroidLogo className="size-5" /> Android
             </a>
-            <a href={PRODUCT.docsUrl + "product-status"}>Flutter {PRODUCT.flutterVersion}</a>
+            <a href={siteLinks.guide("product-status")}>Flutter {PRODUCT.flutterVersion}</a>
           </div>
         </div>
         <PatchStack />

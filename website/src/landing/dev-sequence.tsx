@@ -1,3 +1,4 @@
+import { siteLinks } from "@/shared/siteLinks";
 import { useState } from "react";
 import { ArrowUpRight, Terminal } from "lucide-react";
 import { installCommand, PRODUCT } from "@/lib/productConstants";
@@ -19,14 +20,14 @@ const SETUP = [
       { label: "iOS", code: "soroq setup ios" },
       { label: "Android + iOS", code: "soroq setup --platforms=android,ios" },
     ],
-    link: PRODUCT.docsUrl + "installation",
+    link: siteLinks.guide("installation"),
     label: "Installation guide",
   },
   {
     title: "Check app",
     body: "Run from your Flutter project. Init adds the package and config. Back up your signing seed before you ship.",
     code: "soroq init\nsoroq doctor",
-    link: PRODUCT.docsUrl + "soroq-yaml-reference",
+    link: siteLinks.guide("soroq-yaml-reference"),
     label: "Files and signing seed",
   },
 ];

@@ -35,6 +35,8 @@ export function headForRoute(route: ResolvedRoute): HeadMeta {
         title: CONSOLE_TITLE,
         description: CONSOLE_DESCRIPTION,
       };
+    case "not-found":
+      return { canonical: "", title: "Page not found | Soroq" };
     case "home":
     default:
       return { canonical: `${MARKETING_ORIGIN}/` };
@@ -47,15 +49,15 @@ export function useCanonicalHead(route: ResolvedRoute): void {
   const { canonical, title, description } = headForRoute(route);
 
   useEffect(() => {
-    let link = document.head.querySelector<HTMLLinkElement>(
-      'link[rel="canonical"]',
-    );
-    if (!link) {
-      link = document.createElement("link");
-      link.rel = "canonical";
-      document.head.appendChild(link);
+    if (canonical) {
+      let link = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+      if (!link) {
+        link = document.createElement("link");
+        link.rel = "canonical";
+        document.head.appendChild(link);
+      }
+      link.href = canonical;
     }
-    link.href = canonical;
 
     if (title) {
       document.title = title;

@@ -1,18 +1,5 @@
-// Soroq docs shell — "precision release field manual".
-// Warm off-white reading surface, deep-ink text, monospace code, signal colors
-// (green=verified, amber=staged, red=rollback, mint=nav). Persistent grouped
-// left nav, Cmd+K search, Android|iOS platform selector, right "On this page",
-// mobile drawer, breadcrumb, prev/next, deep-linkable headings, typed callouts,
-// and platform-specific code tabs. A single readable reading column.
-
-import {
-  createContext,
-  useContext,
-  useEffect,
-  useMemo,
-  useState,
-  type ReactNode,
-} from "react";
+// Shared reading layout, navigation and keyboard search for all guides.
+import { createContext, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import {
   AlertCircle,
   ArrowLeft,
@@ -21,7 +8,7 @@ import {
   CheckCircle2,
   ChevronRight,
   CornerDownLeft,
-  ExternalLink,
+  ArrowUpRight,
   FlaskConical,
   Info,
   Layers,
@@ -32,19 +19,15 @@ import {
   X,
 } from "lucide-react";
 
-import { SoroqMark } from "@/components/SoroqMark";
+import { Brand } from "@/shared/Brand";
+import { Overlay } from "@/shared/Overlay";
+import { siteLinks } from "@/shared/siteLinks";
+import "./docs.css";
 import { PRODUCT } from "@/lib/productConstants";
 import { CommandBlock } from "@/shared/primitives";
 import { anchorFor, navModel, prevNext } from "@/docs/registry";
 import { searchIndex, useSearchIndex, type SearchHit } from "@/docs/search";
-import type {
-  CalloutTone,
-  DocCallout,
-  DocEnvVar,
-  DocPage,
-  DocSection,
-  Platform,
-} from "@/docs/types";
+import type { CalloutTone, DocCallout, DocEnvVar, DocPage, DocSection, Platform } from "@/docs/types";
 
 const READING = "mx-auto w-full max-w-[46rem]";
 
@@ -78,7 +61,10 @@ function readStoredPlatform(): Platform {
 function Prose({ text }: { text: string }) {
   return text.split("`").map((part, i) =>
     i % 2 === 1 ? (
-      <code key={i} className="rounded bg-secondary px-1 py-0.5 font-mono text-[0.88em] text-foreground [overflow-wrap:anywhere]">
+      <code
+        key={i}
+        className="rounded bg-secondary px-1 py-0.5 font-mono text-[0.88em] text-foreground [overflow-wrap:anywhere]"
+      >
         {part}
       </code>
     ) : (
@@ -89,17 +75,14 @@ function Prose({ text }: { text: string }) {
 
 /* ---------------------------------------------------------------- callouts */
 
-const TONE: Record<
-  CalloutTone,
-  { border: string; bg: string; icon: string; Icon: typeof Info; label: string }
-> = {
-  note: { border: "border-l-blueprint", bg: "bg-blueprint/[0.08]", icon: "text-blueprint", Icon: Info, label: "Note" },
-  warning: { border: "border-l-[#d9a441]", bg: "bg-warning/10", icon: "text-warning-foreground", Icon: AlertCircle, label: "Warning" },
-  experimental: { border: "border-l-violet", bg: "bg-violet/[0.1]", icon: "text-violet", Icon: FlaskConical, label: "Experimental" },
-  device: { border: "border-l-coral", bg: "bg-coral/[0.08]", icon: "text-coral", Icon: Smartphone, label: "Device only" },
-  verified: { border: "border-l-signal", bg: "bg-signal/[0.1]", icon: "text-signal", Icon: CheckCircle2, label: "Verified" },
-  staged: { border: "border-l-[#d9a441]", bg: "bg-warning/10", icon: "text-warning-foreground", Icon: Layers, label: "Staged" },
-  rollback: { border: "border-l-destructive", bg: "bg-destructive/[0.08]", icon: "text-destructive", Icon: RotateCcw, label: "Rollback" },
+const TONE: Record<CalloutTone, { bg: string; icon: string; Icon: typeof Info; label: string }> = {
+  note: { bg: "bg-blueprint/[0.08]", icon: "text-blueprint", Icon: Info, label: "Note" },
+  warning: { bg: "bg-warning/10", icon: "text-warning-foreground", Icon: AlertCircle, label: "Warning" },
+  experimental: { bg: "bg-violet/[0.1]", icon: "text-violet", Icon: FlaskConical, label: "Experimental" },
+  device: { bg: "bg-coral/[0.08]", icon: "text-coral", Icon: Smartphone, label: "Device only" },
+  verified: { bg: "bg-signal/[0.1]", icon: "text-signal", Icon: CheckCircle2, label: "Verified" },
+  staged: { bg: "bg-warning/10", icon: "text-warning-foreground", Icon: Layers, label: "Staged" },
+  rollback: { bg: "bg-destructive/[0.08]", icon: "text-destructive", Icon: RotateCcw, label: "Rollback" },
 };
 
 function Callout({ callout }: { callout: DocCallout }) {
@@ -110,7 +93,9 @@ function Callout({ callout }: { callout: DocCallout }) {
       <Icon className={`mt-0.5 size-4 shrink-0 ${t.icon}`} />
       <div className="min-w-0">
         <p className="text-sm font-semibold text-foreground">{callout.title ?? t.label}</p>
-        <p className="mt-1 text-sm leading-6 text-muted-foreground"><Prose text={callout.body} /></p>
+        <p className="mt-1 text-sm leading-6 text-muted-foreground">
+          <Prose text={callout.body} />
+        </p>
       </div>
     </div>
   );
@@ -142,7 +127,9 @@ function EnvBlock({ env }: { env: DocEnvVar[] }) {
                 <code className="font-mono text-[0.72rem] font-semibold text-foreground">{e.name}</code>
                 <span className={`text-xs ${o.cls}`}>{o.text}</span>
               </div>
-              <span className="text-sm leading-6 text-muted-foreground"><Prose text={e.note} /></span>
+              <span className="text-sm leading-6 text-muted-foreground">
+                <Prose text={e.note} />
+              </span>
             </div>
           );
         })}
@@ -165,10 +152,12 @@ function CodeTabs({ section }: { section: DocSection }) {
           <button
             key={tab.platform}
             type="button"
+            aria-pressed={tab.platform === active.platform}
+            disabled={locked && tab.platform !== active.platform}
             onClick={() => !locked && setPlatform(tab.platform)}
             className={`focus-ring rounded-md px-3 py-1.5 text-sm font-medium transition-colors ${
               tab.platform === active.platform
-                ? "bg-coral text-coral-foreground"
+                ? "bg-foreground text-background"
                 : "bg-card text-muted-foreground hover:bg-accent"
             }`}
           >
@@ -187,7 +176,9 @@ function OutputLine({ text }: { text: string }) {
   return (
     <div className="mt-3 flex items-start gap-2 rounded-lg border border-primary/10 bg-secondary/50 px-3.5 py-2.5">
       <span className="shrink-0 text-[0.8rem] leading-6 text-muted-foreground">Prints</span>
-      <code className="min-w-0 font-mono text-[0.78rem] leading-6 text-foreground [overflow-wrap:anywhere]">{text}</code>
+      <code className="min-w-0 font-mono text-[0.78rem] leading-6 text-foreground [overflow-wrap:anywhere]">
+        {text}
+      </code>
     </div>
   );
 }
@@ -199,10 +190,10 @@ function SectionView({ section }: { section: DocSection }) {
   const id = section.anchor || anchorFor(section.heading);
   return (
     <section id={id} className="scroll-mt-24 pt-10">
-      <h2 className="group relative text-[1.35rem] font-bold leading-tight text-foreground">
+      <h2 className="group relative">
         <a
           href={`#${id}`}
-          className="focus-ring absolute -left-5 hidden text-coral opacity-0 transition-opacity group-hover:opacity-100 sm:inline"
+          className="focus-ring absolute -left-5 hidden text-coral opacity-0 transition-opacity group-hover:opacity-100 focus-visible:opacity-100 sm:inline"
           aria-label={`Link to ${section.heading}`}
         >
           #
@@ -211,11 +202,15 @@ function SectionView({ section }: { section: DocSection }) {
       </h2>
 
       {section.cwd ? (
-        <p className="mt-1.5 text-[0.8rem] text-muted-foreground">Run in the directory that holds pubspec.yaml</p>
+        <p className="mt-1.5 text-[0.8rem] text-muted-foreground">
+          Run in the directory that holds pubspec.yaml
+        </p>
       ) : null}
 
       {section.intro ? (
-        <p className="mt-3 text-[0.95rem] leading-7 text-muted-foreground"><Prose text={section.intro} /></p>
+        <p className="mt-3 text-[0.95rem] leading-7 text-muted-foreground">
+          <Prose text={section.intro} />
+        </p>
       ) : null}
 
       {section.env && section.env.length > 0 ? <EnvBlock env={section.env} /> : null}
@@ -239,10 +234,14 @@ function SectionView({ section }: { section: DocSection }) {
               key={row.term}
               className={`grid gap-1 px-4 py-3.5 sm:grid-cols-[0.4fr_1fr] sm:gap-4 ${i > 0 ? "border-t border-primary/10" : ""}`}
             >
-              <span className={`min-w-0 text-foreground [overflow-wrap:anywhere] ${CODE_TERM.test(row.term) ? "font-mono text-[0.8rem] font-medium leading-6" : "text-sm font-semibold leading-6"}`}>
+              <span
+                className={`min-w-0 text-foreground [overflow-wrap:anywhere] ${CODE_TERM.test(row.term) ? "font-mono text-[0.8rem] font-medium leading-6" : "text-sm font-semibold leading-6"}`}
+              >
                 {row.term}
               </span>
-              <span className="min-w-0 text-sm leading-6 text-muted-foreground [overflow-wrap:anywhere]"><Prose text={row.detail} /></span>
+              <span className="min-w-0 text-sm leading-6 text-muted-foreground [overflow-wrap:anywhere]">
+                <Prose text={row.detail} />
+              </span>
             </div>
           ))}
         </div>
@@ -275,10 +274,13 @@ function LeftNav({ activeSlug, onNavigate }: { activeSlug?: string; onNavigate?:
   return (
     <nav aria-label="Docs" className="space-y-6 text-sm">
       <a
-        href="/"
+        href={siteLinks.docs}
         onClick={onNavigate}
+        aria-current={activeSlug === "" ? "page" : undefined}
         className={`focus-ring flex items-center gap-2 rounded-md px-3 py-1.5 font-semibold transition-colors ${
-          activeSlug === "" ? "bg-accent text-accent-foreground" : "text-muted-foreground hover:text-foreground"
+          activeSlug === ""
+            ? "bg-accent text-accent-foreground"
+            : "text-muted-foreground hover:text-foreground"
         }`}
       >
         <BookOpen className="size-4 text-coral" />
@@ -286,9 +288,7 @@ function LeftNav({ activeSlug, onNavigate }: { activeSlug?: string; onNavigate?:
       </a>
       {groups.map((g) => (
         <div key={g.group}>
-          <p className="px-3 text-xs font-medium text-muted-foreground">
-            {g.group}
-          </p>
+          <p className="px-3 text-xs font-medium text-muted-foreground">{g.group}</p>
           <ul className="mt-2 space-y-0.5">
             {g.pages.map((p) => {
               const active = p.slug === activeSlug;
@@ -318,80 +318,94 @@ function LeftNav({ activeSlug, onNavigate }: { activeSlug?: string; onNavigate?:
 
 /* -------------------------------------------------------------- search UI */
 
-function SearchPalette({ open, onClose }: { open: boolean; onClose: () => void }) {
-  const index = useSearchIndex();
+function SearchPalette({ onClose }: { onClose: () => void }) {
+  const { index, failed } = useSearchIndex();
   const [q, setQ] = useState("");
   const [cursor, setCursor] = useState(0);
-  const hits: SearchHit[] = useMemo(
-    () => (q.trim() ? searchIndex(index, q) : []),
-    [index, q],
-  );
-
+  const hits: SearchHit[] = useMemo(() => (index ? searchIndex(index, q) : []), [index, q]);
+  const list = useRef<HTMLUListElement>(null);
   useEffect(() => {
-    if (!open) setQ("");
-    setCursor(0);
-  }, [open, q]);
-
-  if (!open) return null;
-
-  const go = (hit: SearchHit) => {
+    list.current?.children[cursor]?.scrollIntoView({ block: "nearest" });
+  }, [cursor, q]);
+  function go(hit: SearchHit) {
+    onClose();
     window.location.href = `/${hit.slug}#${hit.anchor}`;
-  };
-
+  }
   return (
-    <div
-      className="fixed inset-0 z-50 flex items-start justify-center bg-black/65 px-4 pt-[12vh] backdrop-blur-sm"
-      onClick={onClose}
-    >
-      <div
-        className="w-full max-w-xl overflow-hidden rounded-2xl border border-primary/10 bg-card shadow-card"
-        onClick={(e) => e.stopPropagation()}
-      >
-        <div className="flex items-center gap-3 border-b border-primary/10 px-4">
-          <Search className="size-4 text-muted-foreground" />
-          <input
-            autoFocus
-            aria-label="Search the docs"
-            value={q}
-            onChange={(e) => setQ(e.target.value)}
-            onKeyDown={(e) => {
-              if (e.key === "ArrowDown") { e.preventDefault(); setCursor((c) => Math.min(c + 1, hits.length - 1)); }
-              else if (e.key === "ArrowUp") { e.preventDefault(); setCursor((c) => Math.max(c - 1, 0)); }
-              else if (e.key === "Enter" && hits[cursor]) go(hits[cursor]);
-              else if (e.key === "Escape") onClose();
-            }}
-            placeholder="Search the docs..."
-            className="w-full bg-transparent py-3.5 text-sm text-foreground outline-none placeholder:text-muted-foreground"
-          />
-          <kbd className="rounded border border-primary/15 px-1.5 py-0.5 font-mono text-[0.6rem] text-muted-foreground">esc</kbd>
-        </div>
-        <ul className="max-h-[52vh] overflow-y-auto p-2">
-          {q.trim() && hits.length === 0 ? (
-            <li className="px-3 py-6 text-center text-sm text-muted-foreground">No matches</li>
-          ) : null}
-          {hits.map((hit, i) => (
-            <li key={`${hit.slug}#${hit.anchor}`}>
-              <button
-                type="button"
-                onMouseEnter={() => setCursor(i)}
-                onClick={() => go(hit)}
-                className={`focus-ring flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-left transition-colors ${
-                  i === cursor ? "bg-accent" : "hover:bg-secondary/60"
-                }`}
-              >
-                <span className="min-w-0 flex-1">
-                  <span className="block truncate text-sm font-semibold text-foreground">{hit.heading}</span>
-                  <span className="block truncate text-xs text-muted-foreground">
-                    {hit.title}
-                  </span>
-                </span>
-                {i === cursor ? <CornerDownLeft className="size-3.5 shrink-0 text-coral" /> : null}
-              </button>
-            </li>
-          ))}
-        </ul>
+    <Overlay title="Search documentation" onDismiss={onClose}>
+      <div className="flex items-center gap-3 border-b border-border px-4">
+        <Search className="size-4 text-muted-foreground" />
+        <input
+          data-initial-focus
+          aria-label="Search the docs"
+          role="combobox"
+          aria-expanded={hits.length > 0}
+          aria-controls="results"
+          aria-activedescendant={hits[cursor] ? "result-" + cursor : undefined}
+          autoComplete="off"
+          value={q}
+          onChange={(e) => {
+            setQ(e.target.value);
+            setCursor(0);
+          }}
+          onKeyDown={(e) => {
+            if (e.nativeEvent.isComposing || !hits.length) return;
+            if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+              e.preventDefault();
+              setCursor((c) => (c + (e.key === "ArrowDown" ? 1 : -1) + hits.length) % hits.length);
+            } else if (e.key === "Enter" && hits[cursor]) go(hits[cursor]);
+          }}
+          placeholder="Search the docs..."
+          className="w-full min-w-0 bg-transparent py-4 text-base outline-none placeholder:text-muted-foreground"
+        />
+        <button
+          className="focus-ring rounded-md p-2 text-muted-foreground hover:bg-muted"
+          type="button"
+          onClick={onClose}
+          aria-label="Close search"
+        >
+          <X size={18} />
+        </button>
       </div>
-    </div>
+      <ul
+        ref={list}
+        id="results"
+        role="listbox"
+        aria-label="Search results"
+        className="max-h-[52vh] overflow-y-auto p-2 empty:hidden"
+      >
+        {hits.map((hit, i) => (
+          <li
+            key={hit.slug + "#" + hit.anchor}
+            id={"result-" + i}
+            role="option"
+            aria-selected={cursor === i}
+            onPointerMove={(e) => {
+              if (e.pointerType === "mouse") setCursor(i);
+            }}
+            onClick={() => go(hit)}
+            className="flex w-full cursor-pointer items-center gap-3 rounded-lg px-3 py-2.5 text-left aria-selected:bg-accent"
+          >
+            <span className="min-w-0 flex-1">
+              <span className="block text-sm font-medium">{hit.heading}</span>
+              <span className="block text-xs text-muted-foreground">{hit.title}</span>
+            </span>
+            {i === cursor && <CornerDownLeft className="size-4 text-brand" />}
+          </li>
+        ))}
+      </ul>
+      {!hits.length && (
+        <p role="status" className="px-5 py-4 text-sm text-muted-foreground">
+          {failed
+            ? "Search is unavailable. Reopen search to try again."
+            : !index
+              ? "Loading guides…"
+              : q.trim()
+                ? "No results. Try a command or a platform name."
+                : "Search for a command, platform, or topic."}
+        </p>
+      )}
+    </Overlay>
   );
 }
 
@@ -400,11 +414,20 @@ function SearchButton({ onOpen }: { onOpen: () => void }) {
     <button
       type="button"
       onClick={onOpen}
+      aria-haspopup="dialog"
+      aria-keyshortcuts="Meta+k Control+k"
       className="focus-ring inline-flex items-center gap-2 rounded-lg border border-primary/12 bg-card px-3 py-1.5 text-sm text-muted-foreground transition-colors hover:bg-secondary/60"
     >
       <Search className="size-3.5" />
-      <span className="sr-only sm:not-sr-only">Search<span className="sr-only"> the docs</span></span>
-      <kbd aria-hidden="true" className="hidden rounded border border-primary/15 px-1.5 font-mono text-[0.6rem] sm:inline">⌘K</kbd>
+      <span className="sr-only sm:not-sr-only">
+        Search<span className="sr-only"> the docs</span>
+      </span>
+      <kbd
+        aria-hidden="true"
+        className="hidden rounded border border-primary/15 px-1.5 font-mono text-[0.6rem] sm:inline"
+      >
+        ⌘K
+      </kbd>
     </button>
   );
 }
@@ -446,6 +469,7 @@ export function DocsShell({
     const onKey = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
         e.preventDefault();
+        setDrawer(false);
         setSearch(true);
       }
     };
@@ -474,57 +498,57 @@ export function DocsShell({
 
   return (
     <PlatformContext.Provider value={{ platform, setPlatform, locked: !!lockPlatform }}>
-      <div className="manual min-h-screen bg-page text-foreground">
-        {/* top bar */}
-        <header className="sticky top-0 z-40 border-b border-primary/10 bg-page/85 backdrop-blur-xl">
-          <div className="mx-auto flex h-14 max-w-[88rem] items-center gap-3 px-4 sm:px-6">
+      <div className="manual min-h-screen bg-background text-foreground">
+        <a className="skip-doc" href="#article">
+          Skip to content
+        </a>
+        <header className="docs-header">
+          <div className="manual-width">
             <button
               type="button"
               onClick={() => setDrawer(true)}
-              className="focus-ring -ml-1 rounded-md p-1.5 text-muted-foreground hover:text-foreground lg:hidden"
+              className="focus-ring -ml-2 rounded-md p-2 lg:hidden"
+              aria-haspopup="dialog"
               aria-label="Open navigation"
             >
-              <Menu className="size-5" />
+              <Menu size={20} />
             </button>
-            <a href="/" className="focus-ring flex items-center gap-2.5 rounded-lg">
-              <SoroqMark className="size-7" />
-              <span className="text-[0.95rem] font-bold">Soroq Docs</span>
-            </a>
-            <a href="/product-status" className="focus-ring ml-1 hidden rounded text-sm text-muted-foreground hover:text-foreground sm:inline">
+            <Brand area="Docs" />
+            <a
+              href="/product-status"
+              className="focus-ring hidden rounded text-sm text-muted-foreground md:inline"
+            >
               {PRODUCT.cliVersion}
             </a>
-            <div className="ml-auto flex items-center gap-2 sm:gap-3">
+            <div className="docs-tools">
               <SearchButton onOpen={() => setSearch(true)} />
-              <a
-                href={PRODUCT.hostedLoginUrl}
-                className="focus-ring hidden items-center gap-1.5 rounded-lg border border-primary/12 bg-card px-3 py-1.5 text-sm font-semibold text-foreground transition-colors hover:bg-secondary/60 sm:inline-flex"
-              >
-                soroq.dev
-                <ExternalLink className="size-3.5 text-coral" />
+              <a href={siteLinks.console} className="site-link focus-ring">
+                Console <ArrowUpRight />
               </a>
             </div>
           </div>
         </header>
 
-        <div className="mx-auto flex max-w-[88rem] gap-8 px-4 sm:px-6">
+        <div className="manual-width flex gap-8">
           {/* left nav (desktop) */}
-          <aside aria-label="Documentation navigation" className="sticky top-14 hidden h-[calc(100vh-3.5rem)] w-56 shrink-0 overflow-y-auto py-8 lg:block">
+          <aside aria-label="Documentation navigation" className="guide-rail hidden w-56 lg:block">
             <LeftNav activeSlug={activeSlug} />
           </aside>
 
           {/* content + right toc */}
           <div className="flex min-w-0 flex-1 gap-8">
-            <main className="min-w-0 flex-1 py-8">{children}</main>
+            <main id="article" tabIndex={-1} className="min-w-0 flex-1 pb-14 pt-8 lg:pt-10">
+              {children}
+            </main>
             {toc && toc.length > 0 ? (
-              <aside aria-label="On this page" className="sticky top-14 hidden h-[calc(100vh-3.5rem)] w-52 shrink-0 overflow-y-auto py-10 xl:block">
-                <p className="text-xs font-medium text-muted-foreground">
-                  On this page
-                </p>
+              <aside aria-label="On this page" className="guide-rail hidden w-52 xl:block">
+                <p className="text-xs font-medium text-muted-foreground">On this page</p>
                 <ul className="mt-3 space-y-1 border-l border-primary/10 text-sm">
                   {toc.map((item) => (
                     <li key={item.anchor}>
                       <a
                         href={`#${item.anchor}`}
+                        aria-current={activeAnchor === item.anchor ? "location" : undefined}
                         className={`-ml-px block border-l-2 py-1 pl-3 transition-colors ${
                           activeAnchor === item.anchor
                             ? "border-l-coral font-semibold text-foreground"
@@ -541,31 +565,15 @@ export function DocsShell({
           </div>
         </div>
 
-        {/* mobile drawer */}
-        {drawer ? (
-          <div className="fixed inset-0 z-50 lg:hidden" onClick={() => setDrawer(false)}>
-            <div className="absolute inset-0 bg-black/65 backdrop-blur-sm" />
-            <div
-              className="absolute left-0 top-0 h-full w-72 max-w-[82vw] overflow-y-auto border-r border-primary/10 bg-page p-5"
-              onClick={(e) => e.stopPropagation()}
-            >
-              <div className="mb-6 flex items-center justify-between">
-                <span className="text-sm font-bold">Documentation</span>
-                <button
-                  type="button"
-                  onClick={() => setDrawer(false)}
-                  className="focus-ring rounded-md p-1 text-muted-foreground hover:text-foreground"
-                  aria-label="Close navigation"
-                >
-                  <X className="size-5" />
-                </button>
-              </div>
-              <LeftNav activeSlug={activeSlug} onNavigate={() => setDrawer(false)} />
-            </div>
-          </div>
-        ) : null}
-
-        <SearchPalette open={search} onClose={() => setSearch(false)} />
+        {drawer && (
+          <Overlay drawer title="Documentation" onDismiss={() => setDrawer(false)}>
+            <LeftNav activeSlug={activeSlug} onNavigate={() => setDrawer(false)} />
+            <a href={siteLinks.console} className="site-link focus-ring mt-5 px-3">
+              Console <ArrowUpRight />
+            </a>
+          </Overlay>
+        )}
+        {search && <SearchPalette onClose={() => setSearch(false)} />}
       </div>
     </PlatformContext.Provider>
   );
@@ -576,7 +584,9 @@ export function DocsShell({
 function Breadcrumb({ page }: { page: DocPage }) {
   return (
     <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-xs text-muted-foreground">
-      <a href="/" className="focus-ring rounded hover:text-foreground">Docs</a>
+      <a href={siteLinks.docs} className="focus-ring rounded hover:text-foreground">
+        Docs
+      </a>
       <ChevronRight className="size-3" />
       <span>{page.group}</span>
       <ChevronRight className="size-3" />
@@ -622,6 +632,10 @@ function PrevNext({ slug }: { slug: string }) {
 
 export function DocsLayout({ page }: { page: DocPage }) {
   useEffect(() => {
+    // Browsers can resolve the fragment before the React article has mounted.
+    if (window.location.hash && !window.scrollY) {
+      document.getElementById(window.location.hash.slice(1))?.scrollIntoView({ behavior: "instant" });
+    }
     document.title = `${page.title} | Soroq docs`;
     let link = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]');
     if (!link) {
@@ -640,9 +654,7 @@ export function DocsLayout({ page }: { page: DocPage }) {
     <DocsShell activeSlug={page.slug} lockPlatform={page.platform} toc={toc}>
       <article className={READING}>
         <Breadcrumb page={page} />
-        <h1 className="mt-3 text-[2rem] font-bold leading-[1.1] tracking-[-0.03em] text-foreground sm:text-[2.4rem]">
-          {page.title}
-        </h1>
+        <h1 className="mt-4">{page.title}</h1>
         <p className="mt-3 text-base leading-7 text-muted-foreground">{page.summary}</p>
 
         {page.sections.map((section) => (
@@ -651,16 +663,10 @@ export function DocsLayout({ page }: { page: DocPage }) {
 
         {page.related && page.related.length > 0 ? (
           <div className="mt-12 border-t border-primary/10 pt-6">
-            <p className="text-xs font-medium text-muted-foreground">
-              Related
-            </p>
+            <p className="text-xs font-medium text-muted-foreground">Related</p>
             <div className="mt-3 flex flex-wrap gap-2">
               {page.related.map((r) => (
-                <a
-                  key={r.slug}
-                  href={`/${r.slug}`}
-                  className="focus-ring inline-flex items-center gap-1.5 rounded-full border border-primary/10 bg-card px-3 py-1.5 text-xs font-semibold text-foreground transition-colors hover:bg-accent"
-                >
+                <a key={r.slug} href={`/${r.slug}`} className="site-link focus-ring mr-4 py-1">
                   <ArrowRight className="size-3 text-coral" />
                   {r.label}
                 </a>

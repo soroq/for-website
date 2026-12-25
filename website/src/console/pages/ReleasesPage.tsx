@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { ArrowLeft, ChevronRight } from "lucide-react";
-import { CopyButton } from "@/operator/components/OperatorAnalyticsPage";
+import { CopyButton } from "@/shared/primitives";
 import { formatCount, formatDateTime, platformName, shortId, type Release } from "../model";
 import type { VersionRow } from "../versions";
 import { Absent, Code, EmptyCard, PlatformChips, SectionHeader, TableShell, Th } from "../ui";
@@ -40,8 +40,42 @@ export function ReleasesPage({
       </EmptyCard>
     );
   }
+  const compact = (
+    <ul aria-label="Releases">
+      {versions.map((v) => (
+        <li key={v.key}>
+          <h2 className="flex flex-wrap items-center gap-2 bg-muted px-4 py-2.5 text-sm font-semibold">
+            {v.version}
+            {v.disambiguator && <span className="font-mono text-xs font-normal">{v.disambiguator}</span>}
+            {v.channel !== "stable" && <span className="font-normal">{v.channel} channel</span>}
+          </h2>
+          {v.releases.map((release) => {
+            const count = patchCount(patchRows, release.id);
+            return (
+              <button
+                key={release.id}
+                type="button"
+                onClick={() => onOpenRelease(release.id)}
+                className="focus-ring flex w-full items-center gap-4 border-t border-border p-4 text-left hover:bg-muted"
+              >
+                <span className="min-w-0 flex-1">
+                  <span className="flex flex-wrap justify-between gap-1 text-sm font-medium">
+                    {platformName(release.platform, release.platformRaw)}
+                    <span>{count} {count === 1 ? "patch" : "patches"}</span>
+                  </span>
+                  <span className="my-1 block truncate font-mono text-xs">{release.id}</span>
+                  <span className="block text-xs text-muted-foreground">{formatDateTime(release.createdAt)}</span>
+                </span>
+                <ChevronRight size={16} aria-hidden="true" />
+              </button>
+            );
+          })}
+        </li>
+      ))}
+    </ul>
+  );
   return (
-    <TableShell minWidth={820}>
+    <TableShell label="Releases" compact={compact} minWidth={820}>
       <thead className="border-b border-border">
         <tr>
           <Th>Release</Th>
@@ -71,12 +105,12 @@ export function ReleasesPage({
           {v.releases.map((release) => (
             <tr key={release.id} className="cursor-pointer hover:bg-muted" onClick={() => onOpenRelease(release.id)}>
               <td className="px-4 py-2.5">
-                <button type="button" className="focus-ring rounded text-left font-mono text-xs" onClick={() => onOpenRelease(release.id)}>
+                <button type="button" className="focus-ring rounded text-left font-mono text-xs [overflow-wrap:anywhere]" onClick={(event) => {event.stopPropagation(); onOpenRelease(release.id);}}>
                   {release.id}
                 </button>
               </td>
               <td className="px-4 py-2.5">{platformName(release.platform, release.platformRaw)}</td>
-              <td className="px-4 py-2.5 font-mono text-xs text-secondary-foreground" title={release.engineRevision}>
+              <td className="px-4 py-2.5 font-mono text-xs text-secondary-foreground [overflow-wrap:anywhere]" title={release.engineRevision}>
                 {engineLabel(release.engineRevision) || <Absent title="Not recorded for this release" />}
               </td>
               <td className="px-4 py-2.5 text-right tabular-nums">{patchCount(patchRows, release.id)}</td>
@@ -97,7 +131,7 @@ function Fact({ label, value, sub }: { label: string; value: ReactNode; sub?: st
     <div className="min-w-0">
       <dt className="text-xs text-muted-foreground">{label}</dt>
       <dd className="mt-0.5 text-xl font-semibold tabular-nums tracking-tight">{value}</dd>
-      {sub ? <p className="text-xs text-muted-foreground">{sub}</p> : null}
+      {sub ? <dd className="text-xs text-muted-foreground">{sub}</dd> : null}
     </div>
   );
 }

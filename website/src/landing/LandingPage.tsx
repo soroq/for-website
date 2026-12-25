@@ -1,3 +1,4 @@
+import { siteLinks } from "@/shared/siteLinks";
 import { useLayoutEffect } from "react";
 import { ArrowRight, ArrowUpRight, Check, FileCode2, Package, Plus, Smartphone } from "lucide-react";
 import { Wordmark } from "@/components/SoroqMark";
@@ -8,7 +9,6 @@ import { SafetyShelf } from "./safety-shelf";
 import { DevSequence } from "./dev-sequence";
 import "./landing.css";
 
-const docs = PRODUCT.docsUrl;
 const FAQ = [
   {
     q: "Can I patch an app that’s already in the store?",
@@ -21,7 +21,7 @@ const FAQ = [
   {
     q: "How does the app verify a patch?",
     a: "The device checks the signature and file digest, then confirms the patch matches its build and channel. If any check fails, the app keeps running the current code.",
-    link: { label: "Read the security model", href: docs + "security-model" },
+    link: { label: "Read the security model", href: siteLinks.guide("security-model") },
   },
   {
     q: "How do I limit the first rollout?",
@@ -48,7 +48,7 @@ function Compatibility() {
         <div>
           <h2>What can you patch?</h2>
         </div>
-        <a className="inline-link" href={docs + "compatibility-limitations"}>
+        <a className="inline-link" href={siteLinks.guide("compatibility-limitations")}>
           Compatibility guide <ArrowUpRight size={16} />
         </a>
       </div>
@@ -80,7 +80,7 @@ function Compatibility() {
           <strong>Tested on Pixel 7 and iPhone 15 Pro.</strong> The device tests covered patching, relaunch,
           rollback and rejection of a modified patch.
         </p>
-        <a className="inline-link" href={docs + "product-status#tested-on-real-phones"}>
+        <a className="inline-link" href={siteLinks.guide("product-status#tested-on-real-phones")}>
           View test details <ArrowUpRight size={16} />
         </a>
       </div>
@@ -93,7 +93,7 @@ function Questions() {
     <section className="block-section frame questions" id="faq">
       <div>
         <h2>Common questions</h2>
-        <a className="inline-link" href={docs + "before-you-begin"}>
+        <a className="inline-link" href={siteLinks.guide("before-you-begin")}>
           Check requirements <ArrowUpRight size={16} />
         </a>
       </div>
@@ -131,10 +131,10 @@ function Footer() {
           <Wordmark />
         </a>
         <nav aria-label="Footer">
-          <a href={docs}>Docs</a>
-          <a href={docs + "security-model"}>Security</a>
-          <a href={docs + "product-status"}>CLI {PRODUCT.cliVersion}</a>
-          <a href={PRODUCT.consoleUrl}>Console</a>
+          <a href={siteLinks.docs}>Docs</a>
+          <a href={siteLinks.guide("security-model")}>Security</a>
+          <a href={siteLinks.guide("product-status")}>CLI {PRODUCT.cliVersion}</a>
+          <a href={siteLinks.console}>Console</a>
           <a href="https://github.com/soroq">GitHub</a>
         </nav>
         <span>© {new Date().getFullYear()} Soroq</span>
@@ -167,7 +167,7 @@ export default function LandingPage() {
                 change on relaunch.
               </p>
             </div>
-            <a className="inline-link" href={docs + "what-is-soroq"}>
+            <a className="inline-link" href={siteLinks.guide("what-is-soroq")}>
               How Soroq works <ArrowUpRight size={16} />
             </a>
           </div>
@@ -193,7 +193,7 @@ export default function LandingPage() {
                   <Check /> A Mac with Xcode for iOS builds
                 </li>
               </ul>
-              <a href={docs + "getting-started"} className="action primary">
+              <a href={siteLinks.guide("getting-started")} className="action primary">
                 Read the quickstart <ArrowRight size={17} />
               </a>
             </div>

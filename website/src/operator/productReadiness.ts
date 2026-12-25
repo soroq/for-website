@@ -1,10 +1,4 @@
-import {
-  formatMetric,
-  formatRecordText,
-  getRecordValue,
-  nestedRecord,
-  nestedRecords,
-} from "./records";
+import { formatMetric, formatRecordText, getRecordValue, nestedRecord, nestedRecords } from "./records";
 import type { ConsoleStat, ConsoleValueRow, JsonRecord } from "./types";
 
 export type ProductCommandRow = {
@@ -22,128 +16,76 @@ export type ProductReadinessView = {
 };
 
 const defaultDeveloperCommandRows: ProductCommandRow[] = [
-  { label: "Login", command: "soroq login" },
-  { label: "Initialize app", command: "soroq init" },
-  { label: "Release Android", command: "soroq release android" },
-  { label: "Patch Android", command: "soroq patch android" },
-  { label: "Rollback patch", command: "soroq rollback --patch-id <patch-id>" },
+  { label: "Sign in", command: "soroq login" },
+  { label: "Install the build tools", command: "soroq setup --platforms=android,ios" },
+  { label: "Set up the project", command: "soroq init\nsoroq doctor" },
+  { label: "Build an Android release", command: "soroq release --platforms=android" },
+  {
+    label: "Send a patch to 10% of Android devices",
+    command: "soroq patch --platforms=android --rollout 10",
+  },
+  { label: "Roll back an Android patch", command: "soroq rollback android" },
 ];
 
-export function buildProductReadinessView({
-  product,
-  appCount,
-  releaseCount,
-  patchCount,
-  rolledBackPatchCount,
-}: {
-  product: JsonRecord | null;
-  appCount: number;
-  releaseCount: number;
-  patchCount: number;
-  rolledBackPatchCount: number;
-}): ProductReadinessView {
+// Workspace totals and settings must come from the workspace response. The app
+// inventory can be filtered and patch counts belong to the selected app only.
+export function buildProductReadinessView(product: JsonRecord | null): ProductReadinessView {
   const ownership = nestedRecord(product, "ownership");
   const developer = nestedRecord(product, "developer_experience");
   const billing = nestedRecord(product, "billing");
   const trust = nestedRecord(product, "trust");
   const domains = nestedRecord(product, "domains");
-  const productCommands = nestedRecords(developer, "commands");
+  const productCommands = nestedRecords(developer, "commands")
+    .map((row) => ({
+      label: formatRecordText(row, ["label"], "Command"),
+      command: formatRecordText(row, ["command"], ""),
+    }))
+    .filter((row) => row.command.trim());
+
+  function stat(record: JsonRecord | null, key: string, label: string, helper: string): ConsoleStat {
+    const raw = getRecordValue(record, [key]);
+    let value = formatMetric(raw, "Not reported");
+    if (raw === true || raw === "true") value = "Enabled";
+    if (raw === false || raw === "false") value = "Disabled";
+    return { label, value: value.replaceAll("_", " "), helper };
+  }
 
   return {
-    developerCommandRows:
-      productCommands.length > 0
-        ? productCommands.map((command) => ({
-            label: formatRecordText(command, ["label"], "Command"),
-            command: formatRecordText(command, ["command"], "soroq --help"),
-          }))
-        : defaultDeveloperCommandRows,
+    developerCommandRows: productCommands.length ? productCommands : defaultDeveloperCommandRows,
     ownershipRows: [
-      {
-        label: "Mode",
-        value: formatRecordText(ownership, ["mode"], "owner_email"),
-        helper: "workspace boundary",
-      },
-      {
-        label: "Visible apps",
-        value: formatMetric(
-          getRecordValue(ownership, ["visible_app_count"]),
-          String(appCount),
-        ),
-        helper: "after auth scoping",
-      },
-      {
-        label: "Owned apps",
-        value: formatMetric(getRecordValue(ownership, ["owned_app_count"]), String(appCount)),
-        helper: "matching operator email",
-      },
-      {
-        label: "Unowned visible",
-        value: formatMetric(getRecordValue(ownership, ["unowned_visible_app_count"])),
-        helper: "legacy migration watch",
-      },
+      stat(ownership, "mode", "Access rule", "How Soroq determines which apps you can see."),
+      stat(ownership, "visible_app_count", "Visible apps", "Apps you can open with this account."),
+      stat(ownership, "owned_app_count", "Your apps", "Apps registered to your email address."),
+      stat(
+        ownership,
+        "unowned_visible_app_count",
+        "Without an owner",
+        "Visible apps with no owner on record.",
+      ),
     ],
     billingRows: [
-      {
-        label: "Plan",
-        value: formatRecordText(billing, ["plan"], "free_beta"),
-        helper: "alpha access",
-      },
-      {
-        label: "Apps",
-        value: formatMetric(getRecordValue(billing, ["billable_apps"]), String(appCount)),
-        helper: "metered workspaces later",
-      },
-      {
-        label: "Releases",
-        value: formatMetric(
-          getRecordValue(billing, ["billable_releases"]),
-          String(releaseCount),
-        ),
-        helper: "stored bases",
-      },
-      {
-        label: "Patches",
-        value: formatMetric(
-          getRecordValue(billing, ["billable_patches"]),
-          String(patchCount),
-        ),
-        helper: "published payloads",
-      },
+      stat(billing, "plan", "Current plan", "The plan assigned to this workspace."),
+      stat(billing, "billable_apps", "Apps", "Registered apps counted toward your plan."),
+      stat(billing, "billable_releases", "Releases", "Store builds counted toward your plan."),
+      stat(billing, "billable_patches", "Patches", "Published updates counted toward your plan."),
     ],
     trustRows: [
-      {
-        label: "Operator auth",
-        value: formatRecordText(trust, ["firebase_operator_auth"], "true"),
-        helper: "Firebase ID token",
-      },
-      {
-        label: "Owner scoping",
-        value: formatRecordText(trust, ["owner_scoping"], "true"),
-        helper: "backend enforced",
-      },
-      {
-        label: "Signed releases",
-        value: formatMetric(getRecordValue(trust, ["signed_release_count"])),
-        helper: `${releaseCount} visible releases`,
-      },
-      {
-        label: "Rolled back",
-        value: formatMetric(
-          getRecordValue(trust, ["rolled_back_patch_count"]),
-          String(rolledBackPatchCount),
-        ),
-        helper: "server suppression",
-      },
+      stat(
+        trust,
+        "firebase_operator_auth",
+        "Operator sign-in",
+        "Firebase authentication for console access.",
+      ),
+      stat(trust, "owner_scoping", "Owner access checks", "Limits app access by owner."),
+      stat(trust, "signed_release_count", "Signed releases", "Releases with a recorded signature."),
+      stat(trust, "rolled_back_patch_count", "Rolled back patches", "Updates withdrawn from delivery."),
     ],
     domainRows: [
-      { label: "Marketing", value: formatRecordText(domains, ["marketing"], "soroq.dev") },
-      {
-        label: "Console",
-        value: formatRecordText(domains, ["console"], "console.soroq.dev"),
-      },
-      { label: "API", value: formatRecordText(domains, ["api"], "api.soroq.dev") },
-      { label: "Docs", value: formatRecordText(domains, ["docs"], "docs.soroq.dev") },
-    ],
+      { label: "Website", value: formatRecordText(domains, ["marketing"], "") },
+      { label: "Console", value: formatRecordText(domains, ["console"], "") },
+      { label: "API", value: formatRecordText(domains, ["api"], "") },
+      { label: "Docs", value: formatRecordText(domains, ["docs"], "") },
+    ].filter((row) => row.value),
     sampledOwnershipApps: nestedRecords(ownership, "sampled_apps"),
   };
 }

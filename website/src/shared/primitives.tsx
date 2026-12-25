@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { ClipboardCheck, Copy } from "lucide-react";
 
-export function CopyButton({ value }: { value: string }) {
+export function CopyButton({ value, label }: { value: string; label?: string }) {
   const [feedback, setFeedback] = useState("");
 
   useEffect(() => {
@@ -15,7 +15,7 @@ export function CopyButton({ value }: { value: string }) {
       await navigator.clipboard.writeText(value);
       setFeedback("Copied");
     } catch {
-      setFeedback("Select code to copy");
+      setFeedback("Copy failed");
     }
   }
 
@@ -24,6 +24,7 @@ export function CopyButton({ value }: { value: string }) {
       type="button"
       onClick={copy}
       className="focus-ring inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-border bg-card px-2.5 py-1.5 text-xs text-secondary-foreground transition-colors hover:bg-secondary"
+      aria-label={feedback || label}
       aria-live="polite"
     >
       {feedback === "Copied" ? (

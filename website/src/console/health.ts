@@ -7,7 +7,7 @@ export type Health = "failing" | "healthy" | "silent" | "rolledBack";
 // One palette for health, used by the timeline, the table and the details panel alike.
 export const HEALTH: Record<Health, { label: string; block: string; dot: string; text: string }> = {
   failing: { label: "Failing on devices", block: "bg-[#c0392b] text-white border-[#c0392b]", dot: "bg-[#c0392b]", text: "text-destructive" },
-  healthy: { label: "Healthy", block: "bg-[#2f7d4f] text-white border-[#2f7d4f]", dot: "bg-[#2f7d4f]", text: "text-signal" },
+  healthy: { label: "Healthy", block: "bg-brand text-white border-brand", dot: "bg-[#2f7d4f]", text: "text-signal" },
   silent: { label: "No reports yet", block: "bg-secondary text-muted-foreground border-[#dcdce0]", dot: "bg-[#c4c4ca]", text: "text-muted-foreground" },
   rolledBack: { label: "Rolled back", block: "bg-card text-muted-foreground border-[#c4c4ca] border-dashed line-through", dot: "bg-card border border-[#9a9aa1]", text: "text-muted-foreground" },
 };

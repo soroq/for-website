@@ -1,7 +1,15 @@
 import tailwindcss from "@tailwindcss/vite";
 import react from "@vitejs/plugin-react";
 import path from "node:path";
-import { defineConfig } from "vite";
+import { defineConfig, type PreviewServer, type ViteDevServer } from "vite";
+
+// Match the CLI's clean URL in vercel.json, preserving the login query.
+function localLoginRoute(server: ViteDevServer | PreviewServer) {
+  server.middlewares.use((request, _response, next) => {
+    request.url = request.url?.replace(/^\/cli\/login(?=\?|$)/, "/cli-login.html");
+    next();
+  });
+}
 
 const operatorApiProxyTarget =
   process.env.SOROQ_OPERATOR_API_PROXY_TARGET ||
@@ -10,7 +18,15 @@ const operatorApiProxyTarget =
 export default defineConfig({
   root: "website",
   publicDir: "public",
-  plugins: [react(), tailwindcss()],
+  plugins: [
+    react(),
+    tailwindcss(),
+    {
+      name: "soroq-login-route",
+      configureServer: localLoginRoute,
+      configurePreviewServer: localLoginRoute,
+    },
+  ],
   resolve: {
     alias: {
       "@": path.resolve(__dirname, "website/src"),
@@ -22,6 +38,7 @@ export default defineConfig({
     rollupOptions: {
       input: {
         main: path.resolve(__dirname, "website/index.html"),
+        "404": path.resolve(__dirname, "website/404.html"),
         cli: path.resolve(__dirname, "website/cli.html"),
         operator: path.resolve(__dirname, "website/operator.html"),
         "cli-login": path.resolve(__dirname, "website/cli-login.html"),

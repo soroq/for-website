@@ -47,8 +47,64 @@ export function PatchesTable({
   onInspect: (patchId: string) => void;
   onRollback: (patchId: string) => void;
 }) {
+  const actions = (patch: Patch) => (
+    <div className="flex flex-wrap justify-end gap-1.5">
+      <Button type="button" variant="outline" className="h-9 border-border bg-card px-2.5 text-foreground hover:bg-secondary" onClick={() => onInspect(patch.id)}>
+        Details
+      </Button>
+      {!patch.rolledBack ? (
+        <Button
+          type="button"
+          variant="outline"
+          className="h-9 border-border bg-card px-2.5 text-destructive hover:border-[#c0392b]/40 hover:bg-destructive/10"
+          onClick={() => onRollback(patch.id)}
+          aria-label={`Roll back patch ${patch.number}`}
+          title="Roll back"
+        >
+          <RotateCcw className="size-3.5" />
+        </Button>
+      ) : null}
+    </div>
+  );
+  const status = (patch: Patch, health: Health) => (
+    <div>
+      <HealthBadge health={health} />
+      {patch.channel !== "stable" || patch.rolloutPercent < 100 ? (
+        <span className="mt-0.5 block text-xs text-muted-foreground">
+          {patch.channel !== "stable" ? `${patch.channel} channel` : ""}
+          {patch.channel !== "stable" && patch.rolloutPercent < 100 ? " · " : ""}
+          {patch.rolloutPercent < 100 ? `${patch.rolloutPercent}% rollout` : ""}
+        </span>
+      ) : null}
+    </div>
+  );
+  const compact = (
+    <ul aria-label="Patches">
+      {rows.map(({ patch, version, platform, platformRaw, delivery, health }) => (
+        <li key={patch.id} className="grid min-w-0 gap-3 p-4 text-sm">
+          <div className="flex flex-wrap justify-between gap-2">
+            <div className="min-w-0">
+              <p className="font-semibold">Patch #{patch.number}</p>
+              {showVersion && <p>{version} · {platformName(platform, platformRaw)}</p>}
+            </div>
+            {status(patch, health)}
+          </div>
+          <div className="min-w-0 text-xs leading-5 text-muted-foreground">
+            <p className="truncate font-mono">{patch.id}</p>
+            <p>{patchKindLabel(patch.kind)} · {formatDateTime(patch.createdAt)}</p>
+          </div>
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            {delivery?.observed ? (
+              <p>{formatCount(delivery.successfulDevices)} booted · <span className={delivery.failedDevices ? "text-destructive" : ""}>{formatCount(delivery.failedDevices)} failed</span></p>
+            ) : <p className="text-muted-foreground">No reports yet</p>}
+            {actions(patch)}
+          </div>
+        </li>
+      ))}
+    </ul>
+  );
   return (
-    <TableShell minWidth={860}>
+    <TableShell label="Patches" compact={compact} minWidth={860}>
       <thead className="border-b border-border">
         <tr>
           <Th>Patch</Th>
@@ -61,7 +117,7 @@ export function PatchesTable({
           <Th />
         </tr>
       </thead>
-      <tbody className="divide-y divide-white/[0.09]">
+      <tbody className="divide-y divide-border">
         {rows.map(({ patch, version, platform, platformRaw, delivery, health }) => (
           <tr key={patch.id} className="hover:bg-muted">
             <td className="px-4 py-3">
@@ -79,14 +135,7 @@ export function PatchesTable({
               </td>
             ) : null}
             <td className="px-4 py-3">
-              <HealthBadge health={health} />
-              {patch.channel !== "stable" || patch.rolloutPercent < 100 ? (
-                <span className="mt-0.5 block text-xs text-muted-foreground">
-                  {patch.channel !== "stable" ? `${patch.channel} channel` : ""}
-                  {patch.channel !== "stable" && patch.rolloutPercent < 100 ? " · " : ""}
-                  {patch.rolloutPercent < 100 ? `${patch.rolloutPercent}% rollout` : ""}
-                </span>
-              ) : null}
+              {status(patch, health)}
             </td>
             <td className="px-4 py-3 text-right tabular-nums">{delivery?.observed ? formatCount(delivery.successfulDevices) : <Absent title="No device has reported on this patch" />}</td>
             <td className={`px-4 py-3 text-right tabular-nums ${delivery?.failedDevices ? "font-semibold text-destructive" : ""}`}>
@@ -95,23 +144,7 @@ export function PatchesTable({
             <td className="px-4 py-3 text-secondary-foreground">{patchKindLabel(patch.kind)}</td>
             <td className="whitespace-nowrap px-4 py-3 text-muted-foreground">{formatDateTime(patch.createdAt)}</td>
             <td className="px-4 py-3">
-              <div className="flex justify-end gap-1.5">
-                <Button type="button" variant="outline" className="h-8 border-border bg-card px-2.5 text-foreground hover:bg-secondary" onClick={() => onInspect(patch.id)}>
-                  Details
-                </Button>
-                {!patch.rolledBack ? (
-                  <Button
-                    type="button"
-                    variant="outline"
-                    className="h-8 border-border bg-card px-2.5 text-destructive hover:border-[#c0392b]/40 hover:bg-destructive/10"
-                    onClick={() => onRollback(patch.id)}
-                    aria-label={`Roll back patch ${patch.number}`}
-                    title="Roll back"
-                  >
-                    <RotateCcw className="size-3.5" />
-                  </Button>
-                ) : null}
-              </div>
+              {actions(patch)}
             </td>
           </tr>
         ))}
@@ -124,7 +157,7 @@ type Status = "all" | "live" | "failing" | "rolledBack";
 
 const PAGE = 25;
 
-const selectClass = "focus-ring h-9 rounded-md border border-border bg-card px-2.5 text-sm text-foreground";
+const selectClass = "focus-ring h-9 min-w-0 max-w-full rounded-md border border-border bg-card px-2.5 text-sm text-foreground";
 
 /** The app's patches, filtered on the page: version, platform, status and (when there are several) channel. */
 export function PatchesPage({

@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
+import { Overlay } from "@/shared/Overlay";
 import { CheckCircle2, Loader2, RotateCcw } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { StateNotice } from "@/operator/components/ConsolePrimitives";
@@ -81,7 +82,6 @@ export function RollbackPage({
   const [confirmation, setConfirmation] = useState("");
   const [dialogOpen, setDialogOpen] = useState(false);
   const [done, setDone] = useState<{ patchId: string; number: number } | null>(null);
-  const confirmRef = useRef<HTMLButtonElement | null>(null);
 
   // A different patch starts over.
   useEffect(() => {
@@ -89,16 +89,6 @@ export function RollbackPage({
     setDialogOpen(false);
     setDone((prev) => (prev?.patchId === patchId ? prev : null));
   }, [patchId]);
-
-  useEffect(() => {
-    if (!dialogOpen) return;
-    confirmRef.current?.focus();
-    const onKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setDialogOpen(false);
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [dialogOpen]);
 
   const guard = rollbackGuard({
     appId,
@@ -140,7 +130,7 @@ export function RollbackPage({
         </div>
       ) : null}
 
-      <section className="rounded-lg border border-border bg-card p-5">
+      <section className="min-w-0 rounded-lg border border-border bg-card p-4 sm:p-5">
         <h2 className="text-base font-semibold">Withdraw a patch from every device</h2>
         <p className="mt-1 max-w-2xl text-sm leading-6 text-muted-foreground">
           Devices stop receiving it and return to the previous good version on their next launch. This cannot be undone
@@ -152,7 +142,7 @@ export function RollbackPage({
           <select
             value={patchId}
             onChange={(event) => onChoose(event.target.value)}
-            className="focus-ring h-9 rounded-md border border-border bg-card px-2.5 text-sm text-foreground"
+            className="focus-ring h-10 min-w-0 w-full rounded-md border border-border bg-card px-2.5 text-sm text-foreground"
           >
             <option value="">Choose a live patch…</option>
             {patchId && !choices.some((c) => c.patch.id === patchId) ? (
@@ -193,7 +183,7 @@ export function RollbackPage({
               disabled={!patchId || Boolean(chosen?.patch.rolledBack)}
               spellCheck={false}
               autoComplete="off"
-              className="focus-ring h-9 w-full rounded-md border border-border bg-card px-3 font-mono text-sm text-foreground outline-none placeholder:text-muted-foreground disabled:bg-muted"
+              className="focus-ring h-10 min-w-0 w-full rounded-md border border-border bg-card px-3 font-mono text-sm text-foreground outline-none placeholder:text-muted-foreground disabled:bg-muted"
             />
           </label>
           {guard.reason && patchId ? (
@@ -215,15 +205,9 @@ export function RollbackPage({
       </section>
 
       {dialogOpen && guard.patch ? (
-        <div className="fixed inset-0 z-50 grid place-items-center bg-black/40 p-4" onClick={() => setDialogOpen(false)}>
-          <div
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="rollback-dialog-title"
-            className="w-full max-w-md rounded-lg border border-border bg-card p-5 shadow-xl"
-            onClick={(event) => event.stopPropagation()}
-          >
-            <h2 id="rollback-dialog-title" className="text-base font-semibold">
+        <Overlay title={`Roll back patch #${guard.patch.number}?`} onDismiss={() => setDialogOpen(false)}>
+          <div className="p-5">
+            <h2 className="text-lg font-semibold">
               Roll back patch #{guard.patch.number}?
             </h2>
             <p className="mt-2 text-sm leading-6 text-muted-foreground">
@@ -234,12 +218,12 @@ export function RollbackPage({
               <Button type="button" variant="outline" className="h-9 border-border bg-card px-4 text-foreground hover:bg-secondary" onClick={() => setDialogOpen(false)}>
                 Cancel
               </Button>
-              <Button ref={confirmRef} type="button" className="h-9 bg-[#c0392b] px-5 text-white hover:bg-[#a53125]" disabled={!guard.armed} onClick={() => void submit()}>
+              <Button type="button" className="h-9 bg-[#c0392b] px-5 text-white hover:bg-[#a53125]" disabled={!guard.armed} onClick={() => void submit()}>
                 Roll back patch #{guard.patch.number}
               </Button>
             </div>
           </div>
-        </div>
+        </Overlay>
       ) : null}
     </div>
   );

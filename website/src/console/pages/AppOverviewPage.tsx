@@ -63,7 +63,7 @@ function StatusBanner({ digest, onOpenDeviceHealth }: { digest: AppDigest; onOpe
     );
   }
   const tone =
-    digest.health === "failing" ? "border-l-[#c0392b] bg-destructive/10" : digest.health === "healthy" ? "border-l-[#2f7d4f] bg-signal/10" : "border-l-[#c4c4ca] bg-card";
+    digest.health === "failing" ? "border-destructive/40 bg-destructive/5" : "border-border bg-card";
   const facts = [
     { label: "Booted cleanly", value: pct(digest.successRate) },
     { label: "Devices on a patch", value: formatCount(digest.booted) },
@@ -72,10 +72,10 @@ function StatusBanner({ digest, onOpenDeviceHealth }: { digest: AppDigest; onOpe
     { label: "Rolled back", value: formatCount(digest.rolledBack) },
   ];
   return (
-    <section className={`rounded-lg border border-border border-l-4 p-5 ${tone}`}>
+    <section className={`rounded-lg border p-5 ${tone}`}>
       <div className="flex flex-col gap-4 md:flex-row md:items-start md:justify-between">
         <div className="min-w-0">
-          <p className={`flex items-center gap-2 text-lg font-semibold ${digest.health === "failing" ? "text-destructive" : digest.health === "healthy" ? "text-signal" : "text-secondary-foreground"}`}>
+          <p className={`flex items-center gap-2 text-lg font-semibold ${digest.health === "failing" ? "text-destructive" : "text-foreground"}`}>
             {digest.health === "failing" ? <AlertTriangle className="size-5 shrink-0" /> : <HealthDot health={digest.health} className="size-2.5" />}
             {digest.verdict}
           </p>
@@ -83,7 +83,7 @@ function StatusBanner({ digest, onOpenDeviceHealth }: { digest: AppDigest; onOpe
             {digest.health === "failing"
               ? "Devices are reporting crashes or refusals for a live patch. See why on Device health, or roll it back."
               : digest.health === "healthy"
-                ? "Every device that reported on a patch booted it without a crash or refusal."
+                ? "No devices reported a crash or refusal on a live patch."
                 : "Devices report on a patch the first time they start it."}
           </p>
         </div>
@@ -95,7 +95,7 @@ function StatusBanner({ digest, onOpenDeviceHealth }: { digest: AppDigest; onOpe
       <div className="mt-4">
         <DeliveryPulse rows={digest.pulse} />
       </div>
-      <dl className="mt-5 grid grid-cols-2 gap-x-6 gap-y-3 sm:grid-cols-3 lg:grid-cols-5">
+      <dl className="mt-5 grid grid-cols-2 gap-x-6 gap-y-3 border-t border-border pt-4 sm:grid-cols-3 lg:grid-cols-5">
         {facts.map((fact) => (
           <div key={fact.label}>
             <dt className="text-xs text-muted-foreground">{fact.label}</dt>
@@ -240,7 +240,7 @@ function VersionsTable({ versions, installsUnavailable, installsLoading, onOpenV
             ))}
           </ul>
           <div className="hidden sm:block">
-          <TableShell minWidth={760}>
+          <TableShell label="App versions" minWidth={760}>
             <thead className="border-b border-border">
               <tr>
                 <Th>Version</Th>
@@ -256,7 +256,7 @@ function VersionsTable({ versions, installsUnavailable, installsLoading, onOpenV
                 <Th />
               </tr>
             </thead>
-            <tbody className="divide-y divide-white/[0.09]">
+            <tbody className="divide-y divide-border">
               {versions.map((v) => (
                 <VersionRowView key={v.key} row={v} split={split} loading={installsLoading} onOpen={() => onOpenVersion(v)} />
               ))}
@@ -289,7 +289,7 @@ function VersionRowView({ row, split, loading, onOpen }: { row: VersionRow; spli
   return (
     <tr className="cursor-pointer hover:bg-muted" onClick={onOpen}>
       <td className="px-4 py-3">
-        <button type="button" className="focus-ring rounded text-left" onClick={onOpen}>
+        <button type="button" className="focus-ring rounded text-left" onClick={(event) => {event.stopPropagation(); onOpen();}}>
           <span className="flex items-center gap-2">
             <span className="font-semibold">{row.version}</span>
             {row.disambiguator ? <span className="font-mono text-[0.7rem] text-muted-foreground">{row.disambiguator}</span> : null}

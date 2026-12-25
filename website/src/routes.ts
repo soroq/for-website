@@ -3,6 +3,7 @@ import { lazy, type ComponentType } from "react";
 import { isOperatorRoute } from "@/shared/pageTypes";
 
 // The three hosts share one entry point. Load only the current site's UI.
+export const NotFound = lazy(() => import("@/shared/NotFound"));
 export const LandingPage = lazy(() => import("@/landing/LandingPage"));
 export const OperatorConsolePage = lazy(async () => ({
   default: (await import("@/console/OperatorConsolePage")).OperatorConsolePage,
@@ -29,6 +30,7 @@ export type RouteEntry = {
 // `/getting-started` -> `/getting-started.html`, etc.).
 export const routes: RouteEntry[] = [
   { path: "/", htmlEntry: "index.html", surface: "marketing", component: LandingPage },
+  { path: "/404.html", htmlEntry: "404.html", surface: "marketing", component: NotFound },
   { path: "/operator.html", htmlEntry: "operator.html", surface: "console", component: OperatorConsolePage },
   // Docs content pages: own entry (src/docs/main.tsx) -> DocsLayout.
   { path: "/what-is-soroq.html", htmlEntry: "what-is-soroq.html", surface: "docs", component: null },
@@ -49,6 +51,7 @@ export const routes: RouteEntry[] = [
 
 export type ResolvedRoute =
   | { kind: "home" }
+  | { kind: "not-found" }
   | { kind: "docs-home" }
   | { kind: "console" };
 
@@ -74,13 +77,9 @@ export function resolveRoute(pathname: string, hostname?: string): ResolvedRoute
     return { kind: "console" };
   }
 
-  if (isConsoleHost(hostname)) {
-    return { kind: "console" };
-  }
-
-  if (isDocsHost(hostname)) {
-    return { kind: "docs-home" };
-  }
-
+  if (pathname === "/docs" || pathname === "/docs/") return { kind: "docs-home" };
+  if (pathname !== "/" && pathname !== "/index.html") return { kind: "not-found" };
+  if (isConsoleHost(hostname)) return { kind: "console" };
+  if (isDocsHost(hostname)) return { kind: "docs-home" };
   return { kind: "home" };
 }

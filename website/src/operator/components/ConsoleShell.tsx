@@ -1,8 +1,10 @@
 import { useMemo, useState, type ComponentType, type ReactNode } from "react";
 import {
   Activity,
-
+  ArrowRight,
   ArrowUpRight,
+  BookOpen,
+  Menu,
   BarChart3,
   ChevronRight,
   CircleGauge,
@@ -19,12 +21,16 @@ import {
   TerminalSquare,
 } from "lucide-react";
 
-import { SoroqMark } from "@/components/SoroqMark";
+import { Brand } from "@/shared/Brand";
+import { Overlay } from "@/shared/Overlay";
+import { CommandBlock, CopyButton } from "@/shared/primitives";
+import { siteLinks } from "@/shared/siteLinks";
+import "@/console/console.css";
 import { compareVersionsDesc } from "@/console/model";
 import { Button } from "@/components/ui/button";
 import type { AnalyticsView, PatchDeliveryRow } from "../analytics";
 import type { ApiState, JsonRecord, OperatorTab } from "../types";
-import { CopyButton, HEALTH, REASON_EXPLAINED, healthOf, pct, rate, type Health } from "./OperatorAnalyticsPage";
+import { HEALTH, REASON_EXPLAINED, healthOf, pct, rate, type Health } from "@/console/health";
 
 // THE CONSOLE SHELL.
 //
@@ -99,7 +105,7 @@ export function digestApp(app: Pick<AppSummary, "analytics" | "view">): AppDiges
       ? `Patch #${failing[0].patchNumber} is failing on ${failing[0].failedDevices} ${failing[0].failedDevices === 1 ? "device" : "devices"}`
       : `${failing.length} patches are failing on devices`
     : view.totals.observedPatches
-      ? "Every reporting patch is running cleanly"
+      ? "All reporting patches are healthy"
       : view.totals.patches
         ? "No device has reported yet"
         : "No updates published yet";
@@ -128,7 +134,7 @@ const APP_HEALTH_DOT: Record<AppHealth, string> = {
 
 const APP_HEALTH_TEXT: Record<AppHealth, string> = {
   failing: HEALTH.failing.text,
-  healthy: HEALTH.healthy.text,
+  healthy: "text-foreground",
   silent: "text-muted-foreground",
   rolledBack: "text-muted-foreground",
   loading: "text-muted-foreground",
@@ -146,16 +152,14 @@ export function platformLabel(platform: string) {
   return platform;
 }
 
-function PlatformTags({ platforms, inverted = false }: { platforms: string[]; inverted?: boolean }) {
+function PlatformTags({ platforms }: { platforms: string[] }) {
   if (!platforms.length) return null;
   return (
     <span className="flex shrink-0 gap-1">
       {platforms.map((platform) => (
         <span
           key={platform}
-          className={`rounded border px-1.5 py-px text-[0.68rem] font-medium ${
-            inverted ? "border-white/25 text-white/80" : "border-border text-secondary-foreground"
-          }`}
+          className="rounded border border-border px-1.5 py-px text-[0.68rem] font-medium text-secondary-foreground"
         >
           {platformLabel(platform)}
         </span>
@@ -178,15 +182,7 @@ export function DeliveryPulse({ rows, size = "md" }: { rows: PatchDeliveryRow[];
           <span
             key={row.patchId}
             title={`#${row.patchNumber} · ${row.releaseId} · ${HEALTH[h].label}`}
-            className={`${cell} rounded-[2px] border ${
-              h === "failing"
-                ? "border-[#c0392b] bg-[#c0392b]"
-                : h === "healthy"
-                  ? "border-[#2f7d4f] bg-[#2f7d4f]"
-                  : h === "rolledBack"
-                    ? "border-dashed border-[#a8a8ae] bg-card"
-                    : "border-input bg-secondary"
-            }`}
+            className={`${cell} rounded-[2px] border ${HEALTH[h].block}`}
           />
         );
       })}
@@ -227,7 +223,7 @@ function NavButton({ item, active, onClick }: { item: NavItem; active: boolean; 
       type="button"
       aria-current={active ? "page" : undefined}
       onClick={onClick}
-      className={`focus-ring flex w-auto min-w-0 shrink-0 items-center gap-2.5 whitespace-nowrap rounded-md px-2.5 py-2 lg:w-full text-left text-sm transition lg:shrink ${
+      className={`focus-ring flex w-full min-w-0 items-center gap-2.5 rounded-md px-2.5 py-2 text-left text-sm transition ${
         active ? "bg-accent font-medium text-brand" : "text-secondary-foreground hover:bg-muted hover:text-foreground"
       }`}
     >
@@ -318,39 +314,33 @@ export function ConsoleSidebar({
   const [showInactive, setShowInactive] = useState(false);
   // The open app is always visible, even when it is one of the inactive ones.
   const inactiveOpen = showInactive || inactive.some((app) => app.id === selectedAppId);
+  const [menuOpen, setMenuOpen] = useState(false);
+  function selectTab(tab: OperatorTab) {
+    setMenuOpen(false);
+    onSelectTab(tab);
+  }
   const itemProps = (app: AppSummary) => ({
     app,
     selected: app.id === selectedAppId,
     health: appHealth[app.id] ?? "loading",
     activeAppTab,
-    onSelectApp,
-    onSelectTab,
+    onSelectApp: (id: string) => {
+      setMenuOpen(false);
+      onSelectApp(id);
+    },
+    onSelectTab: selectTab,
   });
-  return (
-    <aside className="operator-sidebar flex min-w-0 flex-col border-b border-border px-3 py-3 lg:sticky lg:top-0 lg:h-screen lg:overflow-y-auto lg:border-b-0 lg:border-r lg:py-4">
-      <a href="/" className="flex items-center gap-2.5 px-1.5">
-        <SoroqMark className="size-7" />
-        <span className="text-[0.95rem] font-semibold tracking-tight">Soroq</span>
-        <span className="text-sm text-muted-foreground">Console</span>
-      </a>
-
-      {/* Phone and tablet: one scrolling row of destinations. */}
-      <nav className="mt-3 flex min-w-0 gap-1 overflow-x-auto pb-1 lg:hidden" aria-label="Console">
-        <NavButton item={{ key: "overview", label: "All apps", icon: LayoutGrid }} active={homeActive} onClick={onGoHome} />
-        {selectedAppId
-          ? APP_NAV.map((item) => (
-              <NavButton key={item.key} item={item} active={activeAppTab === item.key} onClick={() => onSelectTab(item.key)} />
-            ))
-          : null}
-        {WORKSPACE_NAV.map((item) => (
-          <NavButton key={item.key} item={item} active={operatorTab === item.key} onClick={() => onSelectTab(item.key)} />
-        ))}
-      </nav>
-
-      <div className="hidden min-h-0 flex-1 flex-col lg:flex">
-        <div className="mt-5">
-          <NavButton item={{ key: "overview", label: "All apps", icon: LayoutGrid }} active={homeActive} onClick={onGoHome} />
-        </div>
+  const navigation = (
+    <nav className="workspace-links" aria-label="Console">
+      <div className="workspace-items">
+        <NavButton
+          item={{ key: "overview", label: "All apps", icon: LayoutGrid }}
+          active={homeActive}
+          onClick={() => {
+            setMenuOpen(false);
+            onGoHome();
+          }}
+        />
 
         {apps.length ? (
           <>
@@ -386,41 +376,67 @@ export function ConsoleSidebar({
         <SectionLabel>Workspace</SectionLabel>
         <div className="grid gap-px">
           {WORKSPACE_NAV.map((item) => (
-            <NavButton key={item.key} item={item} active={operatorTab === item.key} onClick={() => onSelectTab(item.key)} />
+            <NavButton key={item.key} item={item} active={operatorTab === item.key} onClick={() => selectTab(item.key)} />
           ))}
         </div>
 
-        <div className="mt-auto pt-6">
-          <div className="flex items-center gap-2.5 rounded-md border border-border bg-card p-2">
-            <span className="grid size-8 shrink-0 place-items-center rounded-full bg-accent text-[0.7rem] font-semibold text-brand">
-              {(operatorEmail || "?").slice(0, 1).toUpperCase()}
-            </span>
-            <span className="min-w-0 flex-1 truncate text-xs text-secondary-foreground">{signedIn ? operatorEmail : "Not signed in"}</span>
-            {signedIn ? (
-              <button
-                type="button"
-                onClick={onSignOut}
-                className="focus-ring grid size-8 shrink-0 place-items-center rounded-md text-muted-foreground hover:bg-muted hover:text-foreground"
-                aria-label="Sign out"
-                title="Sign out"
-              >
-                <LogOut className="size-4" />
-              </button>
-            ) : (
-              <button
-                type="button"
-                onClick={onSignIn}
-                disabled={!configReady}
-                className="focus-ring grid size-8 shrink-0 place-items-center rounded-md text-muted-foreground hover:bg-muted hover:text-foreground disabled:opacity-40"
-                aria-label="Sign in"
-                title="Sign in"
-              >
-                <LogIn className="size-4" />
-              </button>
-            )}
-          </div>
+        <a href={siteLinks.docs} className="focus-ring flex items-center gap-2.5 rounded-md px-2.5 py-2 text-sm text-secondary-foreground hover:bg-muted">
+          <BookOpen className="size-4" /> Documentation <ArrowUpRight className="ml-auto size-3.5 text-muted-foreground" />
+        </a>
+      </div>
+
+      <div className="workspace-account">
+        <div className="flex items-center gap-2.5 rounded-md border border-border bg-card p-2">
+          <span className="grid size-8 shrink-0 place-items-center rounded-full bg-accent text-[0.7rem] font-semibold text-brand">
+            {(operatorEmail || "?").slice(0, 1).toUpperCase()}
+          </span>
+          <span className="min-w-0 flex-1 truncate text-xs text-secondary-foreground">{signedIn ? operatorEmail : "Not signed in"}</span>
+          {signedIn ? (
+            <button
+              type="button"
+              onClick={onSignOut}
+              className="focus-ring grid size-8 shrink-0 place-items-center rounded-md text-muted-foreground hover:bg-muted hover:text-foreground"
+              aria-label="Sign out"
+              title="Sign out"
+            >
+              <LogOut className="size-4" />
+            </button>
+          ) : (
+            <button
+              type="button"
+              onClick={onSignIn}
+              disabled={!configReady}
+              className="focus-ring grid size-8 shrink-0 place-items-center rounded-md text-muted-foreground hover:bg-muted hover:text-foreground disabled:opacity-40"
+              aria-label="Sign in"
+              title="Sign in"
+            >
+              <LogIn className="size-4" />
+            </button>
+          )}
         </div>
       </div>
+    </nav>
+  );
+  return (
+    <aside className="operator-sidebar flex min-w-0 flex-col border-b border-border px-4 lg:sticky lg:top-0 lg:h-screen lg:overflow-y-auto lg:border-b-0 lg:border-r lg:pb-4">
+      <div className="workspace-brand">
+        <button
+          type="button"
+          aria-label="Open navigation"
+          aria-haspopup="dialog"
+          className="focus-ring -ml-2 rounded-md p-2 hover:bg-muted lg:hidden"
+          onClick={() => setMenuOpen(true)}
+        >
+          <Menu size={20} />
+        </button>
+        <Brand area="Console" />
+      </div>
+      <div className="hidden min-h-0 flex-1 flex-col lg:flex">{navigation}</div>
+      {menuOpen && (
+        <Overlay drawer title="Console" onDismiss={() => setMenuOpen(false)}>
+          {navigation}
+        </Overlay>
+      )}
     </aside>
   );
 }
@@ -457,7 +473,7 @@ export function ConsoleTopBar({
             <span key={`${crumb.label}-${index}`} className="flex min-w-0 items-center gap-1.5">
               {index > 0 ? <ChevronRight className="size-3.5 shrink-0 text-muted-foreground" aria-hidden="true" /> : null}
               {crumb.onClick && !last ? (
-                <button type="button" onClick={crumb.onClick} className="focus-ring shrink-0 rounded text-muted-foreground hover:text-foreground">
+                <button type="button" onClick={crumb.onClick} className="focus-ring truncate rounded text-muted-foreground hover:text-foreground">
                   {crumb.label}
                 </button>
               ) : (
@@ -541,13 +557,14 @@ export function AppsHome({
           <p className="mt-1 text-sm text-muted-foreground">
             {loading && !apps.length
               ? "Loading your apps…"
+              : !apps.length ? "Connect your first Flutter project."
               : failingApps
-                ? `${failingApps} of ${apps.length} ${apps.length === 1 ? "app has" : "apps have"} a patch failing on devices.`
-                : `${apps.length} ${apps.length === 1 ? "app" : "apps"}${isAdmin ? " in this control plane" : ""}. Each square is a recent patch, coloured by what devices reported.`}
+                ? `${failingApps} ${failingApps === 1 ? "app has" : "apps have"} a failing patch. Check device health for details.`
+                : `${apps.length} ${apps.length === 1 ? "app" : "apps"}${isAdmin ? " in this control plane" : ""}. Choose an app to see releases, patches and device health.`}
           </p>
         </div>
-        {apps.length > 6 ? (
-          <label className="flex h-9 w-full items-center gap-2 rounded-md border border-border bg-card px-3 sm:w-64">
+        {apps.length > 6 || search ? (
+          <label className="flex h-9 w-full items-center gap-2 rounded-md border border-border bg-card px-3 sm:w-64 focus-within:border-brand">
             <Search className="size-4 text-muted-foreground" />
             <span className="sr-only">Search apps</span>
             <input
@@ -567,14 +584,21 @@ export function AppsHome({
           ))}
         </div>
       ) : !apps.length ? (
-        <div className="rounded-lg border border-border bg-card p-6">
-          <p className="text-base font-semibold">No apps yet</p>
-          <p className="mt-1 max-w-lg text-sm leading-6 text-muted-foreground">
-            Add Soroq to a Flutter app and register it from its project folder. It shows up here as soon as it is created.
-          </p>
-          <pre className="mt-4 overflow-x-auto rounded-md bg-muted px-3 py-2 font-mono text-xs text-foreground">soroq init{"\n"}soroq app create --name "My App"</pre>
+        <section className="workspace-start">
+          <h2>Set up your app</h2>
+          <p>Once you’ve installed the Soroq CLI, run these commands from your Flutter project folder.</p>
+          <CommandBlock code={"soroq init\nsoroq doctor"} />
+          <p>Follow the guide to sign in and register your first release.</p>
+          <a className="ink-button focus-ring" href={siteLinks.guide("getting-started")}>
+            Open setup guide <ArrowRight size={17} />
+          </a>
+        </section>
+      ) : query && !shown.length ? (
+        <div className="flex flex-wrap items-center gap-3 border-y border-border py-6 text-sm">
+          <span role="status" className="text-muted-foreground">No apps match this search.</span>
+          <button className="focus-ring font-medium text-brand" type="button" onClick={() => onSearch("")}>Clear search</button>
         </div>
-      ) : (
+      ) : shown.length ? (
         <div className="grid grid-cols-[minmax(0,1fr)] gap-3 md:grid-cols-2">
           {shown.map((app) => {
             const d = digests.get(app.id)!;
@@ -583,7 +607,7 @@ export function AppsHome({
                 key={app.id}
                 type="button"
                 onClick={() => onSelectApp(app.id)}
-                className={`focus-ring group grid min-w-0 gap-4 rounded-lg border bg-card p-4 text-left transition hover:border-white/30 ${
+                className={`focus-ring group grid min-w-0 content-between gap-5 rounded-lg border bg-card p-5 text-left transition-colors hover:border-input hover:bg-muted/50 ${
                   d.health === "failing" ? "border-[#c0392b]/50" : "border-border"
                 }`}
               >
@@ -597,11 +621,11 @@ export function AppsHome({
                   </div>
                   <ArrowUpRight className="size-4 shrink-0 text-muted-foreground transition group-hover:text-foreground" />
                 </div>
-                {d.patches ? <DeliveryPulse rows={d.pulse} /> : null}
+                {d.patches ? <DeliveryPulse rows={d.pulse} size="sm" /> : null}
                 <div className="flex min-w-0 flex-wrap items-center justify-between gap-x-4 gap-y-2">
                   <p className={`flex min-w-0 items-center gap-2 text-sm font-medium ${APP_HEALTH_TEXT[d.health]}`}>
                     <HealthDot health={d.health} />
-                    <span className="truncate">{d.verdict}</span>
+                    <span>{d.verdict}</span>
                   </p>
                   {latestBuild(app) ? (
                     <p className="text-xs text-muted-foreground">
@@ -624,7 +648,7 @@ export function AppsHome({
             );
           })}
         </div>
-      )}
+      ) : null}
 
       {inactive.length ? (
         <section>
@@ -639,7 +663,7 @@ export function AppsHome({
             <span className="text-muted-foreground">· no phones this week and no patches</span>
           </button>
           {showInactive ? (
-            <ul className="mt-2 divide-y divide-white/[0.09] overflow-hidden rounded-lg border border-border bg-card">
+            <ul className="mt-2 divide-y divide-border overflow-hidden rounded-lg border border-border bg-card">
               {inactive.map((app) => (
                 <li key={app.id}>
                   <button

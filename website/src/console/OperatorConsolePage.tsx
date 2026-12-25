@@ -26,7 +26,6 @@ import {
 import { OperatorAnalyticsPage } from "@/operator/components/OperatorAnalyticsPage";
 import { ProductLayerTabPanel, isProductLayerTab } from "@/operator/components/ProductLayerTabs";
 import { buildAnalyticsView } from "@/operator/analytics";
-import { buildProductReadinessView } from "@/operator/productReadiness";
 import type { OperatorTab } from "@/operator/types";
 import { isOperatorRoute } from "@/shared/pageTypes";
 import { HOME_ROUTE, useConsoleRoute, type ConsoleRoute } from "./route";
@@ -160,14 +159,6 @@ export function OperatorConsolePage() {
   const missingApp = Boolean(route.appId && appsLoaded && !app);
   const inventoryError = data.appsState.error || data.releasesState.error || "";
 
-  const productView = buildProductReadinessView({
-    product: data.product.data,
-    appCount: data.apps.length,
-    releaseCount: data.allReleases.length,
-    patchCount: data.appPatches.length,
-    rolledBackPatchCount: data.appPatches.filter((p) => p.rolledBack).length,
-  });
-
   function renderAppSection(current: AppSummary) {
     const patchesLoading = data.patchesState.status === "loading" && !data.patchesState.data;
     switch (route.tab) {
@@ -284,16 +275,7 @@ export function OperatorConsolePage() {
             ) : null}
 
             {isWorkspace ? (
-              <>
-                {data.product.error ? <StateNotice tone="error" message={data.product.error} /> : null}
-                <ProductLayerTabPanel
-                  activeTab={route.tab}
-                  productState={data.product}
-                  view={productView}
-                  operatorEmail={auth.email}
-                  signedIn={auth.signedIn}
-                />
-              </>
+              <ProductLayerTabPanel activeTab={route.tab} productState={data.product} operatorEmail={auth.email} />
             ) : route.tab === "analytics" && app ? (
               <OperatorAnalyticsPage
                 apps={summaries.map((s) => ({ id: s.id, name: s.name }))}
@@ -305,6 +287,8 @@ export function OperatorConsolePage() {
                 onRefresh={() => void data.loadAnalytics(app.id)}
                 onOpenRollback={openRollback}
               />
+            ) : !app && data.appsState.error && !appsLoaded ? (
+              <h1>Apps unavailable</h1>
             ) : !app ? (
               <AppsHome
                 apps={summaries}
