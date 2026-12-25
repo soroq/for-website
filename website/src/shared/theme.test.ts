@@ -7,12 +7,6 @@ const init = readFileSync("website/src/shared/theme-init.js", "utf8");
 // Run the same pre-paint script that Vite places before the React entry.
 function start(url: string, cookie = "") {
   const listeners: Record<string, () => void> = {};
-  const media = {
-    matches: false,
-    addEventListener: (_: string, fn: () => void) => {
-      listeners.os = fn;
-    },
-  };
   const root = { dataset: {} as Record<string, string>, style: {} };
   const meta = { setAttribute: vi.fn() };
   const document = { cookie, documentElement: root, querySelector: () => meta };
@@ -23,35 +17,44 @@ function start(url: string, cookie = "") {
     document,
     history,
     location: new URL(url),
-    matchMedia: () => media,
+    matchMedia: () => ({ matches: false }),
     window: {
       addEventListener: (event: string, fn: () => void) => {
         listeners[event] = fn;
       },
     },
   });
-  return { root, document, media, listeners, history, meta, toggle: listeners["soroq:toggle-theme"] };
+  return { root, document, listeners, history, meta, toggle: listeners["soroq:toggle-theme"] };
 }
 
 describe("site palette", () => {
-  it("tracks the device until a visitor chooses a palette", () => {
-    const { root, document, media, listeners, meta, toggle } = start("https://soroq.dev/");
-    expect(root.dataset.theme).toBe("light");
-    media.matches = true;
-    listeners.os();
+  it("starts dark even on a light device without writing a preference", () => {
+    const { root, document, meta } = start("https://soroq.dev/");
     expect(root.dataset.theme).toBe("dark");
+    expect(root.dataset.themeChoice).toBeUndefined();
     expect(meta.setAttribute).toHaveBeenLastCalledWith("content", "#101114");
     expect(document.cookie).toBe("");
+  });
+
+  it("saves explicit choices and restores them when returning to an open tab", () => {
+    const { root, document, meta, toggle, listeners } = start("https://soroq.dev/");
     toggle();
-    listeners.os();
     expect(root.dataset.theme).toBe("light");
+    expect(meta.setAttribute).toHaveBeenLastCalledWith("content", "#ffffff");
     expect(document.cookie).toContain("soroq_theme=light");
     expect(document.cookie).toContain("Domain=soroq.dev; Secure");
+    const docs = start("https://docs.soroq.dev/", document.cookie);
+    expect(docs.root.dataset.theme).toBe("light");
+    docs.toggle();
+    expect(docs.document.cookie).toContain("soroq_theme=dark");
+    document.cookie = docs.document.cookie;
+    listeners.focus();
+    expect(root.dataset.theme).toBe("dark");
   });
 
   it.each(["soroq.dev", "console.soroq.dev", "docs.soroq.dev"])("respects a saved choice on %s", (host) => {
-    const { root, history } = start("https://" + host + "/?theme=light", "a=1; soroq_theme=dark; b=2");
-    expect(root.dataset.theme).toBe("dark");
+    const { root, history } = start("https://" + host + "/?theme=dark", "a=1; soroq_theme=light; b=2");
+    expect(root.dataset.theme).toBe("light");
     expect(history.replaceState).not.toHaveBeenCalled();
   });
 
@@ -78,6 +81,6 @@ describe("site palette", () => {
     });
     toggle();
     listeners.focus();
-    expect(root.dataset.theme).toBe("dark");
+    expect(root.dataset.theme).toBe("light");
   });
 });

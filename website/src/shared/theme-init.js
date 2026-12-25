@@ -1,13 +1,12 @@
 // Inlined by Vite on every HTML entry so the first frame uses the chosen palette.
 (() => {
   const root = document.documentElement;
-  const media = matchMedia("(prefers-color-scheme: dark)");
   const host = location.hostname;
   const shared = host === "soroq.dev" || host.endsWith(".soroq.dev");
   let choice;
 
   function apply() {
-    const theme = choice || (media.matches ? "dark" : "light");
+    const theme = choice || "dark";
     root.dataset.theme = theme;
     if (choice) root.dataset.themeChoice = choice;
     root.style.colorScheme = theme;
@@ -31,7 +30,7 @@
     try {
       choice = document.cookie.match(/(?:^|; *)soroq_theme=(light|dark)(?:;|$)/)?.[1] || choice;
     } catch {
-      // With storage disabled, retain the in-memory choice or follow the device.
+      // With storage disabled, keep the current choice for this page.
     }
     apply();
   }
@@ -47,7 +46,6 @@
   } else {
     restore();
   }
-  media.addEventListener("change", apply);
   window.addEventListener("pageshow", restore);
   window.addEventListener("focus", restore);
   window.addEventListener("soroq:toggle-theme", () => {
