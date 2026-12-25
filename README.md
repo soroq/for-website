@@ -1,90 +1,95 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Soroq website
 
-## Code quality
+The website, 13 guides, operator console and CLI browser login run in one Next.js 16 application. NGINX routes public hostnames to a single Node.js process on the VM. Firebase verifies Google identities. The Soroq control plane remains a separate service.
 
-Use Node.js 24 and install dependencies with `npm ci`.
+## Local development
 
-| Command                | Purpose                                                                 |
-| ---------------------- | ----------------------------------------------------------------------- |
-| `npm run check`        | Generate Next.js route types, type-check, lint, and verify formatting   |
-| `npm run lint`         | Run ESLint; any warning or error fails the check                        |
-| `npm run lint:fix`     | Apply safe ESLint fixes and report remaining issues                     |
-| `npm run format`       | Format supported files with Prettier                                    |
-| `npm run format:check` | Check formatting without changing files                                 |
-| `npm run typecheck`    | Generate Next.js route types and run TypeScript without emitting output |
+Use Node.js 24 and npm. Run these commands from the repository root.
 
-ESLint combines the core recommended rules, Next.js Core Web Vitals (including React,
-Hooks, and React Compiler checks), and TypeScript's recommended type-aware rules.
-It catches explicit `any`, unsafe values, unhandled or misused promises, unused code,
-non-null assertions, incomplete union switches, and common accessibility mistakes.
-Use type-only imports for types. Prefix intentionally unused parameters or caught
-errors with `_`. Only `console.warn` and `console.error` are allowed.
-
-Maintainability limits fail linting:
-
-| Rule                                               | Limit |
-| -------------------------------------------------- | ----- |
-| Lines per file                                     | 400   |
-| Lines per function, including components and IIFEs | 100   |
-| Cyclomatic complexity per function                 | 15    |
-| Block nesting depth                                | 4     |
-| Parameters per function                            | 4     |
-| Nested callbacks                                   | 3     |
-
-Line counts exclude blank lines and comments. Nested ternaries, unnecessary boolean
-ternaries, redundant `else` after `return`, and duplicate imports are also rejected.
-Split large components by responsibility, extract cohesive helpers, and prefer guard
-clauses. Use an options object when parameters describe one operation. These are team
-guardrails, not a reason to compress code or split functions at arbitrary lines.
-Adjust a threshold deliberately if real project requirements justify it.
-
-Prettier owns formatting: two spaces, double quotes, semicolons, trailing commas,
-a 100-column target, and LF line endings. `eslint-config-prettier` is applied last
-to disable conflicting lint rules. Prettier is pinned to keep formatting consistent
-between installations. Generated output and the npm lockfile are excluded from
-formatting; CLI-maintained `AGENTS.md` is also left untouched.
-
-Install the recommended VS Code extensions when prompted to enable formatting and
-ESLint fixes on save. Other editors can use the checked-in EditorConfig and Prettier
-configuration. GitHub Actions runs `npm run check` for pushes and pull requests.
-The workflow uses read-only repository permissions. To enforce it before merging,
-make the `check` job a required status check in the repository's branch protection settings.
-
-For a necessary rule exception, use a narrow ESLint disable comment with a reason.
-Unused disable comments fail linting. Keep the separate production build check
-(`npm run build`) in your deployment pipeline.
-
-## Getting Started
-
-First, run the development server:
-
-```bash
+```sh
+npm ci
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [the website](http://localhost:3000/), [the guides](http://localhost:3000/docs), [the console](http://localhost:3000/operator) or [CLI login](http://localhost:3000/cli/login). CLI login needs a loopback callback from the CLI. The public site, demo and docs work without credentials. The console requires the runtime settings below. Development navigation stays on localhost. Production links use the canonical Soroq domains.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```sh
+npm run check
+npm test
+npm run build
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+The first command runs Next route generation, TypeScript, ESLint with zero warnings and Prettier. Tests use Vitest with local fixtures for Firebase and the control plane.
 
-## Learn More
+## VM routing
 
-To learn more about Next.js, take a look at the following resources:
+Use [deploy/soroq.conf](deploy/soroq.conf) inside the NGINX `http` block. This example assumes NGINX runs on the VM host. Set the certificate paths for all four names, point their DNS records at the origin or its proxy and validate with `nginx -t` before reloading. If using Cloudflare, use Full (strict) TLS and bypass caching for `/api/*`. Keep the container port bound to loopback.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+| Public request                                          | NGINX destination         | Purpose                                                     |
+| ------------------------------------------------------- | ------------------------- | ----------------------------------------------------------- |
+| `soroq.dev/`                                            | `127.0.0.1:3000/`         | Marketing site and interactive patch demo                   |
+| `docs.soroq.dev/`                                       | `127.0.0.1:3000/docs`     | Guide index                                                 |
+| `docs.soroq.dev/<slug>`                                 | Same path on port 3000    | Static guide, including `/cli`                              |
+| `console.soroq.dev/`                                    | `127.0.0.1:3000/operator` | Dashboard with app, tab, release and patch query parameters |
+| `soroq.dev/cli/login`                                   | Same path on port 3000    | Terminal approval and loopback return                       |
+| Any of the three app hosts, `/api/*`                    | Same path on port 3000    | Next.js route handlers                                      |
+| Any of the three app hosts, `/_next/*` and public files | Same path on port 3000    | Bundles, fonts, images and the search index                 |
+| `www.soroq.dev/*`                                       | 308 to the apex domain    | Preserves path and query                                    |
+| `api.soroq.dev`                                         | Existing control plane    | Configured separately by infrastructure                     |
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Only the root URL changes internally for docs and console. The browser retains the public path and query. The NGINX file includes legacy HTML and short URL redirects. The browser shares the explicit theme choice across Soroq subdomains. The default is dark.
 
-## Deploy on Vercel
+## Container
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```sh
+docker build -t soroq-website:v2 .
+docker run -d --name soroq-website --restart unless-stopped \
+  -p 127.0.0.1:3000:3000 --env-file /etc/soroq/website.env soroq-website:v2
+curl -fsS http://127.0.0.1:3000/ -o /dev/null
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The multi-stage Alpine build copies the traced Next.js standalone server, static files and public assets into the runtime image. It runs as the unprivileged Node user. The build context excludes environment files and local outputs. Supply secrets at runtime. Make the env file readable only by the deployment account. Use `/` for HTTP liveness. The operator health endpoint requires authentication.
+
+## Runtime configuration
+
+Use a local `.env.local` during development. On the VM, provide one variable per line in the runtime env file. Authorize the website, console and any other login hosts in Firebase Authentication and enable Google sign-in.
+
+| Variables                                                                                                 | Role                                                                                                                                                                                                        |
+| --------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `FIREBASE_API_KEY`, `FIREBASE_AUTH_DOMAIN`, `FIREBASE_PROJECT_ID`, `FIREBASE_APP_ID`                      | Required browser Firebase configuration                                                                                                                                                                     |
+| `FIREBASE_STORAGE_BUCKET`, `FIREBASE_MESSAGING_SENDER_ID`, `FIREBASE_MEASUREMENT_ID`                      | Optional public Firebase fields                                                                                                                                                                             |
+| `FIREBASE_SERVICE_ACCOUNT_JSON_BASE64`                                                                    | Server-only service account. Alternatives are `FIREBASE_SERVICE_ACCOUNT_JSON` or `FIREBASE_CLIENT_EMAIL` and `FIREBASE_PRIVATE_KEY` with the project ID. Use escaped newlines in a single-line private key. |
+| `SOROQ_CONTROL_PLANE_BASE_URL`                                                                            | Defaults to `https://api.soroq.dev`. Point this at the control plane itself to avoid proxy loops.                                                                                                           |
+| `SOROQ_CONTROL_PLANE_OPERATOR_TOKEN`                                                                      | Server-only upstream credential. Falls back to `SOROQ_OPERATOR_TOKEN`.                                                                                                                                      |
+| `SOROQ_OPERATOR_ALLOWED_EMAILS`, `SOROQ_OPERATOR_ADMIN_EMAILS`                                            | Comma-separated operator allowlist and administrator list. An empty allowlist permits any verified Google identity through the console login check. The control plane enforces resource access.             |
+| `SOROQ_MARKETING_URL`, `SOROQ_DOCS_URL`, `SOROQ_CONSOLE_URL`, `SOROQ_API_URL`, `SOROQ_HOSTED_SURFACE_URL` | Optional workspace report values. Public navigation uses `src/lib/config/product.ts`.                                                                                                                       |
+
+## HTTP endpoints
+
+All operator requests except Firebase configuration require a Firebase bearer token. The server checks Google as the provider and requires a verified email. Upstream requests use the normalized operator email and the configured server credential.
+
+| Browser endpoint                                 | Handler or upstream path                                                                                                              |
+| ------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------- |
+| GET `/api/operator/firebase-config`              | Public Firebase fields only                                                                                                           |
+| GET `/api/operator/me`                           | Verified email and admin flag                                                                                                         |
+| GET `/api/operator/healthz`                      | `/healthz`                                                                                                                            |
+| GET `/api/operator/apps`                         | `/v1/apps`                                                                                                                            |
+| GET `/api/operator/releases`                     | `/v1/releases` with optional `app_id`                                                                                                 |
+| GET `/api/operator/patches`                      | `/v1/patches` with `app_id`, `release_id`, `runtime_id`, `channel` and `track` filters                                                |
+| GET `/api/operator/analytics?app_id=…`           | `/v1/analytics`                                                                                                                       |
+| GET `/api/operator/patch-health?patch_id=…`      | `/v1/patches/{id}/health`                                                                                                             |
+| POST `/api/operator/rollback?patch_id=…`         | `/v1/patches/{id}/rollback`                                                                                                           |
+| GET `/api/operator/product-readiness`            | Workspace report built from accessible inventory and configured domain labels                                                         |
+| POST `/api/cli/authorize`                        | Verifies the Firebase ID token in the body and posts the approval request to `/v1/cli/auth/authorize`                                 |
+| GET `/api/v1/patches/{id}/manifest` or `/bundle` | Streams the corresponding `/v1/patches/{id}` artifact using its query ticket and optional byte range. No site credential is attached. |
+
+Non-admin requests for releases or patches without an app ID return an empty list. Test the console with an authorized account before routing production traffic to a new deployment.
+
+## Source layout
+
+- `src/app` holds route entries, shared layouts and API handlers.
+- `src/components` contains the page trees, their local helpers, shared components and shadcn UI primitives.
+- `src/hooks` and `src/context` handle browser state and TanStack Query.
+- `src/network-calls` contains the shared Axios client, Firebase browser integration and server requests.
+- `src/lib/config`, `src/lib/server` and `src/lib/utils` hold configuration, identity checks, response handling and common utilities.
+- `src/constants` and `src/types` group definitions by feature. Tests live in `src/tests`.

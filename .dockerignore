@@ -1,0 +1,10 @@
+**
+!package.json
+!package-lock.json
+!tsconfig.json
+!next.config.ts
+!public/
+!public/**
+!src/
+!src/**
+src/tests/

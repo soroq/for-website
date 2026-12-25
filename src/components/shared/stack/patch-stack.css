@@ -1,0 +1,111 @@
+.stack {
+  --cycle: 6s;
+  position: absolute;
+  bottom: -2.5%;
+  right: -5%;
+  width: min(55%, 650px);
+  aspect-ratio: 1;
+  isolation: isolate;
+}
+.stack > svg {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+  fill: var(--brand);
+  pointer-events: none;
+}
+.stack .packet {
+  opacity: 0;
+  stroke: var(--background);
+  stroke-width: 3.5;
+  animation: transfer var(--cycle) ease-in-out infinite;
+}
+.stack .next {
+  animation-delay: 1.65s;
+}
+.stack .processor path {
+  opacity: 0;
+  animation: receive var(--cycle) 1.25s ease-in-out infinite;
+}
+.stack .processor path:nth-child(2) {
+  animation-delay: 1.47s;
+}
+.stack .processor path:nth-child(3) {
+  animation-delay: 1.69s;
+}
+.stack .received {
+  opacity: 0;
+  animation: receive var(--cycle) 2.95s ease-in-out infinite;
+}
+.stack .echo {
+  fill: none;
+  stroke: var(--brand);
+  stroke-width: 2.5;
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: register var(--cycle) 3.45s ease-out infinite;
+}
+@keyframes transfer {
+  0% {
+    opacity: 0;
+    transform: translateY(0);
+  }
+  5%,
+  20% {
+    opacity: 1;
+  }
+  25%,
+  100% {
+    opacity: 0;
+    transform: translateY(137px);
+  }
+}
+@keyframes receive {
+  0%,
+  21%,
+  100% {
+    opacity: 0;
+  }
+  8%,
+  12% {
+    opacity: 0.88;
+  }
+}
+@keyframes register {
+  0% {
+    opacity: 0.85;
+    transform: scale(1);
+  }
+  17%,
+  100% {
+    opacity: 0;
+    transform: scale(3.4);
+  }
+}
+.stack[data-paused="true"] * {
+  animation-play-state: paused;
+}
+.motion-control {
+  position: absolute;
+  right: 6%;
+  bottom: 10%;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--background) 94%, transparent);
+  color: var(--dim);
+}
+.motion-control:hover {
+  background: var(--muted);
+  color: var(--ink);
+}
+@media (prefers-reduced-motion: reduce) {
+  .motion-control {
+    display: none;
+  }
+}

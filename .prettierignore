@@ -10,3 +10,6 @@ next-env.d.ts
 package-lock.json
 # Maintained by the Next.js CLI.
 AGENTS.md
+
+# Local handoff exports
+/output/
