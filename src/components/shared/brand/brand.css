@@ -1,85 +1,85 @@
 .product-brand {
-  display: inline-flex;
-  align-items: center;
-  flex: none;
-  font-weight: 500;
-  font-size: 16px;
-  letter-spacing: -0.025em;
+    display: inline-flex;
+    align-items: center;
+    flex: none;
+    font-weight: 500;
+    font-size: 16px;
+    letter-spacing: -0.025em;
 }
 .product-brand img {
-  width: 110px;
-  height: auto;
+    width: 110px;
+    height: auto;
 }
 .product-brand > :first-child {
-  display: block;
-  border-radius: 3px;
+    display: block;
+    border-radius: 3px;
 }
 .product-brand > :nth-child(2) {
-  line-height: 1.1;
-  padding-left: 15px;
-  margin-left: 15px;
-  border-left: 1px solid var(--control-line);
-  color: var(--secondary-foreground);
+    line-height: 1.1;
+    padding-left: 15px;
+    margin-left: 15px;
+    border-left: 1px solid var(--control-line);
+    color: var(--secondary-foreground);
 }
 .product-brand a:hover {
-  color: var(--brand);
+    color: var(--brand);
 }
 .site-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  color: var(--secondary-foreground);
-  line-height: 1.45;
-  font-size: 14px;
-  font-weight: 500;
-  letter-spacing: -0.012em;
-  border-radius: 5px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--secondary-foreground);
+    line-height: 1.45;
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: -0.012em;
+    border-radius: 5px;
 }
 .site-link svg {
-  width: 16px;
-  height: 16px;
-  flex: none;
+    width: 16px;
+    height: 16px;
+    flex: none;
 }
 .site-link:hover {
-  color: var(--brand);
+    color: var(--brand);
 }
 .ink-button {
-  min-height: 46px;
-  padding: 0 19px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-  background: var(--foreground);
-  color: var(--primary-foreground);
-  border-radius: 8px;
-  font-weight: 540;
-  font-size: 15px;
-  letter-spacing: -0.012em;
-  transition: background-color 0.16s;
+    min-height: 46px;
+    padding: 0 19px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    background: var(--foreground);
+    color: var(--primary-foreground);
+    border-radius: 8px;
+    font-weight: 540;
+    font-size: 15px;
+    letter-spacing: -0.012em;
+    transition: background-color 0.16s;
 }
 .ink-button:hover:not(:disabled) {
-  background: var(--primary-hover);
+    background: var(--primary-hover);
 }
 .ink-button:disabled {
-  opacity: 0.55;
-  cursor: default;
+    opacity: 0.55;
+    cursor: default;
 }
 .ink-button > svg:last-child {
-  transition: transform 0.2s;
+    transition: transform 0.2s;
 }
 .ink-button:hover:enabled > svg:last-child {
-  transform: translateX(2px);
+    transform: translateX(2px);
 }
 @media (max-width: 640px) {
-  .product-brand {
-    font-size: 14px;
-  }
-  .product-brand img {
-    width: 94px;
-  }
-  .product-brand > :nth-child(2) {
-    padding-left: 10px;
-    margin-left: 10px;
-  }
+    .product-brand {
+        font-size: 14px;
+    }
+    .product-brand img {
+        width: 94px;
+    }
+    .product-brand > :nth-child(2) {
+        padding-left: 10px;
+        margin-left: 10px;
+    }
 }

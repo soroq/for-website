@@ -1,55 +1,55 @@
 html:has(.sheet[open]) {
-  overflow: hidden;
+    overflow: hidden;
 }
 .sheet {
-  background: var(--popover);
-  border-radius: 14px;
-  color: var(--foreground);
-  max-height: 80dvh;
-  margin: min(12vh, 110px) auto auto;
-  width: min(580px, 92vw);
-  padding: 0;
-  border: 1px solid var(--border);
-  box-shadow: 0 12px 48px #10152420;
+    background: var(--popover);
+    border-radius: 14px;
+    color: var(--foreground);
+    max-height: 80dvh;
+    margin: min(12vh, 110px) auto auto;
+    width: min(580px, 92vw);
+    padding: 0;
+    border: 1px solid var(--border);
+    box-shadow: 0 12px 48px #10152420;
 }
 .sheet::backdrop {
-  background: rgb(20 24 36 / 28%);
+    background: rgb(20 24 36 / 28%);
 }
 .sheet.drawer {
-  border-radius: 0;
-  border: 0;
-  margin: 0;
-  max-height: 100dvh;
-  height: 100dvh;
-  width: min(330px, 90vw);
-  overscroll-behavior: contain;
+    border-radius: 0;
+    border: 0;
+    margin: 0;
+    max-height: 100dvh;
+    height: 100dvh;
+    width: min(330px, 90vw);
+    overscroll-behavior: contain;
 }
 .sheet.drawer > div {
-  padding: 0 16px 24px;
+    padding: 0 16px 24px;
 }
 .sheet-heading {
-  position: sticky;
-  top: 0;
-  background: var(--popover);
-  z-index: 2;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  font-size: 17px;
-  font-weight: 570;
-  letter-spacing: -0.022em;
-  margin-bottom: 16px;
-  padding: 12px 8px;
-  border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    background: var(--popover);
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 17px;
+    font-weight: 570;
+    letter-spacing: -0.022em;
+    margin-bottom: 16px;
+    padding: 12px 8px;
+    border-bottom: 1px solid var(--border);
 }
 .sheet-heading button {
-  border-radius: 7px;
-  padding: 9px;
+    border-radius: 7px;
+    padding: 9px;
 }
 .sheet-heading button:hover {
-  background: var(--muted);
+    background: var(--muted);
 }
 
 [data-theme="dark"] .sheet::backdrop {
-  background: rgb(0 0 0 / 60%);
+    background: rgb(0 0 0 / 60%);
 }

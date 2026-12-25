@@ -1,252 +1,252 @@
 .operator-backdrop {
-  background: var(--background);
-  letter-spacing: -0.01em;
-  font-variant-numeric: tabular-nums;
+    background: var(--background);
+    letter-spacing: -0.01em;
+    font-variant-numeric: tabular-nums;
 }
 .operator-backdrop :is(code, pre, .font-mono) {
-  letter-spacing: 0;
+    letter-spacing: 0;
 }
 .operator-backdrop :is(h1, h2, h3) {
-  text-wrap: balance;
+    text-wrap: balance;
 }
 .operator-backdrop h1 {
-  font-size: clamp(27px, 2.5vw, 34px);
-  line-height: 1.18;
-  letter-spacing: -0.046em;
-  font-weight: 575;
+    font-size: clamp(27px, 2.5vw, 34px);
+    line-height: 1.18;
+    letter-spacing: -0.046em;
+    font-weight: 575;
 }
 .operator-backdrop h2 {
-  letter-spacing: -0.023em;
+    letter-spacing: -0.023em;
 }
 .operator-backdrop :is(p, dd) {
-  overflow-wrap: anywhere;
+    overflow-wrap: anywhere;
 }
 .operator-backdrop table thead {
-  background: var(--muted);
-  color: var(--muted-foreground);
+    background: var(--muted);
+    color: var(--muted-foreground);
 }
 .operator-backdrop tbody tr {
-  transition: background-color 0.15s;
+    transition: background-color 0.15s;
 }
 .operator-sidebar,
 .operator-topbar {
-  background: var(--card);
+    background: var(--card);
 }
 .operator-backdrop :is(input, textarea, select) {
-  color: var(--foreground);
+    color: var(--foreground);
 }
 .operator-backdrop input::placeholder {
-  color: var(--muted-foreground);
+    color: var(--muted-foreground);
 }
 .operator-backdrop :is(.rounded-lg, .rounded-xl, .rounded-2xl) {
-  border-radius: 10px;
+    border-radius: 10px;
 }
 .workspace-brand,
 .operator-topbar {
-  min-height: 69px;
+    min-height: 69px;
 }
 .workspace-brand {
-  display: flex;
-  gap: 10px;
-  align-items: center;
-  padding-left: 7px;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    padding-left: 7px;
 }
 .operator-topbar {
-  padding-inline: 32px;
+    padding-inline: 32px;
 }
 .workspace-links {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  min-width: 0;
-  min-height: 0;
-  padding-top: 17px;
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 0;
+    padding-top: 17px;
 }
 .workspace-links :is(a, button) {
-  min-height: 36px;
+    min-height: 36px;
 }
 @media (min-width: 1024px) {
-  .workspace-items {
-    overflow-y: auto;
-    overscroll-behavior: contain;
-    margin: -3px;
-    padding: 3px;
-    scrollbar-width: thin;
-  }
+    .workspace-items {
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        margin: -3px;
+        padding: 3px;
+        scrollbar-width: thin;
+    }
 }
 .workspace-account {
-  margin-top: auto;
-  padding-top: 12px;
+    margin-top: auto;
+    padding-top: 12px;
 }
 .workspace-start {
-  max-width: 630px;
-  border-top: 1px solid var(--border);
-  padding-top: 26px;
+    max-width: 630px;
+    border-top: 1px solid var(--border);
+    padding-top: 26px;
 }
 .workspace-start h2 {
-  font-size: 21px;
-  font-weight: 570;
+    font-size: 21px;
+    font-weight: 570;
 }
 .workspace-start p {
-  color: var(--muted-foreground);
-  line-height: 1.65;
-  font-size: 15px;
-  margin: 12px 0 18px;
+    color: var(--muted-foreground);
+    line-height: 1.65;
+    font-size: 15px;
+    margin: 12px 0 18px;
 }
 .workspace-start .ink-button {
-  min-height: 42px;
-  font-size: 14px;
+    min-height: 42px;
+    font-size: 14px;
 }
 @media (max-width: 1023px) {
-  .workspace-brand {
-    min-height: 60px;
-    padding: 0;
-  }
-  .operator-topbar {
-    min-height: 52px;
-  }
-  .workspace-links {
-    min-height: calc(100dvh - 108px);
-    padding-top: 0;
-  }
-  .workspace-links :is(a, button) {
-    min-height: 42px;
-  }
+    .workspace-brand {
+        min-height: 60px;
+        padding: 0;
+    }
+    .operator-topbar {
+        min-height: 52px;
+    }
+    .workspace-links {
+        min-height: calc(100dvh - 108px);
+        padding-top: 0;
+    }
+    .workspace-links :is(a, button) {
+        min-height: 42px;
+    }
 }
 @media (max-width: 639px) {
-  .operator-topbar {
-    padding-inline: 16px;
-    gap: 8px;
-  }
-  .operator-topbar nav > :not(:first-child, :last-child) {
-    display: none;
-  }
-  .operator-topbar nav > :first-child:not(:last-child) {
-    flex: none;
-    max-width: 38%;
-  }
+    .operator-topbar {
+        padding-inline: 16px;
+        gap: 8px;
+    }
+    .operator-topbar nav > :not(:first-child, :last-child) {
+        display: none;
+    }
+    .operator-topbar nav > :first-child:not(:last-child) {
+        flex: none;
+        max-width: 38%;
+    }
 }
 .workspace-page {
-  max-width: 840px;
-  min-width: 0;
+    max-width: 840px;
+    min-width: 0;
 }
 .workspace-page p {
-  color: var(--muted-foreground);
-  font-size: 15px;
-  line-height: 1.65;
-  margin: 10px 0 23px;
+    color: var(--muted-foreground);
+    font-size: 15px;
+    line-height: 1.65;
+    margin: 10px 0 23px;
 }
 .workspace-page p :is(strong, a) {
-  color: var(--foreground);
-  font-weight: 500;
+    color: var(--foreground);
+    font-weight: 500;
 }
 .workspace-page p a {
-  text-decoration: underline;
-  text-decoration-color: var(--input);
-  text-underline-offset: 4px;
+    text-decoration: underline;
+    text-decoration-color: var(--input);
+    text-underline-offset: 4px;
 }
 .workspace-page p a:hover {
-  color: var(--brand);
+    color: var(--brand);
 }
 .workspace-page h2 {
-  font-weight: 570;
-  font-size: 20px;
-  line-height: 1.25;
-  margin: 36px 0 16px;
+    font-weight: 570;
+    font-size: 20px;
+    line-height: 1.25;
+    margin: 36px 0 16px;
 }
 .workspace-details {
-  border-top: 1px solid var(--border);
+    border-top: 1px solid var(--border);
 }
 .workspace-details > div {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) fit-content(45%);
-  gap: 20px;
-  align-items: center;
-  padding: 18px 0;
-  border-bottom: 1px solid var(--border);
-  font-size: 15px;
-  font-weight: 520;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) fit-content(45%);
+    gap: 20px;
+    align-items: center;
+    padding: 18px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 15px;
+    font-weight: 520;
 }
 .workspace-details dt {
-  overflow-wrap: anywhere;
+    overflow-wrap: anywhere;
 }
 .workspace-details dt span {
-  display: block;
-  color: var(--muted-foreground);
-  font-weight: 400;
-  font-size: 14px;
-  margin-top: 4px;
+    display: block;
+    color: var(--muted-foreground);
+    font-weight: 400;
+    font-size: 14px;
+    margin-top: 4px;
 }
 .workspace-details dd {
-  text-align: right;
+    text-align: right;
 }
 .workspace-commands {
-  border-top: 1px solid var(--border);
+    border-top: 1px solid var(--border);
 }
 .workspace-commands h2 {
-  margin: 24px 0 0;
+    margin: 24px 0 0;
 }
 .workspace-commands > div {
-  margin: 20px 0;
+    margin: 20px 0;
 }
 .workspace-commands h3 {
-  font-weight: 530;
-  font-size: 15px;
-  margin-bottom: 9px;
+    font-weight: 530;
+    font-size: 15px;
+    margin-bottom: 9px;
 }
 .workspace-commands p code {
-  color: var(--foreground);
-  font-size: 13px;
+    color: var(--foreground);
+    font-size: 13px;
 }
 @media (max-width: 539px) {
-  .workspace-details > div {
-    grid-template-columns: 1fr;
-    gap: 7px;
-    padding: 14px 0;
-  }
-  .workspace-details dd {
-    text-align: left;
-  }
+    .workspace-details > div {
+        grid-template-columns: 1fr;
+        gap: 7px;
+        padding: 14px 0;
+    }
+    .workspace-details dd {
+        text-align: left;
+    }
 }
 /* Collapse dense tables according to the space left after the sidebar. */
 .workspace-records {
-  container-type: inline-size;
-  min-width: 0;
+    container-type: inline-size;
+    min-width: 0;
 }
 .workspace-records > ul {
-  display: none;
-  border: 1px solid var(--border);
-  border-radius: 10px;
+    display: none;
+    border: 1px solid var(--border);
+    border-radius: 10px;
 }
 .workspace-records > ul > li + li {
-  border-top: 1px solid var(--border);
+    border-top: 1px solid var(--border);
 }
 .workspace-records > ul > li:first-child h2 {
-  border-radius: 10px 10px 0 0;
+    border-radius: 10px 10px 0 0;
 }
 @container (max-width:859px) {
-  .workspace-records > ul {
-    display: block;
-  }
-  .workspace-records > [role="region"] {
-    display: none;
-  }
+    .workspace-records > ul {
+        display: block;
+    }
+    .workspace-records > [role="region"] {
+        display: none;
+    }
 }
 
 .workspace-brand .theme-switch {
-  margin-left: auto;
+    margin-left: auto;
 }
 @media (min-width: 1024px) {
-  .workspace-brand {
-    gap: 4px;
-    padding-left: 4px;
-  }
-  .workspace-brand .product-brand img {
-    width: 99px;
-  }
-  .workspace-brand .product-brand > :nth-child(2) {
-    padding-left: 10px;
-    margin-left: 10px;
-    font-size: 15px;
-  }
+    .workspace-brand {
+        gap: 4px;
+        padding-left: 4px;
+    }
+    .workspace-brand .product-brand img {
+        width: 99px;
+    }
+    .workspace-brand .product-brand > :nth-child(2) {
+        padding-left: 10px;
+        margin-left: 10px;
+        font-size: 15px;
+    }
 }

@@ -21,6 +21,22 @@ npm run build
 
 The first command runs Next route generation, TypeScript, ESLint with zero warnings and Prettier. Tests use Vitest with local fixtures for Firebase and the control plane.
 
+### Formatting and spacing
+
+Prettier uses four-space indentation, a 100-column target, one JSX attribute per
+line, and separate closing brackets for multiline tags. It preserves intentionally
+multiline objects and blank lines between JSX sections.
+
+ESLint Stylistic adds blank lines after imports and directives, around functions,
+components, classes, types, interfaces, exports, control-flow blocks, and multiline
+variable declarations, and before return statements. Function overloads stay together.
+Consecutive simple declarations and imports can remain grouped.
+
+`npm run format` applies Prettier. ESLint fixes on save (or `npm run lint:fix`)
+insert the code-section gaps; Prettier itself preserves blank lines rather than
+inventing them. Keep a blank line between meaningful JSX sections, such as a heading,
+filters, actions, and status. Inline text and icons can stay together.
+
 ## VM routing
 
 Use [deploy/soroq.conf](deploy/soroq.conf) inside the NGINX `http` block. This example assumes NGINX runs on the VM host. Set the certificate paths for all four names, point their DNS records at the origin or its proxy and validate with `nginx -t` before reloading. If using Cloudflare, use Full (strict) TLS and bypass caching for `/api/*`. Keep the container port bound to loopback.

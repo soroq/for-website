@@ -1,26 +1,26 @@
 .simulator {
-  --rail: #e2e4e8;
-  --deleted: #9d2e29;
-  --removed-line: #fff1ef;
-  --added-line: #eff4ff;
-  --screen: #fff;
-  --island: #121212;
-  --screen-note: #f3f4f7;
-  --selected: #fff;
-  display: grid;
-  grid-template-columns: 1.12fr 1fr;
-  grid-template-areas: "settings phone" "run phone";
-  background: var(--background);
-  border: 1px solid var(--line);
-  border-radius: 13px;
-  overflow: hidden;
+    --rail: #e2e4e8;
+    --deleted: #9d2e29;
+    --removed-line: #fff1ef;
+    --added-line: #eff4ff;
+    --screen: #fff;
+    --island: #121212;
+    --screen-note: #f3f4f7;
+    --selected: #fff;
+    display: grid;
+    grid-template-columns: 1.12fr 1fr;
+    grid-template-areas: "settings phone" "run phone";
+    background: var(--background);
+    border: 1px solid var(--line);
+    border-radius: 13px;
+    overflow: hidden;
 }
 .sim-settings {
-  grid-area: settings;
-  min-width: 0;
+    grid-area: settings;
+    min-width: 0;
 }
 .sim-run {
-  grid-area: run;
+    grid-area: run;
 }
 .sim-toolbar,
 .sim-toolbar > span,
@@ -31,518 +31,518 @@
 .sim-run code,
 .phone-message,
 .phone-status {
-  display: flex;
-  align-items: center;
+    display: flex;
+    align-items: center;
 }
 .sim-toolbar {
-  justify-content: space-between;
-  padding: 19px 5.5%;
-  border-bottom: 1px solid var(--line);
-  gap: 8px;
+    justify-content: space-between;
+    padding: 19px 5.5%;
+    border-bottom: 1px solid var(--line);
+    gap: 8px;
 }
 .sim-toolbar > span {
-  gap: 9px;
-  color: var(--soft);
-  font: 13px var(--mono);
+    gap: 9px;
+    color: var(--soft);
+    font: 13px var(--mono);
 }
 .sim-toolbar > span svg {
-  color: var(--brand);
+    color: var(--brand);
 }
 .segments {
-  background: var(--paper);
-  padding: 3px;
-  border: 1px solid var(--line);
-  border-radius: 8px;
+    background: var(--paper);
+    padding: 3px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
 }
 .segments button {
-  gap: 7px;
-  color: var(--dim);
-  padding: 6px 12px;
-  font-size: 13px;
-  border-radius: 5px;
-  font-weight: 500;
+    gap: 7px;
+    color: var(--dim);
+    padding: 6px 12px;
+    font-size: 13px;
+    border-radius: 5px;
+    font-weight: 500;
 }
 .segments button[aria-pressed="true"] {
-  background: var(--selected);
-  color: var(--ink);
-  box-shadow:
-    0 1px 2px #0001,
-    0 0 0 1px #13151b12;
+    background: var(--selected);
+    color: var(--ink);
+    box-shadow:
+        0 1px 2px #0001,
+        0 0 0 1px #13151b12;
 }
 .segments button:hover:enabled {
-  color: var(--brand);
+    color: var(--brand);
 }
 .segments button:disabled,
 .rollout input:disabled {
-  cursor: default;
+    cursor: default;
 }
 .diff {
-  padding: 26px 5.5% 0;
+    padding: 26px 5.5% 0;
 }
 .diff code {
-  display: block;
-  font: 13px/1.7 var(--mono);
-  padding: 7px 14px;
-  color: var(--deleted);
-  background: var(--removed-line);
-  border-radius: 6px;
-  overflow-wrap: anywhere;
+    display: block;
+    font: 13px/1.7 var(--mono);
+    padding: 7px 14px;
+    color: var(--deleted);
+    background: var(--removed-line);
+    border-radius: 6px;
+    overflow-wrap: anywhere;
 }
 .diff code + code {
-  margin-top: 3px;
-  color: var(--brand);
-  background: var(--added-line);
+    margin-top: 3px;
+    color: var(--brand);
+    background: var(--added-line);
 }
 .diff code span {
-  margin-right: 10px;
+    margin-right: 10px;
 }
 .rollout {
-  padding: 24px 5.5% 22px;
+    padding: 24px 5.5% 22px;
 }
 .rollout label {
-  font-weight: 530;
-  justify-content: space-between;
-  font-size: 15px;
+    font-weight: 530;
+    justify-content: space-between;
+    font-size: 15px;
 }
 .rollout strong {
-  font: 500 14px var(--mono);
-  color: var(--brand);
+    font: 500 14px var(--mono);
+    color: var(--brand);
 }
 .rollout input {
-  appearance: none;
-  display: block;
-  height: 30px;
-  width: 100%;
-  margin: 2px 0 10px;
-  background: linear-gradient(to right, var(--brand) var(--percent), var(--rail) var(--percent))
-    center / 100% 4px no-repeat;
-  accent-color: var(--brand);
-  cursor: pointer;
+    appearance: none;
+    display: block;
+    height: 30px;
+    width: 100%;
+    margin: 2px 0 10px;
+    background: linear-gradient(to right, var(--brand) var(--percent), var(--rail) var(--percent))
+        center / 100% 4px no-repeat;
+    accent-color: var(--brand);
+    cursor: pointer;
 }
 .rollout input::-webkit-slider-thumb {
-  appearance: none;
-  height: 16px;
-  width: 16px;
-  border-radius: 50%;
-  background: var(--brand);
-  box-shadow:
-    0 0 0 4px color-mix(in srgb, var(--brand) 12%, transparent),
-    0 2px 5px #0004;
+    appearance: none;
+    height: 16px;
+    width: 16px;
+    border-radius: 50%;
+    background: var(--brand);
+    box-shadow:
+        0 0 0 4px color-mix(in srgb, var(--brand) 12%, transparent),
+        0 2px 5px #0004;
 }
 .rollout input::-moz-range-thumb {
-  border: none;
-  border-radius: 50%;
-  background: var(--brand);
+    border: none;
+    border-radius: 50%;
+    background: var(--brand);
 }
 .devices {
-  display: grid;
-  grid-template-columns: repeat(25, 1fr);
-  gap: 6px;
+    display: grid;
+    grid-template-columns: repeat(25, 1fr);
+    gap: 6px;
 }
 .devices i {
-  background: var(--rail);
-  height: 7px;
-  border-radius: 2px;
-  transition:
-    background 0.18s,
-    transform 0.18s;
+    background: var(--rail);
+    height: 7px;
+    border-radius: 2px;
+    transition:
+        background 0.18s,
+        transform 0.18s;
 }
 .devices i[data-selected="true"] {
-  background: var(--brand);
-  transform: translateY(-1px);
+    background: var(--brand);
+    transform: translateY(-1px);
 }
 .rollout p,
 .sim-caption {
-  color: var(--dim);
-  font-size: 13px;
-  line-height: 1.55;
+    color: var(--dim);
+    font-size: 13px;
+    line-height: 1.55;
 }
 .rollout p {
-  margin-top: 13px;
+    margin-top: 13px;
 }
 .sim-run {
-  gap: 15px;
-  align-content: center;
-  padding: 20px 5.5% 26px;
-  border-top: 1px solid var(--line);
-  flex-wrap: wrap;
+    gap: 15px;
+    align-content: center;
+    padding: 20px 5.5% 26px;
+    border-top: 1px solid var(--line);
+    flex-wrap: wrap;
 }
 .sim-run code {
-  width: 100%;
-  gap: 10px;
-  color: var(--soft);
-  font: 13px/1.65 var(--mono);
-  overflow-wrap: anywhere;
+    width: 100%;
+    gap: 10px;
+    color: var(--soft);
+    font: 13px/1.65 var(--mono);
+    overflow-wrap: anywhere;
 }
 .sim-run code svg {
-  flex: none;
-  color: var(--brand);
+    flex: none;
+    color: var(--brand);
 }
 .sim-run .action {
-  min-height: 43px;
-  font-size: 14px;
-  padding-inline: 13px;
-  min-width: 133px;
+    min-height: 43px;
+    font-size: 14px;
+    padding-inline: 13px;
+    min-width: 133px;
 }
 .sim-run [aria-disabled="true"] {
-  cursor: progress;
+    cursor: progress;
 }
 .sim-caption {
-  flex: 1 1 135px;
-  text-wrap: balance;
+    flex: 1 1 135px;
+    text-wrap: balance;
 }
 .site .sim-run a.sim-caption {
-  font-size: 13px;
-  min-height: 20px;
-  flex: 1 1 135px;
+    font-size: 13px;
+    min-height: 20px;
+    flex: 1 1 135px;
 }
 .sim-device {
-  grid-area: phone;
-  display: grid;
-  place-items: center;
-  border-left: 1px solid var(--line);
-  position: relative;
-  background: var(--paper);
-  padding: 32px;
+    grid-area: phone;
+    display: grid;
+    place-items: center;
+    border-left: 1px solid var(--line);
+    position: relative;
+    background: var(--paper);
+    padding: 32px;
 }
 .handset {
-  position: relative;
-  width: 245px;
-  padding: 14px 16px 34px;
-  background: var(--screen);
-  box-shadow:
-    0 0 0 5px #222428,
-    0 0 0 6px #696b71,
-    0 0 0 8px #27292c,
-    0 14px 28px 4px #191d3015;
-  border-radius: 28px;
-  font-size: 13px;
-  font-variant-numeric: tabular-nums;
+    position: relative;
+    width: 245px;
+    padding: 14px 16px 34px;
+    background: var(--screen);
+    box-shadow:
+        0 0 0 5px #222428,
+        0 0 0 6px #696b71,
+        0 0 0 8px #27292c,
+        0 14px 28px 4px #191d3015;
+    border-radius: 28px;
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
 }
 [data-ios="true"] .handset {
-  border-radius: 34px;
+    border-radius: 34px;
 }
 .handset::after {
-  content: "";
-  position: absolute;
-  height: 4px;
-  width: 35%;
-  bottom: 8px;
-  border-radius: 5px;
-  left: 32.5%;
-  background: var(--soft);
+    content: "";
+    position: absolute;
+    height: 4px;
+    width: 35%;
+    bottom: 8px;
+    border-radius: 5px;
+    left: 32.5%;
+    background: var(--soft);
 }
 .phone-status {
-  gap: 4px;
-  position: relative;
-  padding-inline: 4px;
-  font-size: 11px;
-  font-weight: 600;
+    gap: 4px;
+    position: relative;
+    padding-inline: 4px;
+    font-size: 11px;
+    font-weight: 600;
 }
 .phone-status span:first-child {
-  flex: 1;
+    flex: 1;
 }
 .phone-status span + span {
-  position: absolute;
-  left: 50%;
-  transform: translateX(-50%);
-  border-radius: 99px;
-  background: var(--island);
-  width: 10px;
-  height: 10px;
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    border-radius: 99px;
+    background: var(--island);
+    width: 10px;
+    height: 10px;
 }
 [data-ios="true"] .phone-status span + span {
-  width: 30%;
-  height: 19px;
+    width: 30%;
+    height: 19px;
 }
 .checkout p {
-  margin: 22px 0 12px;
-  font-size: 22px;
-  font-weight: 580;
-  letter-spacing: -0.04em;
+    margin: 22px 0 12px;
+    font-size: 22px;
+    font-weight: 580;
+    letter-spacing: -0.04em;
 }
 .ticket {
-  position: relative;
-  border-radius: 10px;
-  overflow: hidden;
+    position: relative;
+    border-radius: 10px;
+    overflow: hidden;
 }
 .ticket b {
-  position: absolute;
-  bottom: 8px;
-  left: 12px;
-  font-size: 14px;
-  font-weight: 580;
-  color: white;
+    position: absolute;
+    bottom: 8px;
+    left: 12px;
+    font-size: 14px;
+    font-weight: 580;
+    color: white;
 }
 .checkout dl {
-  margin-top: 18px;
-  color: var(--dim);
+    margin-top: 18px;
+    color: var(--dim);
 }
 .checkout dl div {
-  display: flex;
-  justify-content: space-between;
-  margin-top: 9px;
+    display: flex;
+    justify-content: space-between;
+    margin-top: 9px;
 }
 .checkout dl .order-total {
-  border-top: 1px dashed var(--control-line);
-  margin-top: 15px;
-  padding-top: 12px;
-  font-size: 17px;
-  font-weight: 600;
-  color: var(--ink);
+    border-top: 1px dashed var(--control-line);
+    margin-top: 15px;
+    padding-top: 12px;
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--ink);
 }
 .order-total dd,
 .phone-message {
-  color: var(--deleted);
+    color: var(--deleted);
 }
 [data-phase="patched"] .order-total dd,
 [data-phase="patched"] .phone-message {
-  color: var(--brand);
+    color: var(--brand);
 }
 [data-phase="restored"] .order-total dd,
 [data-phase="restored"] .phone-message {
-  color: var(--soft);
+    color: var(--soft);
 }
 .order-total dd {
-  animation: enter 0.42s ease-out;
+    animation: enter 0.42s ease-out;
 }
 .phone-message {
-  justify-content: center;
-  gap: 7px;
-  margin-top: 20px;
-  border-radius: 7px;
-  padding: 10px 0;
-  background: var(--screen-note);
-  font-size: 12px;
-  font-weight: 520;
+    justify-content: center;
+    gap: 7px;
+    margin-top: 20px;
+    border-radius: 7px;
+    padding: 10px 0;
+    background: var(--screen-note);
+    font-size: 12px;
+    font-weight: 520;
 }
 [data-phase="sending"] .phone-message,
 [data-phase="launching"] .phone-message,
 [data-phase="reverting"] .phone-message {
-  color: var(--ink);
+    color: var(--ink);
 }
 .loader {
-  width: 14px;
-  height: 14px;
-  border: 2px solid currentColor;
-  border-top-color: transparent;
-  border-radius: 50%;
-  animation: spin 0.75s linear infinite;
+    width: 14px;
+    height: 14px;
+    border: 2px solid currentColor;
+    border-top-color: transparent;
+    border-radius: 50%;
+    animation: spin 0.75s linear infinite;
 }
 [data-phase="launching"] .checkout,
 [data-phase="reverting"] .checkout {
-  animation: relaunch 0.88s ease-in both;
+    animation: relaunch 0.88s ease-in both;
 }
 @keyframes relaunch {
-  45%,
-  80% {
-    opacity: 0;
-    transform: scale(0.96);
-  }
+    45%,
+    80% {
+        opacity: 0;
+        transform: scale(0.96);
+    }
 }
 @media (max-width: 1000px) {
-  .simulator {
-    grid-template-columns: 1.3fr 1fr;
-  }
-  .sim-toolbar {
-    padding: 16px 4%;
-  }
-  .sim-toolbar > span,
-  .sim-run code,
-  .diff code {
-    font-size: 12px;
-  }
-  .segments button {
-    padding: 6px 9px;
-  }
-  .devices {
-    gap: 4px;
-  }
+    .simulator {
+        grid-template-columns: 1.3fr 1fr;
+    }
+    .sim-toolbar {
+        padding: 16px 4%;
+    }
+    .sim-toolbar > span,
+    .sim-run code,
+    .diff code {
+        font-size: 12px;
+    }
+    .segments button {
+        padding: 6px 9px;
+    }
+    .devices {
+        gap: 4px;
+    }
 }
 @media (max-width: 760px) {
-  .simulator {
-    grid-template-columns: 100%;
-    grid-template-areas: "settings" "phone" "run";
-  }
-  .sim-toolbar {
-    padding: 12px 5%;
-  }
-  .sim-toolbar > span svg,
-  .segments svg,
-  .phone-status,
-  .handset::after,
-  .checkout > p,
-  .ticket,
-  .devices {
-    display: none;
-  }
-  .diff {
-    padding: 15px 5% 0;
-  }
-  .diff code {
-    padding: 4px 8px;
-    font-size: clamp(10px, 3vw, 13px);
-  }
-  .diff code span {
-    margin-right: 3px;
-  }
-  .rollout {
-    padding: 14px 5%;
-  }
-  .rollout input,
-  .rollout p {
-    margin: 0;
-  }
-  .rollout p,
-  .sim-caption {
-    font-size: 12px;
-  }
-  .sim-device {
-    padding: 15px 6%;
-    border: 0;
-    border-top: 1px solid var(--line);
-  }
-  .handset,
-  .sim-device[data-ios="true"] .handset {
-    width: 100%;
-    padding: 12px 17px;
-    border-radius: 12px;
-    box-shadow:
-      0 0 0 1px var(--line),
-      0 2px 5px #0001;
-  }
-  .checkout dl,
-  .checkout dl div:first-child {
-    margin: 0;
-  }
-  .checkout dl div {
-    margin-top: 4px;
-  }
-  .checkout dl .order-total {
-    margin-top: 7px;
-    padding-top: 6px;
-  }
-  .phone-message {
-    margin-top: 8px;
-    padding: 6px 0;
-  }
-  .sim-run {
-    padding: 14px 5%;
-    gap: 10px;
-  }
-  .sim-run code {
-    font-size: 11px;
-    gap: 5px;
-  }
-  .sim-run .action {
-    width: 100%;
-    min-height: 44px;
-  }
-  .sim-caption,
-  .site .sim-run a.sim-caption {
-    flex-basis: 100%;
-    justify-content: center;
-    text-align: center;
-  }
+    .simulator {
+        grid-template-columns: 100%;
+        grid-template-areas: "settings" "phone" "run";
+    }
+    .sim-toolbar {
+        padding: 12px 5%;
+    }
+    .sim-toolbar > span svg,
+    .segments svg,
+    .phone-status,
+    .handset::after,
+    .checkout > p,
+    .ticket,
+    .devices {
+        display: none;
+    }
+    .diff {
+        padding: 15px 5% 0;
+    }
+    .diff code {
+        padding: 4px 8px;
+        font-size: clamp(10px, 3vw, 13px);
+    }
+    .diff code span {
+        margin-right: 3px;
+    }
+    .rollout {
+        padding: 14px 5%;
+    }
+    .rollout input,
+    .rollout p {
+        margin: 0;
+    }
+    .rollout p,
+    .sim-caption {
+        font-size: 12px;
+    }
+    .sim-device {
+        padding: 15px 6%;
+        border: 0;
+        border-top: 1px solid var(--line);
+    }
+    .handset,
+    .sim-device[data-ios="true"] .handset {
+        width: 100%;
+        padding: 12px 17px;
+        border-radius: 12px;
+        box-shadow:
+            0 0 0 1px var(--line),
+            0 2px 5px #0001;
+    }
+    .checkout dl,
+    .checkout dl div:first-child {
+        margin: 0;
+    }
+    .checkout dl div {
+        margin-top: 4px;
+    }
+    .checkout dl .order-total {
+        margin-top: 7px;
+        padding-top: 6px;
+    }
+    .phone-message {
+        margin-top: 8px;
+        padding: 6px 0;
+    }
+    .sim-run {
+        padding: 14px 5%;
+        gap: 10px;
+    }
+    .sim-run code {
+        font-size: 11px;
+        gap: 5px;
+    }
+    .sim-run .action {
+        width: 100%;
+        min-height: 44px;
+    }
+    .sim-caption,
+    .site .sim-run a.sim-caption {
+        flex-basis: 100%;
+        justify-content: center;
+        text-align: center;
+    }
 }
 @media (min-width: 761px) and (max-width: 960px), (max-width: 410px) {
-  .sim-run code {
-    min-height: 3.3em;
-  }
+    .sim-run code {
+        min-height: 3.3em;
+    }
 }
 
 /* Keep the checkout result and its action together when following #how. */
 @media (min-width: 761px) and (max-height: 875px) {
-  .site #how {
-    padding-top: clamp(26px, 40vh - 264px, 76px);
-  }
-  .site #how .section-heading {
-    margin-bottom: 20px;
-  }
-  .site #how h2 {
-    font-size: clamp(29px, 2.85vw, 37px);
-  }
-  .site #how .explain {
-    margin-top: 9px;
-    font-size: 16px;
-  }
-  .sim-toolbar {
-    padding-block: 12px;
-  }
-  .diff {
-    padding-top: 18px;
-  }
-  .rollout {
-    padding-block: 16px;
-  }
-  .sim-run {
-    padding-block: 13px 18px;
-  }
-  .sim-device {
-    padding-block: 24px;
-  }
+    .site #how {
+        padding-top: clamp(26px, 40vh - 264px, 76px);
+    }
+    .site #how .section-heading {
+        margin-bottom: 20px;
+    }
+    .site #how h2 {
+        font-size: clamp(29px, 2.85vw, 37px);
+    }
+    .site #how .explain {
+        margin-top: 9px;
+        font-size: 16px;
+    }
+    .sim-toolbar {
+        padding-block: 12px;
+    }
+    .diff {
+        padding-top: 18px;
+    }
+    .rollout {
+        padding-block: 16px;
+    }
+    .sim-run {
+        padding-block: 13px 18px;
+    }
+    .sim-device {
+        padding-block: 24px;
+    }
 }
 @media (max-width: 760px) and (max-height: 780px) {
-  .site #how.block-section {
-    padding-top: 20px;
-  }
-  .site #how .section-heading {
-    margin-bottom: 14px;
-  }
-  .site #how h2 {
-    font-size: clamp(24px, 7vw, 30px);
-  }
-  .site #how .explain {
-    font-size: 14px;
-    margin-top: 6px;
-  }
-  .sim-toolbar,
-  .rollout,
-  .sim-device,
-  .sim-run {
-    padding-block: 10px;
-  }
-  .diff {
-    padding-top: 10px;
-  }
-  .sim-run {
-    gap: 8px;
-  }
+    .site #how.block-section {
+        padding-top: 20px;
+    }
+    .site #how .section-heading {
+        margin-bottom: 14px;
+    }
+    .site #how h2 {
+        font-size: clamp(24px, 7vw, 30px);
+    }
+    .site #how .explain {
+        font-size: 14px;
+        margin-top: 6px;
+    }
+    .sim-toolbar,
+    .rollout,
+    .sim-device,
+    .sim-run {
+        padding-block: 10px;
+    }
+    .diff {
+        padding-top: 10px;
+    }
+    .sim-run {
+        gap: 8px;
+    }
 }
 @media (max-width: 760px) and (max-height: 700px) {
-  .sim-run code {
-    order: 1;
-    justify-content: center;
-  }
-  .rollout p {
-    display: none;
-  }
+    .sim-run code {
+        order: 1;
+        justify-content: center;
+    }
+    .rollout p {
+        display: none;
+    }
 }
 @media (max-width: 760px) and (max-height: 630px) {
-  .site #how .explain {
-    display: none;
-  }
+    .site #how .explain {
+        display: none;
+    }
 }
 
 [data-theme="dark"] .simulator {
-  --rail: #363941;
-  --deleted: #ff9a94;
-  --removed-line: #321f23;
-  --added-line: #19243c;
-  --screen: #1f2127;
-  --island: #070709;
-  --screen-note: #2b2d36;
-  --selected: #2a2d35;
+    --rail: #363941;
+    --deleted: #ff9a94;
+    --removed-line: #321f23;
+    --added-line: #19243c;
+    --screen: #1f2127;
+    --island: #070709;
+    --screen-note: #2b2d36;
+    --selected: #2a2d35;
 }
 [data-theme="dark"] .sim-device .ticket svg {
-  filter: brightness(0.83) saturate(0.85);
+    filter: brightness(0.83) saturate(0.85);
 }
 @media (min-width: 761px) {
-  [data-theme="dark"] .handset {
-    box-shadow:
-      0 0 0 5px #090a0c,
-      0 0 0 6px #575961,
-      0 0 0 8px #2d3037,
-      0 14px 25px 4px #0003;
-  }
+    [data-theme="dark"] .handset {
+        box-shadow:
+            0 0 0 5px #090a0c,
+            0 0 0 6px #575961,
+            0 0 0 8px #2d3037,
+            0 14px 25px 4px #0003;
+    }
 }
