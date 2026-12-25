@@ -122,17 +122,17 @@ const APP_HEALTH_DOT: Record<AppHealth, string> = {
   healthy: HEALTH.healthy.dot,
   silent: HEALTH.silent.dot,
   rolledBack: HEALTH.rolledBack.dot,
-  loading: "bg-[#e3e3e6] animate-pulse",
-  unknown: "bg-white border border-[#b8b8be]",
+  loading: "bg-secondary animate-pulse",
+  unknown: "bg-card border border-[#b8b8be]",
 };
 
 const APP_HEALTH_TEXT: Record<AppHealth, string> = {
   failing: HEALTH.failing.text,
   healthy: HEALTH.healthy.text,
-  silent: "text-[#6d6d72]",
-  rolledBack: "text-[#6d6d72]",
-  loading: "text-[#8d8d93]",
-  unknown: "text-[#8d8d93]",
+  silent: "text-muted-foreground",
+  rolledBack: "text-muted-foreground",
+  loading: "text-muted-foreground",
+  unknown: "text-muted-foreground",
 };
 
 export function HealthDot({ health, className = "" }: { health: AppHealth; className?: string }) {
@@ -154,7 +154,7 @@ function PlatformTags({ platforms, inverted = false }: { platforms: string[]; in
         <span
           key={platform}
           className={`rounded border px-1.5 py-px text-[0.68rem] font-medium ${
-            inverted ? "border-white/25 text-white/80" : "border-black/10 text-[#5f6066]"
+            inverted ? "border-white/25 text-white/80" : "border-border text-secondary-foreground"
           }`}
         >
           {platformLabel(platform)}
@@ -168,7 +168,7 @@ function PlatformTags({ platforms, inverted = false }: { platforms: string[]; in
 export function DeliveryPulse({ rows, size = "md" }: { rows: PatchDeliveryRow[]; size?: "sm" | "md" }) {
   const cell = size === "sm" ? "h-3 w-2" : "h-5 w-2.5";
   if (!rows.length) {
-    return <p className="text-xs text-[#8d8d93]">No patches yet</p>;
+    return <p className="text-xs text-muted-foreground">No patches yet</p>;
   }
   return (
     <div className="flex flex-wrap items-end gap-[3px]" role="img" aria-label={`${rows.length} recent patches by device health`}>
@@ -184,8 +184,8 @@ export function DeliveryPulse({ rows, size = "md" }: { rows: PatchDeliveryRow[];
                 : h === "healthy"
                   ? "border-[#2f7d4f] bg-[#2f7d4f]"
                   : h === "rolledBack"
-                    ? "border-dashed border-[#a8a8ae] bg-white"
-                    : "border-[#d6d6da] bg-[#ececef]"
+                    ? "border-dashed border-[#a8a8ae] bg-card"
+                    : "border-input bg-secondary"
             }`}
           />
         );
@@ -228,7 +228,7 @@ function NavButton({ item, active, onClick }: { item: NavItem; active: boolean; 
       aria-current={active ? "page" : undefined}
       onClick={onClick}
       className={`focus-ring flex w-auto min-w-0 shrink-0 items-center gap-2.5 whitespace-nowrap rounded-md px-2.5 py-2 lg:w-full text-left text-sm transition lg:shrink ${
-        active ? "bg-coral font-medium text-white" : "text-[#4d4d52] hover:bg-black/[0.05] hover:text-black"
+        active ? "bg-accent font-medium text-brand" : "text-secondary-foreground hover:bg-white/5 hover:text-foreground"
       }`}
     >
       <Icon className="size-4 shrink-0" />
@@ -238,7 +238,7 @@ function NavButton({ item, active, onClick }: { item: NavItem; active: boolean; 
 }
 
 function SectionLabel({ children }: { children: ReactNode }) {
-  return <p className="px-2.5 pb-1.5 pt-5 text-xs font-medium text-[#8d8d93]">{children}</p>;
+  return <p className="px-2.5 pb-1.5 pt-5 text-xs font-medium text-muted-foreground">{children}</p>;
 }
 
 function AppNavItem({
@@ -264,17 +264,17 @@ function AppNavItem({
         onClick={() => onSelectApp(app.id)}
         title={app.name !== app.id ? `${app.name} (${app.id})` : app.id}
         className={`focus-ring flex w-full items-center gap-2.5 rounded-md px-2.5 py-1.5 text-left text-sm transition ${
-          selected ? "bg-black/[0.06] font-medium text-black" : "text-[#4d4d52] hover:bg-black/[0.04] hover:text-black"
+          selected ? "bg-white/[0.06] font-medium text-foreground" : "text-secondary-foreground hover:bg-white/5 hover:text-foreground"
         }`}
       >
         <HealthDot health={health} />
         <span className="min-w-0 flex-1 truncate">{app.name}</span>
         {app.platforms.length ? (
-          <span className="shrink-0 text-[0.68rem] text-[#8d8d93]">{app.platforms.map(platformLabel).join(" · ")}</span>
+          <span className="shrink-0 text-[0.68rem] text-muted-foreground">{app.platforms.map(platformLabel).join(" · ")}</span>
         ) : null}
       </button>
       {selected ? (
-        <div className="mb-1 ml-[0.8rem] mt-0.5 grid min-w-0 gap-px border-l border-black/10 pl-2">
+        <div className="mb-1 ml-[0.8rem] mt-0.5 grid min-w-0 gap-px border-l border-border pl-2">
           {APP_NAV.map((item) => (
             <NavButton key={item.key} item={item} active={activeAppTab === item.key} onClick={() => onSelectTab(item.key)} />
           ))}
@@ -327,11 +327,11 @@ export function ConsoleSidebar({
     onSelectTab,
   });
   return (
-    <aside className="operator-sidebar flex min-w-0 flex-col border-b border-black/10 px-3 py-3 lg:sticky lg:top-0 lg:h-screen lg:overflow-y-auto lg:border-b-0 lg:border-r lg:py-4">
+    <aside className="operator-sidebar flex min-w-0 flex-col border-b border-border px-3 py-3 lg:sticky lg:top-0 lg:h-screen lg:overflow-y-auto lg:border-b-0 lg:border-r lg:py-4">
       <a href="/" className="flex items-center gap-2.5 px-1.5">
         <SoroqMark className="size-7" />
         <span className="text-[0.95rem] font-semibold tracking-tight">Soroq</span>
-        <span className="text-sm text-[#8d8d93]">Console</span>
+        <span className="text-sm text-muted-foreground">Console</span>
       </a>
 
       {/* Phone and tablet: one scrolling row of destinations. */}
@@ -366,7 +366,7 @@ export function ConsoleSidebar({
                   type="button"
                   aria-expanded={inactiveOpen}
                   onClick={() => setShowInactive((open) => !open)}
-                  className="focus-ring flex w-full items-center gap-1.5 rounded-md px-2.5 py-1.5 text-left text-xs text-[#8d8d93] hover:text-black"
+                  className="focus-ring flex w-full items-center gap-1.5 rounded-md px-2.5 py-1.5 text-left text-xs text-muted-foreground hover:text-foreground"
                 >
                   <ChevronRight className={`size-3.5 transition ${inactiveOpen ? "rotate-90" : ""}`} aria-hidden="true" />
                   {inactive.length} inactive {inactive.length === 1 ? "app" : "apps"}
@@ -391,16 +391,16 @@ export function ConsoleSidebar({
         </div>
 
         <div className="mt-auto pt-6">
-          <div className="flex items-center gap-2.5 rounded-md border border-black/10 bg-white p-2">
-            <span className="grid size-8 shrink-0 place-items-center rounded-full bg-black text-[0.7rem] font-semibold text-white">
+          <div className="flex items-center gap-2.5 rounded-md border border-border bg-card p-2">
+            <span className="grid size-8 shrink-0 place-items-center rounded-full bg-accent text-[0.7rem] font-semibold text-brand">
               {(operatorEmail || "?").slice(0, 1).toUpperCase()}
             </span>
-            <span className="min-w-0 flex-1 truncate text-xs text-[#4d4d52]">{signedIn ? operatorEmail : "Not signed in"}</span>
+            <span className="min-w-0 flex-1 truncate text-xs text-secondary-foreground">{signedIn ? operatorEmail : "Not signed in"}</span>
             {signedIn ? (
               <button
                 type="button"
                 onClick={onSignOut}
-                className="focus-ring grid size-8 shrink-0 place-items-center rounded-md text-[#6d6d72] hover:bg-black/[0.05] hover:text-black"
+                className="focus-ring grid size-8 shrink-0 place-items-center rounded-md text-muted-foreground hover:bg-white/5 hover:text-foreground"
                 aria-label="Sign out"
                 title="Sign out"
               >
@@ -411,7 +411,7 @@ export function ConsoleSidebar({
                 type="button"
                 onClick={onSignIn}
                 disabled={!configReady}
-                className="focus-ring grid size-8 shrink-0 place-items-center rounded-md text-[#6d6d72] hover:bg-black/[0.05] hover:text-black disabled:opacity-40"
+                className="focus-ring grid size-8 shrink-0 place-items-center rounded-md text-muted-foreground hover:bg-white/5 hover:text-foreground disabled:opacity-40"
                 aria-label="Sign in"
                 title="Sign in"
               >
@@ -449,19 +449,19 @@ export function ConsoleTopBar({
 }) {
   const live = apiState === "ready";
   return (
-    <header className="operator-topbar sticky top-0 z-20 flex min-w-0 items-center gap-3 border-b border-black/10 px-4 py-2.5 sm:px-6">
+    <header className="operator-topbar sticky top-0 z-20 flex min-w-0 items-center gap-3 border-b border-border px-4 py-2.5 sm:px-6">
       <nav aria-label="Breadcrumb" className="flex min-w-0 flex-1 items-center gap-1.5 text-sm">
         {crumbs.map((crumb, index) => {
           const last = index === crumbs.length - 1;
           return (
             <span key={`${crumb.label}-${index}`} className="flex min-w-0 items-center gap-1.5">
-              {index > 0 ? <ChevronRight className="size-3.5 shrink-0 text-[#b1b1b5]" aria-hidden="true" /> : null}
+              {index > 0 ? <ChevronRight className="size-3.5 shrink-0 text-muted-foreground" aria-hidden="true" /> : null}
               {crumb.onClick && !last ? (
-                <button type="button" onClick={crumb.onClick} className="focus-ring shrink-0 rounded text-[#6d6d72] hover:text-black">
+                <button type="button" onClick={crumb.onClick} className="focus-ring shrink-0 rounded text-muted-foreground hover:text-foreground">
                   {crumb.label}
                 </button>
               ) : (
-                <span className={`truncate ${last ? "font-medium text-black" : "text-[#6d6d72]"} ${crumb.mono ? "font-mono text-xs" : ""}`}>
+                <span className={`truncate ${last ? "font-medium text-foreground" : "text-muted-foreground"} ${crumb.mono ? "font-mono text-xs" : ""}`}>
                   {crumb.label}
                 </span>
               )}
@@ -470,12 +470,12 @@ export function ConsoleTopBar({
         })}
       </nav>
       {statusText ? (
-        <span role="status" aria-live="polite" className={`hidden text-xs md:inline ${statusStale ? "text-black" : "text-[#8d8d93]"}`}>
+        <span role="status" aria-live="polite" className={`hidden text-xs md:inline ${statusStale ? "text-foreground" : "text-muted-foreground"}`}>
           {statusText}
         </span>
       ) : null}
       <span
-        className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-black/10 bg-white px-2.5 py-1 text-xs text-[#4d4d52]"
+        className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-border bg-card px-2.5 py-1 text-xs text-secondary-foreground"
         title={live ? "The control plane answered its health check" : "Control plane health not confirmed"}
       >
         <span className={`size-1.5 rounded-full ${live ? "bg-[#2f7d4f]" : apiState === "error" ? "bg-[#c0392b]" : "bg-[#b8b8be]"}`} />
@@ -484,7 +484,7 @@ export function ConsoleTopBar({
       <Button
         type="button"
         variant="outline"
-        className="h-8 shrink-0 border-black/10 bg-white px-2.5 text-black hover:bg-[#f3f3f4]"
+        className="h-8 shrink-0 border-border bg-card px-2.5 text-foreground hover:bg-secondary"
         disabled={!canRefresh || refreshing}
         onClick={onRefresh}
         aria-label="Refresh"
@@ -538,7 +538,7 @@ export function AppsHome({
       <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <h1 className="text-2xl font-semibold tracking-tight">Apps</h1>
-          <p className="mt-1 text-sm text-[#6d6d72]">
+          <p className="mt-1 text-sm text-muted-foreground">
             {loading && !apps.length
               ? "Loading your apps…"
               : failingApps
@@ -547,14 +547,14 @@ export function AppsHome({
           </p>
         </div>
         {apps.length > 6 ? (
-          <label className="flex h-9 w-full items-center gap-2 rounded-md border border-black/10 bg-white px-3 sm:w-64">
-            <Search className="size-4 text-[#8d8d93]" />
+          <label className="flex h-9 w-full items-center gap-2 rounded-md border border-border bg-card px-3 sm:w-64">
+            <Search className="size-4 text-muted-foreground" />
             <span className="sr-only">Search apps</span>
             <input
               value={search}
               onChange={(event) => onSearch(event.target.value)}
               placeholder="Search apps"
-              className="w-full bg-transparent text-sm outline-none placeholder:text-[#9a9aa1]"
+              className="w-full bg-transparent text-sm outline-none placeholder:text-muted-foreground"
             />
           </label>
         ) : null}
@@ -563,16 +563,16 @@ export function AppsHome({
       {loading && !apps.length ? (
         <div className="grid gap-3 md:grid-cols-2">
           {[0, 1].map((i) => (
-            <div key={i} className="h-[196px] animate-pulse rounded-lg border border-black/10 bg-white" />
+            <div key={i} className="h-[196px] animate-pulse rounded-lg border border-border bg-card" />
           ))}
         </div>
       ) : !apps.length ? (
-        <div className="rounded-lg border border-black/10 bg-white p-6">
+        <div className="rounded-lg border border-border bg-card p-6">
           <p className="text-base font-semibold">No apps yet</p>
-          <p className="mt-1 max-w-lg text-sm leading-6 text-[#6d6d72]">
+          <p className="mt-1 max-w-lg text-sm leading-6 text-muted-foreground">
             Add Soroq to a Flutter app and register it from its project folder. It shows up here as soon as it is created.
           </p>
-          <pre className="mt-4 overflow-x-auto rounded-md bg-[#f4f4f5] px-3 py-2 font-mono text-xs text-black">soroq init{"\n"}soroq app create --name "My App"</pre>
+          <pre className="mt-4 overflow-x-auto rounded-md bg-muted px-3 py-2 font-mono text-xs text-foreground">soroq init{"\n"}soroq app create --name "My App"</pre>
         </div>
       ) : (
         <div className="grid grid-cols-[minmax(0,1fr)] gap-3 md:grid-cols-2">
@@ -583,8 +583,8 @@ export function AppsHome({
                 key={app.id}
                 type="button"
                 onClick={() => onSelectApp(app.id)}
-                className={`focus-ring group grid min-w-0 gap-4 rounded-lg border bg-white p-4 text-left transition hover:border-black/30 ${
-                  d.health === "failing" ? "border-[#c0392b]/50" : "border-black/10"
+                className={`focus-ring group grid min-w-0 gap-4 rounded-lg border bg-card p-4 text-left transition hover:border-white/30 ${
+                  d.health === "failing" ? "border-[#c0392b]/50" : "border-border"
                 }`}
               >
                 <div className="flex min-w-0 items-start justify-between gap-3">
@@ -593,9 +593,9 @@ export function AppsHome({
                       <span className="truncate text-base font-semibold">{app.name}</span>
                       <PlatformTags platforms={app.platforms} />
                     </div>
-                    {app.name !== app.id ? <p className="mt-0.5 truncate font-mono text-xs text-[#8d8d93]">{app.id}</p> : null}
+                    {app.name !== app.id ? <p className="mt-0.5 truncate font-mono text-xs text-muted-foreground">{app.id}</p> : null}
                   </div>
-                  <ArrowUpRight className="size-4 shrink-0 text-[#b1b1b5] transition group-hover:text-black" />
+                  <ArrowUpRight className="size-4 shrink-0 text-muted-foreground transition group-hover:text-foreground" />
                 </div>
                 {d.patches ? <DeliveryPulse rows={d.pulse} /> : null}
                 <div className="flex min-w-0 flex-wrap items-center justify-between gap-x-4 gap-y-2">
@@ -604,18 +604,18 @@ export function AppsHome({
                     <span className="truncate">{d.verdict}</span>
                   </p>
                   {latestBuild(app) ? (
-                    <p className="text-xs text-[#6d6d72]">
-                      <span className="font-semibold text-black">{latestBuild(app)!.version}</span> on{" "}
-                      <span className="font-semibold text-black">{latestBuild(app)!.devices.toLocaleString("en-US")}</span> phones
+                    <p className="text-xs text-muted-foreground">
+                      <span className="font-semibold text-foreground">{latestBuild(app)!.version}</span> on{" "}
+                      <span className="font-semibold text-foreground">{latestBuild(app)!.devices.toLocaleString("en-US")}</span> phones
                     </p>
                   ) : null}
                   {d.patches && d.health !== "loading" && d.health !== "unknown" ? (
-                    <p className="flex flex-wrap gap-x-3 gap-y-1 text-xs text-[#6d6d72]">
+                    <p className="flex flex-wrap gap-x-3 gap-y-1 text-xs text-muted-foreground">
                       <span>
-                        <span className="font-semibold text-black">{pct(d.successRate)}</span> booted cleanly
+                        <span className="font-semibold text-foreground">{pct(d.successRate)}</span> booted cleanly
                       </span>
                       <span>
-                        <span className="font-semibold text-black">{d.patches}</span> {d.patches === 1 ? "patch" : "patches"}
+                        <span className="font-semibold text-foreground">{d.patches}</span> {d.patches === 1 ? "patch" : "patches"}
                       </span>
                     </p>
                   ) : null}
@@ -632,24 +632,24 @@ export function AppsHome({
             type="button"
             aria-expanded={showInactive}
             onClick={() => setShowInactive((open) => !open)}
-            className="focus-ring flex items-center gap-1.5 rounded text-sm text-[#6d6d72] hover:text-black"
+            className="focus-ring flex items-center gap-1.5 rounded text-sm text-muted-foreground hover:text-foreground"
           >
             <ChevronRight className={`size-4 transition ${showInactive ? "rotate-90" : ""}`} aria-hidden="true" />
             {inactive.length} inactive {inactive.length === 1 ? "app" : "apps"}
-            <span className="text-[#a8a8ae]">· no phones this week and no patches</span>
+            <span className="text-muted-foreground">· no phones this week and no patches</span>
           </button>
           {showInactive ? (
-            <ul className="mt-2 divide-y divide-black/[0.07] overflow-hidden rounded-lg border border-black/10 bg-white">
+            <ul className="mt-2 divide-y divide-white/[0.09] overflow-hidden rounded-lg border border-border bg-card">
               {inactive.map((app) => (
                 <li key={app.id}>
                   <button
                     type="button"
                     onClick={() => onSelectApp(app.id)}
-                    className="focus-ring flex w-full items-center gap-3 px-4 py-2.5 text-left text-sm hover:bg-black/[0.025]"
+                    className="focus-ring flex w-full items-center gap-3 px-4 py-2.5 text-left text-sm hover:bg-white/5"
                   >
                     <span className="min-w-0 flex-1 truncate">{app.name}</span>
-                    {app.name !== app.id ? <span className="hidden truncate font-mono text-xs text-[#8d8d93] sm:block">{app.id}</span> : null}
-                    <ChevronRight className="size-4 shrink-0 text-[#b1b1b5]" aria-hidden="true" />
+                    {app.name !== app.id ? <span className="hidden truncate font-mono text-xs text-muted-foreground sm:block">{app.id}</span> : null}
+                    <ChevronRight className="size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
                   </button>
                 </li>
               ))}
@@ -676,14 +676,14 @@ export function AppHeader({
   actions?: ReactNode;
 }) {
   return (
-    <div className="flex flex-col gap-4 border-b border-black/10 pb-5 lg:flex-row lg:items-end lg:justify-between">
+    <div className="flex flex-col gap-4 border-b border-border pb-5 lg:flex-row lg:items-end lg:justify-between">
       <div className="min-w-0">
         <div className="flex min-w-0 flex-wrap items-center gap-2">
           <h1 className="min-w-0 truncate text-2xl font-semibold tracking-tight">{section ?? app.name}</h1>
           {section ? null : <PlatformTags platforms={app.platforms} />}
         </div>
-        <div className="mt-1.5 flex min-w-0 flex-wrap items-center gap-x-3 gap-y-1 text-sm text-[#6d6d72]">
-          {section ? <span className="font-medium text-black">{app.name}</span> : null}
+        <div className="mt-1.5 flex min-w-0 flex-wrap items-center gap-x-3 gap-y-1 text-sm text-muted-foreground">
+          {section ? <span className="font-medium text-foreground">{app.name}</span> : null}
           <span className="inline-flex min-w-0 items-center gap-1.5">
             <span className="truncate font-mono text-xs">{app.id}</span>
             <CopyButton value={app.id} label="Copy app id" />
@@ -728,9 +728,9 @@ export function PatchHealthPanel({
 }) {
   if (!patchId) {
     return (
-      <div className="rounded-lg border border-black/10 bg-white p-5">
+      <div className="rounded-lg border border-border bg-card p-5">
         <p className="text-sm font-semibold">Choose a patch</p>
-        <p className="mt-1 text-sm text-[#6d6d72]">Open one from the Patches list to see what devices reported about it.</p>
+        <p className="mt-1 text-sm text-muted-foreground">Open one from the Patches list to see what devices reported about it.</p>
       </div>
     );
   }
@@ -738,13 +738,13 @@ export function PatchHealthPanel({
   return (
     <div className="grid min-w-0 grid-cols-[minmax(0,1fr)] gap-5">
       {error ? (
-        <p className="rounded-md border border-[#c0392b]/30 bg-[#fdf3f2] px-3 py-2 text-sm text-[#8f2a20]">{error}</p>
+        <p className="rounded-md border border-[#c0392b]/30 bg-destructive/10 px-3 py-2 text-sm text-destructive">{error}</p>
       ) : null}
-      <section className="rounded-lg border border-black/10 bg-white p-5">
+      <section className="rounded-lg border border-border bg-card p-5">
         <div className="flex flex-col gap-4 md:flex-row md:items-start md:justify-between">
           <div className="min-w-0">
-            <p className="text-xs text-[#6d6d72]">Patch #{delivery?.patchNumber ?? identity.find((r) => r.label === "Patch number")?.value}</p>
-            <p className={`mt-1 flex items-center gap-2 text-lg font-semibold ${h ? HEALTH[h].text : "text-[#6d6d72]"}`}>
+            <p className="text-xs text-muted-foreground">Patch #{delivery?.patchNumber ?? identity.find((r) => r.label === "Patch number")?.value}</p>
+            <p className={`mt-1 flex items-center gap-2 text-lg font-semibold ${h ? HEALTH[h].text : "text-muted-foreground"}`}>
               {loading ? (
                 "Loading device reports…"
               ) : h ? (
@@ -756,10 +756,10 @@ export function PatchHealthPanel({
                 "No device reports for this patch"
               )}
             </p>
-            <p className="mt-1 break-all font-mono text-xs text-[#8d8d93]">{patchId}</p>
+            <p className="mt-1 break-all font-mono text-xs text-muted-foreground">{patchId}</p>
           </div>
           <div className="flex shrink-0 gap-2">
-            <Button type="button" variant="outline" className="h-9 border-black/15 bg-white text-black hover:bg-[#f3f3f4]" onClick={onOpenDeviceHealth}>
+            <Button type="button" variant="outline" className="h-9 border-input bg-card text-foreground hover:bg-secondary" onClick={onOpenDeviceHealth}>
               <Activity className="size-4" />
               Device health
             </Button>
@@ -774,32 +774,32 @@ export function PatchHealthPanel({
         {delivery ? (
           <dl className="mt-5 grid grid-cols-2 gap-x-6 gap-y-3 sm:grid-cols-4">
             <div>
-              <dt className="text-xs text-[#6d6d72]">Booted cleanly</dt>
+              <dt className="text-xs text-muted-foreground">Booted cleanly</dt>
               <dd className="mt-0.5 text-xl font-semibold tabular-nums">{pct(rate(delivery.successfulDevices, delivery.failedDevices))}</dd>
             </div>
             <div>
-              <dt className="text-xs text-[#6d6d72]">Devices booted</dt>
+              <dt className="text-xs text-muted-foreground">Devices booted</dt>
               <dd className="mt-0.5 text-xl font-semibold tabular-nums">{delivery.successfulDevices}</dd>
             </div>
             <div>
-              <dt className="text-xs text-[#6d6d72]">Devices failed</dt>
-              <dd className={`mt-0.5 text-xl font-semibold tabular-nums ${delivery.failedDevices ? "text-[#8f2a20]" : ""}`}>{delivery.failedDevices}</dd>
+              <dt className="text-xs text-muted-foreground">Devices failed</dt>
+              <dd className={`mt-0.5 text-xl font-semibold tabular-nums ${delivery.failedDevices ? "text-destructive" : ""}`}>{delivery.failedDevices}</dd>
             </div>
             <div>
-              <dt className="text-xs text-[#6d6d72]">State</dt>
+              <dt className="text-xs text-muted-foreground">State</dt>
               <dd className="mt-0.5 text-xl font-semibold">{delivery.rolledBack ? "Rolled back" : "Live"}</dd>
             </div>
           </dl>
         ) : null}
         {delivery?.failureClasses.length ? (
-          <div className="mt-5 border-t border-black/10 pt-4">
+          <div className="mt-5 border-t border-border pt-4">
             <p className="text-sm font-semibold">Why devices failed</p>
             <ul className="mt-2 grid gap-2">
               {delivery.failureClasses.map((c) => (
                 <li key={c.label} className="text-sm">
                   <span className="font-medium">{c.title}</span>
-                  <span className="text-[#6d6d72]"> · {c.count} {c.count === 1 ? "device" : "devices"}</span>
-                  <p className="text-[#6d6d72]">{REASON_EXPLAINED[c.label] ?? ""}</p>
+                  <span className="text-muted-foreground"> · {c.count} {c.count === 1 ? "device" : "devices"}</span>
+                  <p className="text-muted-foreground">{REASON_EXPLAINED[c.label] ?? ""}</p>
                 </li>
               ))}
             </ul>
@@ -809,20 +809,20 @@ export function PatchHealthPanel({
 
       <section>
         <h2 className="text-base font-semibold">Identity</h2>
-        <dl className="mt-3 grid gap-px overflow-hidden rounded-lg border border-black/10 bg-black/10 sm:grid-cols-2 lg:grid-cols-3">
+        <dl className="mt-3 grid gap-px overflow-hidden rounded-lg border border-border bg-white/10 sm:grid-cols-2 lg:grid-cols-3">
           {identity.map((row) => (
-            <div key={row.label} className="min-w-0 bg-white px-4 py-3">
-              <dt className="text-xs text-[#6d6d72]">{row.label}</dt>
-              <dd className="mt-0.5 truncate font-mono text-xs text-black" title={row.value}>{row.value}</dd>
+            <div key={row.label} className="min-w-0 bg-card px-4 py-3">
+              <dt className="text-xs text-muted-foreground">{row.label}</dt>
+              <dd className="mt-0.5 truncate font-mono text-xs text-foreground" title={row.value}>{row.value}</dd>
             </div>
           ))}
         </dl>
       </section>
 
       {raw ? (
-        <details className="rounded-lg border border-black/10 bg-white">
-          <summary className="cursor-pointer px-4 py-2.5 text-sm text-[#4d4d52]">Server response</summary>
-          <pre className="max-h-80 overflow-auto border-t border-black/10 p-4 text-xs leading-5 text-[#323236]">{JSON.stringify(raw, null, 2)}</pre>
+        <details className="rounded-lg border border-border bg-card">
+          <summary className="cursor-pointer px-4 py-2.5 text-sm text-secondary-foreground">Server response</summary>
+          <pre className="max-h-80 overflow-auto border-t border-border p-4 text-xs leading-5 text-secondary-foreground">{JSON.stringify(raw, null, 2)}</pre>
         </details>
       ) : null}
     </div>

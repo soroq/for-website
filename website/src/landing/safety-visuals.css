@@ -1,0 +1,268 @@
+.bv {
+  --accent: var(--brand);
+  --red: #f87171;
+  --glow: 0.3;
+  --float: 6px;
+  --blur: 8px;
+}
+.bv-panel {
+  background: linear-gradient(135deg, rgb(255 255 255 / 0.05), transparent 65%), #212126;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.06),
+    0 2px 13px rgb(0 0 0 / 0.3),
+    0 1px 2px rgb(0 0 0 / 0.25),
+    0 0 0 3px rgb(19 19 22 / 0.6);
+}
+.bv-well {
+  background: #131316;
+  box-shadow:
+    0 1px 0 rgb(255 255 255 / 0.02),
+    0 -1px 0 rgb(255 255 255 / 0.06),
+    0 -2px 4px rgb(255 255 255 / 0.02),
+    inset 0 1px 1px rgb(0 0 0 / 0.2);
+}
+.bv-coin {
+  position: relative;
+  background: linear-gradient(to bottom, rgb(255 255 255 / 0.05), transparent 67%), #2f3037;
+  box-shadow:
+    0 1px 3px rgb(0 0 0 / 0.1),
+    0 1px 2px -1px rgb(0 0 0 / 0.1);
+}
+.bv-coin::before,
+.bv-coin::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+}
+.bv-coin::before {
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.05);
+  mask-image: linear-gradient(to right, white, transparent);
+}
+.bv-coin::after {
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--accent) 8%, transparent);
+  mask-image: linear-gradient(to left, white, transparent);
+}
+.bv-label {
+  font-size: 10px;
+  line-height: 18px;
+  color: #b0b8b6;
+  white-space: nowrap;
+}
+.bv-value {
+  font-size: 10px;
+  line-height: 18px;
+  color: #fff;
+  white-space: nowrap;
+}
+.bv-fade {
+  mask-image: radial-gradient(closest-side, black 70%, transparent);
+}
+
+.bv-in,
+.bv-out,
+.bv-glow,
+.bv-red,
+.bv-text-accent {
+  transition-timing-function: cubic-bezier(0.7, 0, 0.3, 1);
+  transition-delay: var(--t, 0ms);
+}
+.bv-in {
+  opacity: 0;
+  filter: blur(var(--blur));
+  transform: translateY(8px) scale(0.92);
+  transition-property: opacity, filter, transform;
+  transition-duration: 300ms;
+}
+.bv-out {
+  transition-property: opacity, filter;
+  transition-duration: 250ms;
+}
+.bv-glow {
+  transition-property: box-shadow, color;
+  transition-duration: 500ms;
+}
+.bv-red {
+  transition-property: color;
+  transition-duration: 0ms;
+}
+.bv-text-accent {
+  transition-property: color;
+  transition-duration: 500ms;
+}
+[data-on="true"] .bv-in {
+  opacity: 1;
+  filter: blur(0);
+  transform: none;
+}
+[data-on="true"] .bv-out {
+  opacity: 0;
+  filter: blur(var(--blur));
+}
+[data-on="true"] .bv-red {
+  color: var(--red);
+}
+[data-on="true"] .bv-text-accent {
+  color: var(--accent);
+}
+[data-on="true"] .bv-glow {
+  color: var(--accent);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.06),
+    0 0 0 1px color-mix(in oklab, var(--accent) 70%, transparent),
+    0 0 calc(26px * var(--glow)) color-mix(in oklab, var(--accent) calc(var(--glow) * 55%), transparent),
+    0 0 0 3px rgb(19 19 22 / 0.6);
+}
+
+.bv-flash {
+  opacity: 0;
+  box-shadow:
+    0 0 0 1px var(--red),
+    0 0 calc(30px * var(--glow)) color-mix(in oklab, var(--red) calc(var(--glow) * 60%), transparent);
+}
+[data-on="true"] .bv-flash {
+  animation: bv-flash var(--dur, 900ms) cubic-bezier(0.7, 0, 0.3, 1) var(--t, 0ms) both;
+}
+@keyframes bv-flash {
+  0% {
+    opacity: 0;
+  }
+  8% {
+    opacity: 1;
+  }
+  70% {
+    opacity: 1;
+  }
+  100% {
+    opacity: var(--end, 0);
+  }
+}
+
+[data-on="true"] .bv-blackout {
+  animation: bv-blackout 1250ms cubic-bezier(0.7, 0, 0.3, 1) 900ms both;
+}
+@keyframes bv-blackout {
+  0% {
+    opacity: 1;
+  }
+  2% {
+    opacity: 0;
+  }
+  88% {
+    opacity: 0;
+    filter: blur(var(--blur));
+  }
+  100% {
+    opacity: 1;
+    filter: blur(0);
+  }
+}
+
+[data-on="true"] .bv-float {
+  animation: bv-float 4s ease-in-out 2400ms infinite alternate;
+}
+@keyframes bv-float {
+  to {
+    transform: translateY(calc(-1 * var(--float)));
+  }
+}
+
+.bv-path {
+  fill: none;
+  stroke: rgb(255 255 255 / 0.06);
+  stroke-width: 1;
+}
+.bv-meteor {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-dasharray: 14 200;
+  stroke-dashoffset: 14;
+  opacity: 0;
+  filter: drop-shadow(0 0 4px var(--accent));
+}
+.bv-meteor.is-red {
+  stroke: var(--red);
+  filter: drop-shadow(0 0 4px var(--red));
+}
+[data-on="true"] .bv-meteor {
+  animation: bv-meteor 550ms cubic-bezier(0.7, 0, 0.3, 1) var(--t, 0ms) both;
+}
+[data-on="true"] .bv-meteor.is-stop {
+  animation-name: bv-meteor-stop;
+}
+@keyframes bv-meteor {
+  0% {
+    stroke-dashoffset: 14;
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: -100;
+    opacity: 0;
+  }
+}
+@keyframes bv-meteor-stop {
+  0% {
+    stroke-dashoffset: 14;
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: -86;
+    opacity: 1;
+  }
+}
+
+.bv-sweep {
+  opacity: 0;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg 290deg,
+    color-mix(in oklab, var(--accent) 22%, transparent) 360deg
+  );
+}
+[data-on="true"] .bv-sweep {
+  animation: bv-sweep 1600ms linear 200ms both;
+}
+@keyframes bv-sweep {
+  0% {
+    opacity: 1;
+    transform: rotate(0deg);
+  }
+  92% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: rotate(360deg);
+  }
+}
+
+[data-on="true"] .bv-cursor {
+  animation: bv-cursor 1000ms cubic-bezier(0.7, 0, 0.3, 1) 200ms both;
+}
+@keyframes bv-cursor {
+  0% {
+    transform: translateX(0);
+    opacity: 1;
+  }
+  25% {
+    transform: translateX(74px);
+  }
+  50% {
+    transform: translateX(126px);
+  }
+  75%,
+  90% {
+    transform: translateX(200px);
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(200px);
+    opacity: 0;
+  }
+}

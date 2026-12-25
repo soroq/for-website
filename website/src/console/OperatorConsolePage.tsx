@@ -246,7 +246,7 @@ export function OperatorConsolePage() {
   }
 
   return (
-    <main className="operator-backdrop min-h-screen overflow-x-clip text-[#111111]">
+    <main className="operator-backdrop min-h-screen overflow-x-clip text-foreground">
       <section className="relative z-10 grid min-h-screen min-w-0 grid-cols-[minmax(0,1fr)] content-start lg:grid-cols-[260px_minmax(0,1fr)] lg:content-stretch">
         <ConsoleSidebar
           apps={summaries}
@@ -325,7 +325,7 @@ export function OperatorConsolePage() {
                       <Button
                         type="button"
                         variant="outline"
-                        className="h-9 border-black/15 bg-white text-black hover:bg-[#f3f3f4]"
+                        className="h-9 border-input bg-card text-foreground hover:bg-secondary"
                         onClick={() => go({ tab: "rollback" })}
                       >
                         <RotateCcw className="size-4" />

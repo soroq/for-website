@@ -32,7 +32,7 @@ export function ReleasesPage({
   loading: boolean;
   onOpenRelease: (releaseId: string) => void;
 }) {
-  if (loading && !versions.length) return <div className="h-48 animate-pulse rounded-lg border border-black/10 bg-white" />;
+  if (loading && !versions.length) return <div className="h-48 animate-pulse rounded-lg border border-border bg-card" />;
   if (!versions.length) {
     return (
       <EmptyCard title="No releases yet">
@@ -42,7 +42,7 @@ export function ReleasesPage({
   }
   return (
     <TableShell minWidth={820}>
-      <thead className="border-b border-black/10">
+      <thead className="border-b border-border">
         <tr>
           <Th>Release</Th>
           <Th>Platform</Th>
@@ -53,15 +53,15 @@ export function ReleasesPage({
         </tr>
       </thead>
       {versions.map((v) => (
-        <tbody key={v.key} className="border-b border-black/10 last:border-b-0">
-          <tr className="bg-[#f7f7f8]">
+        <tbody key={v.key} className="border-b border-border last:border-b-0">
+          <tr className="bg-muted">
             <td colSpan={6} className="px-4 py-2">
               <span className="flex items-center gap-2">
                 <span className="font-semibold">{v.version}</span>
-                {v.disambiguator ? <span className="font-mono text-[0.7rem] text-[#8d8d93]">{v.disambiguator}</span> : null}
-                {v.channel !== "stable" ? <span className="text-xs text-[#8d8d93]">{v.channel} channel</span> : null}
+                {v.disambiguator ? <span className="font-mono text-[0.7rem] text-muted-foreground">{v.disambiguator}</span> : null}
+                {v.channel !== "stable" ? <span className="text-xs text-muted-foreground">{v.channel} channel</span> : null}
                 {v.runtimeId ? (
-                  <span className="ml-auto font-mono text-[0.7rem] text-[#8d8d93]" title={`Runtime ${v.runtimeId}`}>
+                  <span className="ml-auto font-mono text-[0.7rem] text-muted-foreground" title={`Runtime ${v.runtimeId}`}>
                     runtime {shortId(v.runtimeId)}
                   </span>
                 ) : null}
@@ -69,20 +69,20 @@ export function ReleasesPage({
             </td>
           </tr>
           {v.releases.map((release) => (
-            <tr key={release.id} className="cursor-pointer hover:bg-black/[0.025]" onClick={() => onOpenRelease(release.id)}>
+            <tr key={release.id} className="cursor-pointer hover:bg-white/5" onClick={() => onOpenRelease(release.id)}>
               <td className="px-4 py-2.5">
                 <button type="button" className="focus-ring rounded text-left font-mono text-xs" onClick={() => onOpenRelease(release.id)}>
                   {release.id}
                 </button>
               </td>
               <td className="px-4 py-2.5">{platformName(release.platform, release.platformRaw)}</td>
-              <td className="px-4 py-2.5 font-mono text-xs text-[#4d4d52]" title={release.engineRevision}>
+              <td className="px-4 py-2.5 font-mono text-xs text-secondary-foreground" title={release.engineRevision}>
                 {engineLabel(release.engineRevision) || <Absent title="Not recorded for this release" />}
               </td>
               <td className="px-4 py-2.5 text-right tabular-nums">{patchCount(patchRows, release.id)}</td>
-              <td className="px-4 py-2.5 text-[#6d6d72]">{formatDateTime(release.createdAt)}</td>
+              <td className="px-4 py-2.5 text-muted-foreground">{formatDateTime(release.createdAt)}</td>
               <td className="px-3 py-2.5 text-right">
-                <ChevronRight className="ml-auto size-4 text-[#b1b1b5]" aria-hidden="true" />
+                <ChevronRight className="ml-auto size-4 text-muted-foreground" aria-hidden="true" />
               </td>
             </tr>
           ))}
@@ -95,9 +95,9 @@ export function ReleasesPage({
 function Fact({ label, value, sub }: { label: string; value: ReactNode; sub?: string }) {
   return (
     <div className="min-w-0">
-      <dt className="text-xs text-[#6d6d72]">{label}</dt>
+      <dt className="text-xs text-muted-foreground">{label}</dt>
       <dd className="mt-0.5 text-xl font-semibold tabular-nums tracking-tight">{value}</dd>
-      {sub ? <p className="text-xs text-[#8d8d93]">{sub}</p> : null}
+      {sub ? <p className="text-xs text-muted-foreground">{sub}</p> : null}
     </div>
   );
 }
@@ -115,15 +115,15 @@ function RegistrationCard({ release }: { release: Release }) {
     ] as Array<[string, string]>
   ).filter(([, value]) => value);
   return (
-    <div className="rounded-lg border border-black/10 bg-white">
-      <div className="flex items-center justify-between gap-3 border-b border-black/10 px-4 py-2.5">
+    <div className="rounded-lg border border-border bg-card">
+      <div className="flex items-center justify-between gap-3 border-b border-border px-4 py-2.5">
         <p className="text-sm font-semibold">{platformName(release.platform, release.platformRaw)}</p>
-        <p className="text-xs text-[#8d8d93]">Registered {formatDateTime(release.createdAt)}</p>
+        <p className="text-xs text-muted-foreground">Registered {formatDateTime(release.createdAt)}</p>
       </div>
-      <dl className="grid gap-px bg-black/[0.06] sm:grid-cols-2">
+      <dl className="grid gap-px bg-white/[0.06] sm:grid-cols-2">
         {rows.map(([label, value]) => (
-          <div key={label} className="min-w-0 bg-white px-4 py-2.5">
-            <dt className="text-xs text-[#6d6d72]">{label}</dt>
+          <div key={label} className="min-w-0 bg-card px-4 py-2.5">
+            <dt className="text-xs text-muted-foreground">{label}</dt>
             <dd className="mt-0.5 flex min-w-0 items-center gap-1.5">
               <span className="truncate font-mono text-xs" title={value}>
                 {value}
@@ -157,19 +157,19 @@ export function ReleaseDetail({
   return (
     <div className="grid min-w-0 grid-cols-[minmax(0,1fr)] gap-6">
       <div>
-        <button type="button" onClick={onBack} className="focus-ring inline-flex items-center gap-1.5 rounded text-sm text-[#6d6d72] hover:text-black">
+        <button type="button" onClick={onBack} className="focus-ring inline-flex items-center gap-1.5 rounded text-sm text-muted-foreground hover:text-foreground">
           <ArrowLeft className="size-4" />
           All releases
         </button>
         <div className="mt-2 flex flex-wrap items-center gap-2">
           <h2 className="text-xl font-semibold tracking-tight">{version.version}</h2>
-          {version.disambiguator ? <span className="font-mono text-xs text-[#8d8d93]">{version.disambiguator}</span> : null}
+          {version.disambiguator ? <span className="font-mono text-xs text-muted-foreground">{version.disambiguator}</span> : null}
           <PlatformChips platforms={version.platforms} />
-          {version.channel !== "stable" ? <span className="text-xs text-[#8d8d93]">{version.channel} channel</span> : null}
+          {version.channel !== "stable" ? <span className="text-xs text-muted-foreground">{version.channel} channel</span> : null}
         </div>
       </div>
 
-      <section className="rounded-lg border border-black/10 bg-white p-5">
+      <section className="rounded-lg border border-border bg-card p-5">
         {installs ? (
           <dl className="grid grid-cols-2 gap-x-6 gap-y-3 sm:grid-cols-3 lg:grid-cols-5">
             {installs.split ? (
@@ -187,7 +187,7 @@ export function ReleaseDetail({
             <Fact label="Opened this week" value={formatCount(installs.active7d)} />
           </dl>
         ) : (
-          <p className="text-sm text-[#6d6d72]">No phone has checked in on this build yet. Phones appear the first time it is opened.</p>
+          <p className="text-sm text-muted-foreground">No phone has checked in on this build yet. Phones appear the first time it is opened.</p>
         )}
       </section>
 

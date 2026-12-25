@@ -67,13 +67,13 @@ export function ProductLayerTabPanel({
 
   return (
     <section className="grid gap-4">
-      <div className="border-b border-black/10 pb-5">
+      <div className="border-b border-border pb-5">
         <div>
           <div className="min-w-0">
-            <h1 className="text-2xl font-semibold tracking-tight text-black">
+            <h1 className="text-2xl font-semibold tracking-tight text-foreground">
               {meta.title}
             </h1>
-            <p className="mt-1 max-w-2xl text-sm leading-6 text-[#6d6d72]">
+            <p className="mt-1 max-w-2xl text-sm leading-6 text-muted-foreground">
               {meta.body}
             </p>
           </div>
@@ -120,12 +120,12 @@ function ProductSnapshotStatus({
   }
 
   return (
-    <div className="rounded-md border border-black/10 bg-white p-3 text-sm text-[#6d6d72]">
+    <div className="rounded-md border border-border bg-card p-3 text-sm text-muted-foreground">
       <div className="flex min-w-0 items-center gap-3">
         {state.status === "error" ? (
-          <AlertCircle className="size-4 shrink-0 text-black" />
+          <AlertCircle className="size-4 shrink-0 text-foreground" />
         ) : (
-          <ShieldCheck className="size-4 shrink-0 text-black" />
+          <ShieldCheck className="size-4 shrink-0 text-foreground" />
         )}
         <span className="break-words">{state.error || label}</span>
       </div>
@@ -151,7 +151,7 @@ function OwnershipPanel({
       />
       <StatGrid rows={rows} />
       <div className="operator-table-shell overflow-hidden">
-        <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)] gap-3 border-b border-black/10 bg-[#f7f7f8] px-4 py-2.5 text-xs text-[#6d6d72]">
+        <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)] gap-3 border-b border-border bg-muted px-4 py-2.5 text-xs text-muted-foreground">
           <span>App</span>
           <span>Owner</span>
         </div>
@@ -159,17 +159,17 @@ function OwnershipPanel({
           sampledApps.map((app) => (
             <div
               key={formatRecordText(app, ["id", "app_id"], JSON.stringify(app))}
-              className="grid gap-3 border-b border-black/10 px-4 py-3.5 last:border-b-0 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]"
+              className="grid gap-3 border-b border-border px-4 py-3.5 last:border-b-0 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]"
             >
               <div className="min-w-0">
                 <p className="truncate text-sm font-semibold">
                   {formatRecordText(app, ["name", "display_name"], "Soroq app")}
                 </p>
-                <p className="mt-1 break-all font-mono text-[0.68rem] text-[#8d8d93]">
+                <p className="mt-1 break-all font-mono text-[0.68rem] text-muted-foreground">
                   {formatRecordText(app, ["id", "app_id"], "missing id")}
                 </p>
               </div>
-              <p className="break-all font-mono text-xs text-[#6d6d72]">
+              <p className="break-all font-mono text-xs text-muted-foreground">
                 {formatRecordText(app, ["owner_email"], "legacy unowned")}
               </p>
             </div>
@@ -194,10 +194,10 @@ function DeveloperExperiencePanel({ commands }: { commands: ProductCommandRow[] 
         {commands.map((row) => (
           <div
             key={row.command}
-            className="grid gap-3 border border-black/10 bg-[#f7f7f8] p-3 md:grid-cols-[180px_minmax(0,1fr)] md:items-center"
+            className="grid gap-3 border border-border bg-muted p-3 md:grid-cols-[180px_minmax(0,1fr)] md:items-center"
           >
-            <p className="text-sm font-semibold text-black">{row.label}</p>
-            <code className="min-w-0 break-all border border-black/10 bg-[#f4f4f5] px-3 py-2 font-mono text-xs text-black">
+            <p className="text-sm font-semibold text-foreground">{row.label}</p>
+            <code className="min-w-0 break-all border border-border bg-muted px-3 py-2 font-mono text-xs text-foreground">
               {row.command}
             </code>
           </div>
@@ -227,9 +227,9 @@ function BillingPanel({ rows }: { rows: ConsoleStat[] }) {
           ["Team", "Designed for owner-scoped apps, operator workflows, and rollback review."],
           ["Enterprise", "Reserved for private compatibility review and deployment conversations."],
         ].map(([title, body]) => (
-          <div key={title} className="border border-black/10 bg-[#f7f7f8] p-4">
-            <p className="text-sm font-semibold text-black">{title}</p>
-            <p className="mt-2 text-sm leading-6 text-[#6d6d72]">{body}</p>
+          <div key={title} className="border border-border bg-muted p-4">
+            <p className="text-sm font-semibold text-foreground">{title}</p>
+            <p className="mt-2 text-sm leading-6 text-muted-foreground">{body}</p>
           </div>
         ))}
       </div>
@@ -253,8 +253,8 @@ function TrustPanel({
       />
       <StatGrid rows={rows} />
       <div className="grid gap-4 xl:grid-cols-[0.9fr_1.1fr]">
-        <div className="border border-black/10 bg-[#f7f7f8] p-4">
-          <p className="text-xs text-[#6d6d72]">
+        <div className="border border-border bg-muted p-4">
+          <p className="text-xs text-muted-foreground">
             Trust checks
           </p>
           <div className="mt-4 grid gap-3">
@@ -264,25 +264,25 @@ function TrustPanel({
               "Owner-scoped routes protect app/release/patch reads",
               "Rollback requires an explicit patch target",
             ].map((item) => (
-              <div key={item} className="flex min-w-0 items-start gap-3 text-sm text-[#6d6d72]">
-                <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-black" />
+              <div key={item} className="flex min-w-0 items-start gap-3 text-sm text-muted-foreground">
+                <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-foreground" />
                 <span className="break-words">{item}</span>
               </div>
             ))}
           </div>
         </div>
-        <div className="border border-black/10 bg-[#f7f7f8] p-4">
-          <p className="text-xs text-[#6d6d72]">
+        <div className="border border-border bg-muted p-4">
+          <p className="text-xs text-muted-foreground">
             Domain map
           </p>
           <div className="mt-4 grid gap-2">
             {domainRows.map((row) => (
               <div
                 key={row.label}
-                className="grid gap-2 rounded-xl border border-black/10 bg-[#f7f7f8] px-3 py-2.5 md:grid-cols-[120px_minmax(0,1fr)]"
+                className="grid gap-2 rounded-xl border border-border bg-muted px-3 py-2.5 md:grid-cols-[120px_minmax(0,1fr)]"
               >
-                <span className="text-xs font-semibold text-[#6d6d72]">{row.label}</span>
-                <span className="break-all font-mono text-xs text-[#323236]">{row.value}</span>
+                <span className="text-xs font-semibold text-muted-foreground">{row.label}</span>
+                <span className="break-all font-mono text-xs text-secondary-foreground">{row.value}</span>
               </div>
             ))}
           </div>
@@ -304,7 +304,7 @@ function PanelHeader({
   return (
     <div data-section={eyebrow}>
       <h2 className="text-lg font-semibold tracking-[-0.02em]">{title}</h2>
-      <p className="mt-2 max-w-3xl text-sm leading-6 text-[#6d6d72]">{body}</p>
+      <p className="mt-2 max-w-3xl text-sm leading-6 text-muted-foreground">{body}</p>
     </div>
   );
 }
@@ -313,12 +313,12 @@ function StatGrid({ rows }: { rows: ConsoleStat[] }) {
   return (
     <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-4">
       {rows.map((row) => (
-        <div key={row.label} className="rounded-lg border border-black/10 bg-white p-4">
-          <p className="text-xs text-[#6d6d72]">
+        <div key={row.label} className="rounded-lg border border-border bg-card p-4">
+          <p className="text-xs text-muted-foreground">
             {row.label}
           </p>
-          <p className="mt-2 break-words text-2xl font-semibold text-black">{row.value === "true" ? "On" : row.value === "false" ? "Off" : row.value}</p>
-          <p className="mt-2 text-xs leading-5 text-[#6d6d72]">{row.helper}</p>
+          <p className="mt-2 break-words text-2xl font-semibold text-foreground">{row.value === "true" ? "On" : row.value === "false" ? "Off" : row.value}</p>
+          <p className="mt-2 text-xs leading-5 text-muted-foreground">{row.helper}</p>
         </div>
       ))}
     </div>
@@ -329,20 +329,20 @@ function ProductLink({ href, label }: { href: string; label: string }) {
   return (
     <a
       href={href}
-      className="focus-ring flex items-center justify-between gap-3 rounded-lg border border-black/10 bg-white px-4 py-3 text-sm font-semibold text-black transition hover:bg-[#f3f3f4]"
+      className="focus-ring flex items-center justify-between gap-3 rounded-lg border border-border bg-card px-4 py-3 text-sm font-semibold text-foreground transition hover:bg-secondary"
     >
       <span>{label}</span>
-      <ExternalLink className="size-4 text-[#6d6d72]" />
+      <ExternalLink className="size-4 text-muted-foreground" />
     </a>
   );
 }
 
 function ProductEmpty({ title, body }: { title: string; body: string }) {
   return (
-    <div className="rounded-lg border border-black/10 bg-white p-5">
-      <FileCode2 className="mb-3 size-5 text-[#8d8d93]" />
-      <p className="text-sm font-semibold text-black">{title}</p>
-      <p className="mt-2 text-sm leading-6 text-[#6d6d72]">{body}</p>
+    <div className="rounded-lg border border-border bg-card p-5">
+      <FileCode2 className="mb-3 size-5 text-muted-foreground" />
+      <p className="text-sm font-semibold text-foreground">{title}</p>
+      <p className="mt-2 text-sm leading-6 text-muted-foreground">{body}</p>
     </div>
   );
 }

@@ -20,3 +20,8 @@ export const PRODUCT = {
 } as const;
 
 export type Product = typeof PRODUCT;
+
+// Share exactly the same setup snippet between the quickstart and the homepage.
+export const installCommand = `${PRODUCT.installCommand}
+export PATH="$HOME/.soroq/bin:$PATH"
+soroq version`;

@@ -4,6 +4,6 @@ Use soroq-horizontal.svg on light surfaces and soroq-horizontal-dark.svg on dark
 
 Leave space equal to a quarter of the fox height on all sides. Preserve the opening between the tail and body. Use the fox alone below 112 px of available width.
 
-Ink #10121B · Cobalt #063DF5 · Light blue #769BFF · White #FFFFFF
+Ink #121614 · Green #0A8051 on light surfaces · Mint #83F3B5 on dark surfaces · White #FFFFFF
 
 Legacy shroq files remain available for existing links.

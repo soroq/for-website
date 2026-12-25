@@ -1,45 +1,50 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { ClipboardCheck, Copy } from "lucide-react";
 
 export function CopyButton({ value }: { value: string }) {
-  const [copied, setCopied] = useState(false);
+  const [feedback, setFeedback] = useState("");
+
+  useEffect(() => {
+    if (!feedback) return;
+    const timeout = window.setTimeout(() => setFeedback(""), 2600);
+    return () => window.clearTimeout(timeout);
+  }, [feedback]);
+
+  async function copy() {
+    try {
+      await navigator.clipboard.writeText(value);
+      setFeedback("Copied");
+    } catch {
+      setFeedback("Select code to copy");
+    }
+  }
 
   return (
     <button
       type="button"
-      onClick={() => {
-        void navigator.clipboard
-          ?.writeText(value)
-          .then(() => {
-            setCopied(true);
-            window.setTimeout(() => setCopied(false), 1600);
-          })
-          .catch(() => undefined);
-      }}
-      className="focus-ring inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-white/10 bg-white/[0.06] px-2.5 py-1.5 text-xs text-white/62 transition-colors hover:bg-white/[0.12]"
-      aria-label={copied ? "Copied" : "Copy to clipboard"}
+      onClick={copy}
+      className="focus-ring inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-white/10 bg-white/[0.06] px-2.5 py-1.5 text-xs text-white/75 transition-colors hover:bg-white/[0.12]"
+      aria-live="polite"
     >
-      {copied ? (
+      {feedback === "Copied" ? (
         <ClipboardCheck className="size-3.5 text-success" />
       ) : (
-        <Copy className="size-3.5 text-white/60" />
+        <Copy className="size-3.5" />
       )}
-      {copied ? "Copied" : "Copy"}
+      {feedback || "Copy"}
     </button>
   );
 }
 
 export function CommandBlock({ code }: { code: string }) {
   return (
-    <div className="flex items-start gap-2 overflow-hidden rounded-xl bg-[#101729] p-2">
-      <pre className="min-w-0 flex-1 overflow-x-auto p-2">
-        <code className="block whitespace-pre font-mono text-[0.8rem] leading-6 text-white/90">
+    <div className="flex flex-col-reverse items-end gap-2 rounded-xl border border-border bg-[#070909] p-2 sm:flex-row sm:items-start">
+      <pre className="w-full min-w-0 p-2 sm:flex-1">
+        <code className="block whitespace-pre-wrap font-mono text-[0.8rem] leading-6 text-white/90 [overflow-wrap:anywhere]">
           {code}
         </code>
       </pre>
-      <div className="shrink-0">
-        <CopyButton value={code} />
-      </div>
+      <CopyButton key={code} value={code} />
     </div>
   );
 }

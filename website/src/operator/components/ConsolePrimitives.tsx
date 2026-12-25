@@ -17,35 +17,35 @@ export function OperatorSummaryTile({
   return (
     <div className="operator-summary-tile p-4">
       <div className="flex items-center justify-between gap-3">
-        <p className="text-[0.64rem] font-medium uppercase tracking-[0.12em] text-[#8d8d93]">
+        <p className="text-[0.64rem] font-medium uppercase tracking-[0.12em] text-muted-foreground">
           {label}
         </p>
-        <span className="grid size-7 place-items-center border border-black/10 bg-[#f5f5f6]">
-          <Icon className="size-3.5 text-black" />
+        <span className="grid size-7 place-items-center border border-border bg-muted">
+          <Icon className="size-3.5 text-foreground" />
         </span>
       </div>
       <p className="mt-2 break-words text-lg font-semibold tracking-[-0.01em]">
         {value}
       </p>
-      <p className="mt-1 break-words text-xs leading-5 text-[#6d6d72]">{helper}</p>
+      <p className="mt-1 break-words text-xs leading-5 text-muted-foreground">{helper}</p>
     </div>
   );
 }
 
 export function ConsoleMiniStat({ label, value }: { label: string; value: string }) {
   return (
-    <div className="min-w-0 rounded-md border border-black/[0.08] bg-[#fafafa] px-3 py-2.5">
-      <p className="text-xs text-[#6d6d72]">{label}</p>
-      <p className="mt-0.5 truncate text-sm font-semibold text-black" title={value}>{value}</p>
+    <div className="min-w-0 rounded-md border border-white/[0.08] bg-muted px-3 py-2.5">
+      <p className="text-xs text-muted-foreground">{label}</p>
+      <p className="mt-0.5 truncate text-sm font-semibold text-foreground" title={value}>{value}</p>
     </div>
   );
 }
 
 export function ConsoleEmpty({ title, body }: { title: string; body: string }) {
   return (
-    <div className="rounded-lg border border-black/10 bg-white p-5">
-      <p className="text-sm font-semibold text-black">{title}</p>
-      <p className="mt-2 text-sm leading-6 text-[#6d6d72]">{body}</p>
+    <div className="rounded-lg border border-border bg-card p-5">
+      <p className="text-sm font-semibold text-foreground">{title}</p>
+      <p className="mt-2 text-sm leading-6 text-muted-foreground">{body}</p>
     </div>
   );
 }
@@ -60,10 +60,10 @@ export function OperatorMetric({
   helper: string;
 }) {
   return (
-    <div className="rounded-lg border border-black/10 bg-white p-4">
-      <p className="text-xs text-[#6d6d72]">{label}</p>
-      <p className="mt-1 break-words text-xl font-semibold tabular-nums text-black">{value}</p>
-      <p className="mt-2 text-xs leading-5 text-[#6d6d72]">{helper}</p>
+    <div className="rounded-lg border border-border bg-card p-4">
+      <p className="text-xs text-muted-foreground">{label}</p>
+      <p className="mt-1 break-words text-xl font-semibold tabular-nums text-foreground">{value}</p>
+      <p className="mt-2 text-xs leading-5 text-muted-foreground">{helper}</p>
     </div>
   );
 }
@@ -82,19 +82,19 @@ export function ApiStatusPill({
   const content = {
     idle: {
       label: idleLabel,
-      className: "border-black/10 bg-white text-[#6d6d72]",
+      className: "border-border bg-card text-muted-foreground",
     },
     loading: {
       label: "checking",
-      className: "border-black/10 bg-[#f0f0f2] text-black",
+      className: "border-border bg-secondary text-foreground",
     },
     ready: {
       label: readyLabel,
-      className: "border-black bg-black text-white",
+      className: "border-brand bg-brand text-primary-foreground",
     },
     error: {
       label: "needs attention",
-      className: "border-black/20 bg-[#ededee] text-black",
+      className: "border-white/20 bg-secondary text-foreground",
     },
   }[state];
 
@@ -123,8 +123,8 @@ export function StateNotice({
 }) {
   const toneClass =
     tone === "error"
-      ? "border-[#c0392b]/30 bg-[#fdf3f2] text-[#8f2a20]"
-      : "border-[#b7791f]/30 bg-[#fdf8ee] text-[#7a5212]";
+      ? "border-[#c0392b]/30 bg-destructive/10 text-destructive"
+      : "border-warning/30 bg-warning/10 text-warning-foreground";
 
   return (
     <div className={`rounded-md border px-3 py-2 text-sm leading-5 ${toneClass}`}>
@@ -138,12 +138,12 @@ export function StateNotice({
 
 export function JsonPreview({ data, empty }: { data: JsonRecord | null; empty: string }) {
   return (
-    <div className="overflow-hidden rounded-lg border border-black/10 bg-white text-black">
-      <div className="flex items-center justify-between gap-4 border-b border-black/10 px-4 py-2.5">
-        <span className="text-xs text-[#6d6d72]">Server response</span>
-        <FileCode2 className="size-4 text-[#6d6d72]" />
+    <div className="overflow-hidden rounded-lg border border-border bg-card text-foreground">
+      <div className="flex items-center justify-between gap-4 border-b border-border px-4 py-2.5">
+        <span className="text-xs text-muted-foreground">Server response</span>
+        <FileCode2 className="size-4 text-muted-foreground" />
       </div>
-      <pre className="max-h-72 overflow-auto p-4 text-xs leading-5 text-[#323236]">
+      <pre className="max-h-72 overflow-auto p-4 text-xs leading-5 text-secondary-foreground">
         {data ? JSON.stringify(data, null, 2) : empty}
       </pre>
     </div>

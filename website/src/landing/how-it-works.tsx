@@ -1,133 +1,194 @@
-import { useInView } from "framer-motion";
-import { useRef, useState } from "react";
-import { TypedLines } from "./typed-lines";
+import { useEffect, useState, type CSSProperties } from "react";
+import { useReducedMotion } from "framer-motion";
+import {
+  ArrowRight,
+  BatteryFull,
+  Check,
+  CircleAlert,
+  CodeXml,
+  RotateCcw,
+  Signal,
+  Terminal,
+  Wifi,
+  Zap,
+} from "lucide-react";
+import { AndroidLogo, AppleLogo } from "./platform-logos";
+import "./patch-demo.css";
 
-// Commands and output lines are the CLI's own (v0.17.1), shortened. The app is an example.
-const steps = (percent: number) => [
-  {
-    title: "Release",
-    body: "Build the version you send to the store. Soroq keeps a record of it.",
-    cmd: "soroq release --platforms=android",
-    out: ["release_artifact: .soroq/releases/…/app-release.aab"],
-  },
-  {
-    title: "Patch",
-    body: "Fix the Dart code, then build the patch. Soroq lists exactly what changed.",
-    cmd: "soroq patch --platforms=android",
-    out: ["changed patchable (1):", "  package:my_app/cart.dart::Cart::total"],
-  },
-  {
-    title: "Roll out",
-    body: "Drag the slider to preview a staged rollout.",
-    cmd: `soroq patch --platforms=android --rollout ${percent}`,
-    out: ["hosted freehand patch published", `  rollout_percent: ${percent}`],
-  },
-  {
-    title: "Watch",
-    body: "See how many devices started the patch, how many failed, and why.",
-    cmd: "soroq analytics",
-    out: [
-      "PATCH  CHANNEL  BOOTED  FAILED  SUCCESS",
-      "#1     stable   48      0       100%",
-    ],
-  },
-  {
-    title: "Roll back",
-    body: "Return devices to the store build whenever you need to.",
-    cmd: "soroq rollback android",
-    out: ["Rolled back patch my_app-stable-patch-1", "rolled_back: yes"],
-  },
-];
+type Phase = "ready" | "sending" | "launching" | "patched" | "reverting" | "restored";
 
+const STATES = {
+  ready: "Discount missing",
+  sending: "Verifying patch…",
+  launching: "Relaunching app…",
+  patched: "Discount applied",
+  reverting: "Restoring store build…",
+  restored: "Store build restored",
+};
+
+const TRANSITIONS: Partial<Record<Phase, Phase>> = {
+  sending: "launching",
+  launching: "patched",
+  reverting: "restored",
+};
+
+function Checkout({ phase, ios }: { phase: Phase; ios: boolean }) {
+  const fixed = phase === "patched" || phase === "reverting";
+  const pending = phase in TRANSITIONS;
+  return (
+    <div className="sim-device" data-ios={ios} data-phase={phase}>
+      <div className="handset">
+        <div className="phone-status" aria-hidden="true">
+          <span>9:41</span>
+          <span />
+          <Signal size={13} />
+          <Wifi size={13} />
+          <BatteryFull size={17} />
+        </div>
+        <div className="checkout">
+          <p>Checkout</p>
+          <div className="ticket">
+            <svg viewBox="0 0 220 86" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <rect width="220" height="86" fill="#9be7be" />
+              <circle cx="152" cy="30" r="20" fill="#f2ffdb" />
+              <path d="M0 35L35 17L86 48L117 30L174 54L198 22L220 38V86H0Z" fill="#70bd99" />
+              <path d="M0 61L26 54L75 12L114 51L131 41L187 64L220 48V86H0Z" fill="#37765c" />
+              <path d="M46 37L75 12L105 42L83 30L80 38L69 23L61 32L62 28Z" fill="#d2ffe6" />
+              <path d="M0 39L56 63L90 51L131 74L178 54L194 57L220 36V86H0Z" fill="#153d32" />
+              <path d="M0 54L47 69L115 78L154 68L190 73L220 61V86H0Z" fill="#0f241f" />
+            </svg>
+            <b>Alpine day pass</b>
+          </div>
+          <dl>
+            <div>
+              <dt>2 × $60.00</dt>
+              <dd>$120.00</dd>
+            </div>
+            <div>
+              <dt>Discount</dt>
+              <dd>−$20.00</dd>
+            </div>
+            <div className="order-total">
+              <dt>Total</dt>
+              <dd key={String(fixed)}>{fixed ? "$100.00" : "$120.00"}</dd>
+            </div>
+          </dl>
+        </div>
+        <div className="phone-message" role="status" aria-atomic="true">
+          {pending ? <span className="loader" /> : fixed ? <Check size={15} /> : <CircleAlert size={14} />}
+          {STATES[phase]}
+          <span className="sr-only">. Total {fixed ? "$100" : "$120"}.</span>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+// The simulator only changes local state. The sample device is in the
+// selected cohort and automatically relaunches after a verified download.
 export function HowItWorks() {
-  const [active, setActive] = useState(0);
+  const [phase, setPhase] = useState<Phase>("ready");
+  const [ios, setIos] = useState(false);
   const [percent, setPercent] = useState(10);
-  const sequence = steps(percent);
-  const s = sequence[active];
-  const rollout = active === 2;
-  const ref = useRef(null);
-  // Types the first command once the terminal is on screen; after that, clicking a step replays.
-  const inView = useInView(ref, { once: true, amount: 0.6 });
+  const reduce = useReducedMotion();
+  const pending = phase in TRANSITIONS;
+  const applied = phase === "patched";
+  const platform = ios ? "ios" : "android";
+
+  useEffect(() => {
+    const next = TRANSITIONS[phase];
+    if (!next) return;
+    const timer = window.setTimeout(() => setPhase(next), reduce ? 0 : 860);
+    return () => window.clearTimeout(timer);
+  }, [phase, reduce]);
+
+  function run() {
+    if (!pending) setPhase(applied ? "reverting" : "sending");
+  }
 
   return (
-    <div className="grid items-start gap-12 md:grid-cols-[1fr_1.1fr]">
-      <ol className="hairline-t border-zinc-200">
-        {sequence.map((step, i) => (
-          <li key={step.title} className="hairline-b border-zinc-200">
-            <button
-              onClick={() => setActive(i)}
-              aria-pressed={i === active}
-              className="group flex w-full items-center gap-3 py-4 text-left"
-            >
-              <span
-                className={`size-2.5 rounded-full border transition-colors duration-150 ${
-                  i === active ? "border-accent bg-accent" : "border-zinc-300"
-                }`}
-              />
-              <span className="font-medium text-zinc-800 transition-colors duration-150 group-hover:text-zinc-500">
-                {step.title}
-              </span>
+    <div className="simulator">
+      <div className="sim-settings">
+        <div className="sim-toolbar">
+          <span>
+            <CodeXml size={18} /> lib/cart.dart
+          </span>
+          <div className="segments" role="group" aria-label="Demo platform">
+            <button aria-pressed={!ios} disabled={pending || applied} onClick={() => setIos(false)}>
+              <AndroidLogo className="size-4" />
+              Android
             </button>
-            <div
-              className={`grid transition-[grid-template-rows] duration-200 ease-out ${
-                i === active ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
-              }`}
-            >
-              <p className="overflow-hidden pl-[22px] text-sm text-zinc-500">
-                <span className="block pb-4">{step.body}</span>
-              </p>
-            </div>
-          </li>
-        ))}
-      </ol>
-
-      <div className="relative min-w-0">
-        <div className="relative overflow-hidden rounded-xl bg-white shadow-floating">
-          <div className="hairline-b border-zinc-100 px-4 py-3">
-            <span className="font-mono text-xs text-zinc-400">
-              ~/my_flutter_app
-            </span>
-          </div>
-          <div
-            ref={ref}
-            className="relative min-h-40 [overflow-wrap:anywhere] p-5 font-mono text-[13px] leading-6"
-          >
-            <TypedLines
-              key={active}
-              play={inView}
-              instant={rollout}
-              lines={[
-                { text: s.cmd, tone: "cmd" },
-                ...s.out.map((t) => ({
-                  text: t,
-                  tone: t.startsWith("✔")
-                    ? ("ok" as const)
-                    : ("muted" as const),
-                })),
-              ]}
-            />
+            <button aria-pressed={ios} disabled={pending || applied} onClick={() => setIos(true)}>
+              <AppleLogo className="size-3.5" />
+              iOS
+            </button>
           </div>
         </div>
-        {rollout && (
-          <div className="rollout">
-            <label htmlFor="rollout-percent">
-              Example rollout <strong>{percent} of 100 devices</strong>
-            </label>
-            <input
-              id="rollout-percent"
-              type="range"
-              min="1"
-              max="100"
-              value={percent}
-              aria-valuetext={percent + "%"}
-              onChange={(event) => setPercent(event.target.valueAsNumber)}
-            />
-            <div className="devices" aria-hidden="true">
-              {Array.from({ length: 100 }, (_, i) => (
-                <span key={i} data-selected={(i * 37) % 100 < percent} />
-              ))}
-            </div>
+        <div className="diff">
+          <code>
+            <span>−</span> return subtotal;
+          </code>
+          <code>
+            <span>+</span> return subtotal - discount;
+          </code>
+        </div>
+        <div className="rollout">
+          <label htmlFor="rollout-percent">
+            Rollout <strong>{percent}%</strong>
+          </label>
+          <input
+            id="rollout-percent"
+            type="range"
+            min="1"
+            max="100"
+            value={percent}
+            aria-valuetext={percent + "% of sample devices"}
+            disabled={pending || applied}
+            onChange={(event) => setPercent(event.target.valueAsNumber)}
+            style={{ "--percent": ((percent - 1) / 99) * 100 + "%" } as CSSProperties}
+          />
+          <div className="devices" aria-hidden="true">
+            {Array.from({ length: 100 }, (_, i) => (
+              <i key={i} data-selected={(i * 37) % 100 < percent} />
+            ))}
           </div>
+          <p>{percent} of 100 sample devices selected.</p>
+        </div>
+      </div>
+      <Checkout phase={phase} ios={ios} />
+      <div className="sim-run">
+        <code>
+          <Terminal size={16} />
+          {applied || phase === "reverting" ? (
+            "soroq rollback " + platform
+          ) : (
+            <span>
+              soroq patch --platforms={platform}{" "}
+              <span className="whitespace-nowrap">--rollout {percent}</span>
+            </span>
+          )}
+        </code>
+        <button
+          type="button"
+          aria-disabled={pending}
+          onClick={run}
+          className={applied || phase === "reverting" ? "action" : "action primary"}
+        >
+          {pending ? <span className="loader" /> : applied ? <RotateCcw size={17} /> : <Zap size={17} />}
+          {pending
+            ? phase === "reverting"
+              ? "Restoring…"
+              : "Applying…"
+            : applied
+              ? "Roll back"
+              : "Run patch"}
+        </button>
+        {applied || phase === "restored" || phase === "reverting" ? (
+          <a className="inline-link sim-caption" href="#start">
+            Try it in your app <ArrowRight size={15} />
+          </a>
+        ) : (
+          <span className="sim-caption">In-browser simulation. No account needed.</span>
         )}
       </div>
     </div>

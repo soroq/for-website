@@ -1,11 +1,15 @@
 import { lazy, type ComponentType } from "react";
 
-import { OperatorConsolePage } from "@/console/OperatorConsolePage";
 import { isOperatorRoute } from "@/shared/pageTypes";
 
-// Lazy so the landing page's own stylesheet (Geist, its theme tokens) only loads on the marketing home,
-// never on the console or docs hosts, which share this entry.
+// The three hosts share one entry point. Load only the current site's UI.
 export const LandingPage = lazy(() => import("@/landing/LandingPage"));
+export const OperatorConsolePage = lazy(async () => ({
+  default: (await import("@/console/OperatorConsolePage")).OperatorConsolePage,
+}));
+export const DocsHome = lazy(async () => ({
+  default: (await import("@/docs/docs")).DocsHome,
+}));
 
 export type Surface = "marketing" | "docs" | "console";
 

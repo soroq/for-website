@@ -8,7 +8,7 @@ export function SectionHeader({ title, description, action }: { title: string; d
     <div className="flex items-end justify-between gap-3">
       <div className="min-w-0">
         <h2 className="text-base font-semibold">{title}</h2>
-        {description ? <p className="mt-0.5 text-sm text-[#6d6d72]">{description}</p> : null}
+        {description ? <p className="mt-0.5 text-sm text-muted-foreground">{description}</p> : null}
       </div>
       {action ? <div className="shrink-0">{action}</div> : null}
     </div>
@@ -18,16 +18,16 @@ export function SectionHeader({ title, description, action }: { title: string; d
 /** What an empty list means, and what to do about it. */
 export function EmptyCard({ title, children }: { title: string; children?: ReactNode }) {
   return (
-    <div className="rounded-lg border border-black/10 bg-white p-5">
+    <div className="rounded-lg border border-border bg-card p-5">
       <p className="text-sm font-semibold">{title}</p>
-      {children ? <div className="mt-1 text-sm leading-6 text-[#6d6d72]">{children}</div> : null}
+      {children ? <div className="mt-1 text-sm leading-6 text-muted-foreground">{children}</div> : null}
     </div>
   );
 }
 
 export function TableShell({ children, minWidth = 720 }: { children: ReactNode; minWidth?: number }) {
   return (
-    <div className="overflow-x-auto rounded-lg border border-black/10 bg-white">
+    <div className="overflow-x-auto rounded-lg border border-border bg-card">
       <table className="w-full text-left text-sm" style={{ minWidth }}>
         {children}
       </table>
@@ -36,13 +36,13 @@ export function TableShell({ children, minWidth = 720 }: { children: ReactNode; 
 }
 
 export function Th({ children, align = "left" }: { children?: ReactNode; align?: "left" | "right" }) {
-  return <th className={`px-4 py-2.5 text-xs font-medium text-[#6d6d72] ${align === "right" ? "text-right" : ""}`}>{children}</th>;
+  return <th className={`px-4 py-2.5 text-xs font-medium text-muted-foreground ${align === "right" ? "text-right" : ""}`}>{children}</th>;
 }
 
 /** A figure the server did not give (as opposed to a zero it did give). */
 export function Absent({ title = "No figure yet" }: { title?: string }) {
   return (
-    <span className="text-[#a8a8ae]" title={title}>
+    <span className="text-muted-foreground" title={title}>
       —
     </span>
   );
@@ -53,7 +53,7 @@ export function HealthBadge({ health, suffix }: { health: Health; suffix?: strin
     <span className={`inline-flex items-center gap-2 ${HEALTH[health].text}`}>
       <span className={`size-2 shrink-0 rounded-full ${HEALTH[health].dot}`} />
       {HEALTH[health].label}
-      {suffix ? <span className="text-[#8d8d93]">{suffix}</span> : null}
+      {suffix ? <span className="text-muted-foreground">{suffix}</span> : null}
     </span>
   );
 }
@@ -63,7 +63,7 @@ export function PlatformChips({ platforms }: { platforms: Platform[] }) {
   return (
     <span className="flex shrink-0 gap-1">
       {platforms.map((platform) => (
-        <span key={platform} className="rounded border border-black/10 px-1.5 py-px text-[0.68rem] font-medium text-[#5f6066]">
+        <span key={platform} className="rounded border border-border px-1.5 py-px text-[0.68rem] font-medium text-secondary-foreground">
           {platformName(platform)}
         </span>
       ))}
@@ -72,5 +72,5 @@ export function PlatformChips({ platforms }: { platforms: Platform[] }) {
 }
 
 export function Code({ children }: { children: ReactNode }) {
-  return <code className="rounded bg-[#f1f1f3] px-1 py-px font-mono text-[0.78rem] text-black">{children}</code>;
+  return <code className="rounded bg-secondary px-1 py-px font-mono text-[0.78rem] text-foreground">{children}</code>;
 }

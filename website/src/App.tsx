@@ -1,24 +1,21 @@
-import { OperatorConsolePage } from "@/console/OperatorConsolePage";
-import { DocsHome } from "@/docs/docs";
 import { Suspense } from "react";
-import { LandingPage, resolveRoute } from "@/routes";
+import { DocsHome, LandingPage, OperatorConsolePage, resolveRoute } from "@/routes";
 import { useCanonicalHead } from "@/shared/head";
+
+const surfaces = {
+  console: OperatorConsolePage,
+  "docs-home": DocsHome,
+  home: LandingPage,
+};
 
 function App() {
   const route = resolveRoute(window.location.pathname, window.location.hostname);
   useCanonicalHead(route);
 
-  if (route.kind === "console") {
-    return <OperatorConsolePage />;
-  }
-
-  if (route.kind === "docs-home") {
-    return <DocsHome />;
-  }
-
+  const Surface = surfaces[route.kind];
   return (
     <Suspense fallback={null}>
-      <LandingPage />
+      <Surface />
     </Suspense>
   );
 }

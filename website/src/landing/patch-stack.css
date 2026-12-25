@@ -1,0 +1,146 @@
+.stack {
+  --cycle: 6s;
+  width: 53%;
+  position: relative;
+  isolation: isolate;
+  flex-shrink: 0;
+}
+.stack > svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+.stack .registration {
+  color: #b7c6bf;
+  opacity: 0.6;
+}
+.stack .bits {
+  animation: drift var(--cycle) ease-in-out infinite;
+}
+.stack .flutter {
+  animation: apply-patch var(--cycle) ease-in-out infinite;
+}
+.stack .circuit {
+  animation: process-patch var(--cycle) ease-in-out infinite;
+}
+.stack .indicator {
+  filter: drop-shadow(0 0 4px #2dfda0);
+}
+.stack .pool {
+  animation: illuminate var(--cycle) ease-in-out infinite;
+}
+.stack .packet,
+.stack .trace {
+  stroke-dasharray: 14 120;
+  stroke-dashoffset: 16;
+  filter: drop-shadow(0 0 4px #52ffb1);
+  animation: transfer var(--cycle) ease-in-out infinite;
+}
+.stack .trace {
+  animation-delay: 0.9s;
+}
+.stack .lower-signals .packet {
+  animation-delay: 1.6s;
+}
+.stack .received {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: acknowledge var(--cycle) ease-out infinite;
+}
+@keyframes drift {
+  0%,
+  100% {
+    transform: translateY(3px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+@keyframes apply-patch {
+  0%,
+  75%,
+  100% {
+    transform: translateY(-4px);
+  }
+  21%,
+  36% {
+    transform: translateY(21px);
+  }
+}
+@keyframes process-patch {
+  0%,
+  24%,
+  80%,
+  100% {
+    transform: translateY(0);
+  }
+  42%,
+  53% {
+    transform: translateY(13px);
+  }
+}
+@keyframes illuminate {
+  0%,
+  15%,
+  65%,
+  100% {
+    opacity: 0.5;
+  }
+  34% {
+    opacity: 1;
+  }
+}
+@keyframes transfer {
+  0%,
+  14% {
+    stroke-dashoffset: 16;
+  }
+  31%,
+  100% {
+    stroke-dashoffset: -102;
+  }
+}
+@keyframes acknowledge {
+  0%,
+  54% {
+    transform: scale(0.5);
+    opacity: 0;
+  }
+  59% {
+    opacity: 1;
+  }
+  73%,
+  100% {
+    transform: scale(2);
+    opacity: 0;
+  }
+}
+.stack[data-paused="true"] * {
+  animation-play-state: paused;
+}
+.motion-control {
+  position: absolute;
+  bottom: 5%;
+  right: 2%;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  color: #d6e2db;
+  background: #101413cc;
+  border: 1px solid #ffffff26;
+  border-radius: 50%;
+  transition:
+    color 0.2s,
+    background 0.2s;
+}
+.motion-control:hover {
+  background: #242c28;
+  color: white;
+}
+@media (prefers-reduced-motion: reduce) {
+  .motion-control {
+    display: none;
+  }
+}

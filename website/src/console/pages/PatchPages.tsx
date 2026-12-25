@@ -131,28 +131,28 @@ export function RollbackPage({
   return (
     <div className="grid gap-4">
       {done ? (
-        <div className="flex items-start gap-3 rounded-lg border border-[#2f7d4f]/30 bg-[#f2f8f4] px-4 py-3">
-          <CheckCircle2 className="mt-0.5 size-5 shrink-0 text-[#2f7d4f]" />
+        <div className="flex items-start gap-3 rounded-lg border border-[#2f7d4f]/30 bg-signal/10 px-4 py-3">
+          <CheckCircle2 className="mt-0.5 size-5 shrink-0 text-signal" />
           <div>
-            <p className="text-sm font-semibold text-[#23603c]">Patch #{done.number} is rolled back</p>
-            <p className="mt-0.5 text-sm text-[#4d4d52]">Devices stop receiving it and return to the previous version on their next launch.</p>
+            <p className="text-sm font-semibold text-signal">Patch #{done.number} is rolled back</p>
+            <p className="mt-0.5 text-sm text-secondary-foreground">Devices stop receiving it and return to the previous version on their next launch.</p>
           </div>
         </div>
       ) : null}
 
-      <section className="rounded-lg border border-black/10 bg-white p-5">
+      <section className="rounded-lg border border-border bg-card p-5">
         <h2 className="text-base font-semibold">Withdraw a patch from every device</h2>
-        <p className="mt-1 max-w-2xl text-sm leading-6 text-[#6d6d72]">
+        <p className="mt-1 max-w-2xl text-sm leading-6 text-muted-foreground">
           Devices stop receiving it and return to the previous good version on their next launch. This cannot be undone
           from the console. Pick the patch, check what devices reported, then type its id to confirm.
         </p>
 
-        <label className="mt-5 grid max-w-2xl gap-1 text-xs text-[#6d6d72]">
+        <label className="mt-5 grid max-w-2xl gap-1 text-xs text-muted-foreground">
           Patch
           <select
             value={patchId}
             onChange={(event) => onChoose(event.target.value)}
-            className="focus-ring h-9 rounded-md border border-black/10 bg-white px-2.5 text-sm text-black"
+            className="focus-ring h-9 rounded-md border border-border bg-card px-2.5 text-sm text-foreground"
           >
             <option value="">Choose a live patch…</option>
             {patchId && !choices.some((c) => c.patch.id === patchId) ? (
@@ -169,14 +169,14 @@ export function RollbackPage({
         </label>
 
         {chosen ? (
-          <dl className="mt-4 grid max-w-2xl gap-px overflow-hidden rounded-md border border-black/10 bg-black/[0.06] sm:grid-cols-3">
+          <dl className="mt-4 grid max-w-2xl gap-px overflow-hidden rounded-md border border-border bg-white/[0.06] sm:grid-cols-3">
             {[
               ["Patch", `#${chosen.patch.number} on ${chosen.version}`],
               ["Devices booted", chosen.delivery?.observed ? formatCount(chosen.delivery.successfulDevices) : "No reports"],
               ["Devices failing", chosen.delivery?.observed ? formatCount(chosen.delivery.failedDevices) : "No reports"],
             ].map(([label, value]) => (
-              <div key={label} className="bg-white px-3 py-2">
-                <dt className="text-xs text-[#6d6d72]">{label}</dt>
+              <div key={label} className="bg-card px-3 py-2">
+                <dt className="text-xs text-muted-foreground">{label}</dt>
                 <dd className="mt-0.5 text-sm font-semibold">{value}</dd>
               </div>
             ))}
@@ -184,7 +184,7 @@ export function RollbackPage({
         ) : null}
 
         <div className="mt-4 grid max-w-2xl gap-3">
-          <label className="grid gap-1 text-xs text-[#6d6d72]">
+          <label className="grid gap-1 text-xs text-muted-foreground">
             Confirm
             <input
               value={confirmation}
@@ -193,17 +193,17 @@ export function RollbackPage({
               disabled={!patchId || Boolean(chosen?.patch.rolledBack)}
               spellCheck={false}
               autoComplete="off"
-              className="focus-ring h-9 w-full rounded-md border border-black/10 bg-white px-3 font-mono text-sm text-black outline-none placeholder:text-[#9a9aa1] disabled:bg-[#f7f7f8]"
+              className="focus-ring h-9 w-full rounded-md border border-border bg-card px-3 font-mono text-sm text-foreground outline-none placeholder:text-muted-foreground disabled:bg-muted"
             />
           </label>
           {guard.reason && patchId ? (
-            <p className={`text-sm ${guard.tone === "error" ? "text-[#8f2a20]" : "text-[#6d6d72]"}`}>{guard.reason}</p>
+            <p className={`text-sm ${guard.tone === "error" ? "text-destructive" : "text-muted-foreground"}`}>{guard.reason}</p>
           ) : null}
           {rollbackState.error ? <StateNotice tone="error" message={`Rollback failed: ${rollbackState.error}`} /> : null}
           <div>
             <Button
               type="button"
-              className="h-9 bg-[#c0392b] px-5 text-white hover:bg-[#a53125] disabled:bg-[#e9e9eb] disabled:text-[#8d8d93]"
+              className="h-9 bg-[#c0392b] px-5 text-white hover:bg-[#a53125] disabled:bg-secondary disabled:text-muted-foreground"
               disabled={!guard.armed}
               onClick={() => setDialogOpen(true)}
             >
@@ -220,18 +220,18 @@ export function RollbackPage({
             role="dialog"
             aria-modal="true"
             aria-labelledby="rollback-dialog-title"
-            className="w-full max-w-md rounded-lg border border-black/10 bg-white p-5 shadow-xl"
+            className="w-full max-w-md rounded-lg border border-border bg-card p-5 shadow-xl"
             onClick={(event) => event.stopPropagation()}
           >
             <h2 id="rollback-dialog-title" className="text-base font-semibold">
               Roll back patch #{guard.patch.number}?
             </h2>
-            <p className="mt-2 text-sm leading-6 text-[#6d6d72]">
-              Every device on {appName} stops receiving <span className="break-all font-mono text-black">{guard.patch.id}</span> and returns to the
+            <p className="mt-2 text-sm leading-6 text-muted-foreground">
+              Every device on {appName} stops receiving <span className="break-all font-mono text-foreground">{guard.patch.id}</span> and returns to the
               previous version on its next launch. This cannot be undone from the console.
             </p>
             <div className="mt-5 flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
-              <Button type="button" variant="outline" className="h-9 border-black/10 bg-white px-4 text-black hover:bg-[#f3f3f4]" onClick={() => setDialogOpen(false)}>
+              <Button type="button" variant="outline" className="h-9 border-border bg-card px-4 text-foreground hover:bg-secondary" onClick={() => setDialogOpen(false)}>
                 Cancel
               </Button>
               <Button ref={confirmRef} type="button" className="h-9 bg-[#c0392b] px-5 text-white hover:bg-[#a53125]" disabled={!guard.armed} onClick={() => void submit()}>

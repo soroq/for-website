@@ -41,8 +41,8 @@ export function AppOverviewPage(props: Props) {
 function StatusBanner({ digest, onOpenDeviceHealth }: { digest: AppDigest; onOpenDeviceHealth: () => void }) {
   if (digest.health === "loading" || digest.health === "unknown") {
     return (
-      <section className="rounded-lg border border-black/10 bg-white px-5 py-4">
-        <p className="flex items-center gap-2 text-sm text-[#6d6d72]">
+      <section className="rounded-lg border border-border bg-card px-5 py-4">
+        <p className="flex items-center gap-2 text-sm text-muted-foreground">
           <HealthDot health={digest.health} />
           {digest.verdict}
         </p>
@@ -51,19 +51,19 @@ function StatusBanner({ digest, onOpenDeviceHealth }: { digest: AppDigest; onOpe
   }
   if (digest.patches === 0) {
     return (
-      <section className="flex flex-col gap-3 rounded-lg border border-black/10 bg-white px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
+      <section className="flex flex-col gap-3 rounded-lg border border-border bg-card px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
         <div className="min-w-0">
           <p className="text-sm font-semibold">No patches published yet</p>
-          <p className="mt-0.5 text-sm text-[#6d6d72]">
-            Publish one from the app folder with <Code>soroq patch android</Code> or <Code>soroq patch ios</Code>. This is
-            where you will see how it is doing on devices.
+          <p className="mt-0.5 text-sm text-muted-foreground">
+            Start with 10% of devices from your app folder using <Code>soroq patch --platforms=android --rollout 10</Code> or <Code>soroq patch --platforms=ios --rollout 10</Code>.
+            Device reports will appear here.
           </p>
         </div>
       </section>
     );
   }
   const tone =
-    digest.health === "failing" ? "border-l-[#c0392b] bg-[#fdf3f2]" : digest.health === "healthy" ? "border-l-[#2f7d4f] bg-[#f2f8f4]" : "border-l-[#c4c4ca] bg-white";
+    digest.health === "failing" ? "border-l-[#c0392b] bg-destructive/10" : digest.health === "healthy" ? "border-l-[#2f7d4f] bg-signal/10" : "border-l-[#c4c4ca] bg-card";
   const facts = [
     { label: "Booted cleanly", value: pct(digest.successRate) },
     { label: "Devices on a patch", value: formatCount(digest.booted) },
@@ -72,14 +72,14 @@ function StatusBanner({ digest, onOpenDeviceHealth }: { digest: AppDigest; onOpe
     { label: "Rolled back", value: formatCount(digest.rolledBack) },
   ];
   return (
-    <section className={`rounded-lg border border-black/10 border-l-4 p-5 ${tone}`}>
+    <section className={`rounded-lg border border-border border-l-4 p-5 ${tone}`}>
       <div className="flex flex-col gap-4 md:flex-row md:items-start md:justify-between">
         <div className="min-w-0">
-          <p className={`flex items-center gap-2 text-lg font-semibold ${digest.health === "failing" ? "text-[#8f2a20]" : digest.health === "healthy" ? "text-[#23603c]" : "text-[#4d4d52]"}`}>
+          <p className={`flex items-center gap-2 text-lg font-semibold ${digest.health === "failing" ? "text-destructive" : digest.health === "healthy" ? "text-signal" : "text-secondary-foreground"}`}>
             {digest.health === "failing" ? <AlertTriangle className="size-5 shrink-0" /> : <HealthDot health={digest.health} className="size-2.5" />}
             {digest.verdict}
           </p>
-          <p className="mt-1 max-w-xl text-sm leading-6 text-[#4d4d52]">
+          <p className="mt-1 max-w-xl text-sm leading-6 text-secondary-foreground">
             {digest.health === "failing"
               ? "Devices are reporting crashes or refusals for a live patch. See why on Device health, or roll it back."
               : digest.health === "healthy"
@@ -87,7 +87,7 @@ function StatusBanner({ digest, onOpenDeviceHealth }: { digest: AppDigest; onOpe
                 : "Devices report on a patch the first time they start it."}
           </p>
         </div>
-        <Button type="button" variant="outline" className="h-9 shrink-0 border-black/15 bg-white text-black hover:bg-[#f3f3f4]" onClick={onOpenDeviceHealth}>
+        <Button type="button" variant="outline" className="h-9 shrink-0 border-input bg-card text-foreground hover:bg-secondary" onClick={onOpenDeviceHealth}>
           <Activity className="size-4" />
           Device health
         </Button>
@@ -98,7 +98,7 @@ function StatusBanner({ digest, onOpenDeviceHealth }: { digest: AppDigest; onOpe
       <dl className="mt-5 grid grid-cols-2 gap-x-6 gap-y-3 sm:grid-cols-3 lg:grid-cols-5">
         {facts.map((fact) => (
           <div key={fact.label}>
-            <dt className="text-xs text-[#6d6d72]">{fact.label}</dt>
+            <dt className="text-xs text-muted-foreground">{fact.label}</dt>
             <dd className="mt-0.5 text-xl font-semibold tabular-nums tracking-tight">{fact.value}</dd>
           </div>
         ))}
@@ -112,14 +112,14 @@ function NeedsAttention({ digest, versions, onOpenRollback }: { digest: AppDiges
   return (
     <section>
       <SectionHeader title="Needs attention" description="Live patches that devices report failing." />
-      <ul className="mt-3 divide-y divide-black/10 overflow-hidden rounded-lg border border-[#c0392b]/30 bg-white">
+      <ul className="mt-3 divide-y divide-border overflow-hidden rounded-lg border border-[#c0392b]/30 bg-card">
         {digest.failing.map((row) => (
           <li key={row.patchId} className="flex flex-col gap-3 px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
             <div className="min-w-0">
               <p className="text-sm font-semibold">
-                Patch #{row.patchNumber} <span className="font-normal text-[#6d6d72]">on {versionOf(row.releaseId)}</span>
+                Patch #{row.patchNumber} <span className="font-normal text-muted-foreground">on {versionOf(row.releaseId)}</span>
               </p>
-              <p className="mt-0.5 text-xs text-[#6d6d72]">
+              <p className="mt-0.5 text-xs text-muted-foreground">
                 {formatCount(row.failedDevices)} failing · {formatCount(row.successfulDevices)} booted ·{" "}
                 {row.failureClasses.map((c) => c.title).join(", ") || "no reason sent"}
               </p>
@@ -135,7 +135,7 @@ function NeedsAttention({ digest, versions, onOpenRollback }: { digest: AppDiges
   );
 }
 
-const SHARE_TONES = ["bg-black", "bg-[#6d6d72]", "bg-[#a8a8ae]", "bg-[#d4d4d8]"];
+const SHARE_TONES = ["bg-brand", "bg-brand/70", "bg-brand/45", "bg-brand/25"];
 
 /** How far the newest version has spread: each version's share of the phones opened in the last 24h. */
 function Adoption({ versions }: { versions: VersionRow[] }) {
@@ -152,27 +152,27 @@ function Adoption({ versions }: { versions: VersionRow[] }) {
   ];
   const latestShare = shares.get(latest.key) ?? 0;
   return (
-    <section className="rounded-lg border border-black/10 bg-white p-5">
+    <section className="rounded-lg border border-border bg-card p-5">
       <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
-        <p className="text-sm text-[#4d4d52]">
-          <span className="font-semibold text-black">{latest.version}</span> is on about{" "}
-          <span className="font-semibold text-black">{Math.round(latestShare * 100)}%</span> of the phones that opened the app in the last 24 hours.
+        <p className="text-sm text-secondary-foreground">
+          <span className="font-semibold text-foreground">{latest.version}</span> is on about{" "}
+          <span className="font-semibold text-foreground">{Math.round(latestShare * 100)}%</span> of the phones that opened the app in the last 24 hours.
         </p>
-        <p className="text-xs text-[#8d8d93]" title="A phone that updated today is counted on both versions, so shares are approximate.">
+        <p className="text-xs text-muted-foreground" title="A phone that updated today is counted on both versions, so shares are approximate.">
           Approximate
         </p>
       </div>
-      <div className="mt-3 flex h-2.5 w-full overflow-hidden rounded-full bg-[#ececef]" role="img" aria-label="Share of today's phones by version">
+      <div className="mt-3 flex h-2.5 w-full overflow-hidden rounded-full bg-secondary" role="img" aria-label="Share of today's phones by version">
         {segments.map((s) => (
           <span key={s.key} className={`${s.tone} h-full`} style={{ width: `${Math.max(s.share * 100, s.share > 0 ? 0.6 : 0)}%` }} />
         ))}
       </div>
-      <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-1.5 text-xs text-[#4d4d52]">
+      <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-1.5 text-xs text-secondary-foreground">
         {segments.map((s) => (
           <li key={s.key} className="flex items-center gap-1.5">
             <span className={`size-2 rounded-full ${s.tone}`} />
             {s.label}
-            <span className="tabular-nums text-[#8d8d93]">{Math.round(s.share * 100)}%</span>
+            <span className="tabular-nums text-muted-foreground">{Math.round(s.share * 100)}%</span>
           </li>
         ))}
       </ul>
@@ -189,12 +189,12 @@ function VersionsTable({ versions, installsUnavailable, installsLoading, onOpenV
         title="Versions"
         description="Each store build, with the phones running it. Phones are counted when the app checks for updates at launch."
         action={
-          <button type="button" onClick={onOpenReleases} className="focus-ring rounded text-sm font-medium text-black underline-offset-4 hover:underline">
+          <button type="button" onClick={onOpenReleases} className="focus-ring rounded text-sm font-medium text-foreground underline-offset-4 hover:underline">
             All releases
           </button>
         }
       />
-      {installsUnavailable ? <p className="mt-2 text-sm text-[#8f2a20]">Install counts could not be read: {installsUnavailable}</p> : null}
+      {installsUnavailable ? <p className="mt-2 text-sm text-destructive">Install counts could not be read: {installsUnavailable}</p> : null}
       <div className="mt-3">
         {versions.length ? (
           <>
@@ -202,36 +202,36 @@ function VersionsTable({ versions, installsUnavailable, installsLoading, onOpenV
           <ul className="grid gap-2 sm:hidden">
             {versions.map((v) => (
               <li key={v.key}>
-                <button type="button" onClick={() => onOpenVersion(v)} className="focus-ring w-full rounded-lg border border-black/10 bg-white p-4 text-left">
+                <button type="button" onClick={() => onOpenVersion(v)} className="focus-ring w-full rounded-lg border border-border bg-card p-4 text-left">
                   <span className="flex items-center gap-2">
                     <span className="font-semibold">{v.version}</span>
-                    {v.disambiguator ? <span className="font-mono text-[0.7rem] text-[#8d8d93]">{v.disambiguator}</span> : null}
+                    {v.disambiguator ? <span className="font-mono text-[0.7rem] text-muted-foreground">{v.disambiguator}</span> : null}
                     <PlatformChips platforms={v.platforms} />
-                    <ChevronRight className="ml-auto size-4 text-[#b1b1b5]" aria-hidden="true" />
+                    <ChevronRight className="ml-auto size-4 text-muted-foreground" aria-hidden="true" />
                   </span>
                   {v.installs ? (
-                    <span className="mt-2 grid grid-cols-3 gap-2 text-xs text-[#6d6d72]">
+                    <span className="mt-2 grid grid-cols-3 gap-2 text-xs text-muted-foreground">
                       <span>
-                        <span className="block text-base font-semibold tabular-nums text-black">{formatCount(v.installs.total)}</span>
+                        <span className="block text-base font-semibold tabular-nums text-foreground">{formatCount(v.installs.total)}</span>
                         phones
                       </span>
                       {v.installs.split ? (
                         <>
                           <span>
-                            <span className="block text-base tabular-nums text-black">{formatCount(v.installs.android?.devices ?? 0)}</span>
+                            <span className="block text-base tabular-nums text-foreground">{formatCount(v.installs.android?.devices ?? 0)}</span>
                             Android
                           </span>
                           <span>
-                            <span className="block text-base tabular-nums text-black">{formatCount(v.installs.ios?.devices ?? 0)}</span>
+                            <span className="block text-base tabular-nums text-foreground">{formatCount(v.installs.ios?.devices ?? 0)}</span>
                             iOS
                           </span>
                         </>
                       ) : null}
                     </span>
                   ) : (
-                    <span className="mt-1 block text-xs text-[#8d8d93]">No phone has checked in yet</span>
+                    <span className="mt-1 block text-xs text-muted-foreground">No phone has checked in yet</span>
                   )}
-                  <span className="mt-2 block text-xs text-[#8d8d93]">
+                  <span className="mt-2 block text-xs text-muted-foreground">
                     {v.patches.total ? `${v.patches.live} live ${v.patches.live === 1 ? "patch" : "patches"}` : "No patches"} · Registered{" "}
                     {formatDateTime(v.registeredAt)}
                   </span>
@@ -241,7 +241,7 @@ function VersionsTable({ versions, installsUnavailable, installsLoading, onOpenV
           </ul>
           <div className="hidden sm:block">
           <TableShell minWidth={760}>
-            <thead className="border-b border-black/10">
+            <thead className="border-b border-border">
               <tr>
                 <Th>Version</Th>
                 {split ? (
@@ -256,7 +256,7 @@ function VersionsTable({ versions, installsUnavailable, installsLoading, onOpenV
                 <Th />
               </tr>
             </thead>
-            <tbody className="divide-y divide-black/[0.07]">
+            <tbody className="divide-y divide-white/[0.09]">
               {versions.map((v) => (
                 <VersionRowView key={v.key} row={v} split={split} loading={installsLoading} onOpen={() => onOpenVersion(v)} />
               ))}
@@ -272,7 +272,7 @@ function VersionsTable({ versions, installsUnavailable, installsLoading, onOpenV
         )}
       </div>
       {unattributed > 0 ? (
-        <p className="mt-2 text-xs leading-5 text-[#8d8d93]">
+        <p className="mt-2 text-xs leading-5 text-muted-foreground">
           Phones includes {formatCount(unattributed)} counted before installs were split by platform. Each moves to Android or
           iOS the next time the app is opened on it.
         </p>
@@ -284,30 +284,30 @@ function VersionsTable({ versions, installsUnavailable, installsLoading, onOpenV
 function VersionRowView({ row, split, loading, onOpen }: { row: VersionRow; split: boolean; loading: boolean; onOpen: () => void }) {
   const installs = row.installs;
   const platformCell = (value: number | undefined | null) =>
-    installs && installs.split ? formatCount(value ?? 0) : loading ? <span className="text-[#c4c4ca]">…</span> : <Absent />;
+    installs && installs.split ? formatCount(value ?? 0) : loading ? <span className="text-muted-foreground">…</span> : <Absent />;
   const latest = row.patches.latest;
   return (
-    <tr className="cursor-pointer hover:bg-black/[0.025]" onClick={onOpen}>
+    <tr className="cursor-pointer hover:bg-white/5" onClick={onOpen}>
       <td className="px-4 py-3">
         <button type="button" className="focus-ring rounded text-left" onClick={onOpen}>
           <span className="flex items-center gap-2">
             <span className="font-semibold">{row.version}</span>
-            {row.disambiguator ? <span className="font-mono text-[0.7rem] text-[#8d8d93]">{row.disambiguator}</span> : null}
+            {row.disambiguator ? <span className="font-mono text-[0.7rem] text-muted-foreground">{row.disambiguator}</span> : null}
             <PlatformChips platforms={row.platforms} />
           </span>
-          <span className="mt-0.5 block text-xs text-[#8d8d93]">
+          <span className="mt-0.5 block text-xs text-muted-foreground">
             {row.channel !== "stable" ? `${row.channel} channel · ` : ""}Registered {formatDateTime(row.registeredAt)}
           </span>
         </button>
       </td>
       {split ? (
         <>
-          <td className="px-4 py-3 text-right tabular-nums text-[#4d4d52]">{platformCell(installs?.android?.devices)}</td>
-          <td className="px-4 py-3 text-right tabular-nums text-[#4d4d52]">{platformCell(installs?.ios?.devices)}</td>
+          <td className="px-4 py-3 text-right tabular-nums text-secondary-foreground">{platformCell(installs?.android?.devices)}</td>
+          <td className="px-4 py-3 text-right tabular-nums text-secondary-foreground">{platformCell(installs?.ios?.devices)}</td>
         </>
       ) : null}
-      <td className="px-4 py-3 text-right font-semibold tabular-nums">{installs ? formatCount(installs.total) : loading ? <span className="text-[#c4c4ca]">…</span> : <Absent title="No phone has checked in on this build yet" />}</td>
-      <td className="px-4 py-3 text-right tabular-nums text-[#6d6d72]">{installs ? formatCount(installs.active24h) : <Absent />}</td>
+      <td className="px-4 py-3 text-right font-semibold tabular-nums">{installs ? formatCount(installs.total) : loading ? <span className="text-muted-foreground">…</span> : <Absent title="No phone has checked in on this build yet" />}</td>
+      <td className="px-4 py-3 text-right tabular-nums text-muted-foreground">{installs ? formatCount(installs.active24h) : <Absent />}</td>
       <td className="px-4 py-3">
         {latest ? (
           <span className="block">
@@ -315,16 +315,16 @@ function VersionRowView({ row, split, loading, onOpen }: { row: VersionRow; spli
               health={latest.delivery ? healthOf(latest.delivery) : latest.patch.rolledBack ? "rolledBack" : "silent"}
               suffix={` · #${latest.patch.number}`}
             />
-            <span className="mt-0.5 block text-xs text-[#8d8d93]">
+            <span className="mt-0.5 block text-xs text-muted-foreground">
               {row.patches.live} live{row.patches.rolledBack ? ` · ${row.patches.rolledBack} rolled back` : ""}
             </span>
           </span>
         ) : (
-          <span className="text-[#8d8d93]">None</span>
+          <span className="text-muted-foreground">None</span>
         )}
       </td>
       <td className="px-3 py-3 text-right">
-        <ChevronRight className="ml-auto size-4 text-[#b1b1b5]" aria-hidden="true" />
+        <ChevronRight className="ml-auto size-4 text-muted-foreground" aria-hidden="true" />
       </td>
     </tr>
   );

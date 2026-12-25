@@ -1,68 +1,61 @@
-
 import { useInView } from "framer-motion";
 import { useRef, useState } from "react";
+import { ChevronRight, Fingerprint, RotateCcw, ScanLine, GitBranch } from "lucide-react";
 import { GuardVisual, RollbackVisual, SignedVisual, VersionVisual } from "./safety-visuals";
 
 const FEATURES = [
-  { key: "rollback", title: "Automatic rollback", body: "If a patch keeps the app from starting, the phone returns to the last good version by itself. You can also roll back everyone with one command.", Visual: RollbackVisual, x: 0, y: 0 },
-  { key: "signed", title: "Signed and bound", body: "The phone checks the Ed25519 signature, the SHA-256, and that the patch belongs to this exact build and channel. If a check fails, the patch is not used.", Visual: SignedVisual, x: 700, y: -140 },
-  { key: "guards", title: "Refused early", body: "If your app or your change can’t be patched safely, the CLI stops and says why, before anything is published.", Visual: GuardVisual, x: 1400, y: 20 },
-  { key: "versions", title: "Exact Flutter versions", body: "A patch is built with the same engine and Dart revision as its release, recorded in soroq.lock.", Visual: VersionVisual, x: 2100, y: -120 },
+  {
+    title: "Automatic rollback",
+    body: "If a new patch prevents launch, the device returns to its last working version. You can also roll back the rollout from the CLI.",
+    Visual: RollbackVisual,
+    Icon: RotateCcw,
+  },
+  {
+    title: "On-device verification",
+    body: "The app checks the Ed25519 signature, file digest, build and channel. If any check fails, it keeps running the current code.",
+    Visual: SignedVisual,
+    Icon: Fingerprint,
+  },
+  {
+    title: "Compatibility checks",
+    body: "The CLI checks the project and rejects unsupported changes, such as native plugins or new assets, before publishing.",
+    Visual: GuardVisual,
+    Icon: ScanLine,
+  },
+  {
+    title: "Pinned toolchain",
+    body: "Soroq records the exact Flutter engine and Dart revision in soroq.lock so each patch uses the same tools as the original build.",
+    Visual: VersionVisual,
+    Icon: GitBranch,
+  },
 ];
 
-const STAGE_LIGHT = "radial-gradient(70% 55% at 50% 0%, rgb(255 255 255 / 0.06), transparent), radial-gradient(50% 45% at 50% 100%, rgb(93 227 255 / 0.06), transparent)";
-
 export function SafetyShelf() {
-  const [active, setActive] = useState("rollback");
+  const [active, setActive] = useState(0);
   const ref = useRef(null);
-  const inView = useInView(ref, { once: true, amount: 0.4 });
-  const current = FEATURES.find((f) => f.key === active)!;
-
+  const inView = useInView(ref, { once: true, amount: 0.32 });
   return (
-    <div ref={ref} className="grid gap-6 md:grid-cols-[1fr_1.6fr]">
-      <ul className="space-y-1">
-        {FEATURES.map((f) => {
-          const on = f.key === active;
-          return (
-            <li key={f.key}>
-              <button
-                onMouseEnter={() => setActive(f.key)}
-                onClick={() => setActive(f.key)}
-                aria-pressed={on}
-                className={`w-full rounded-xl px-4 py-3.5 text-left transition-[background-color,box-shadow] duration-150 ease-out ${
-                  on ? "bg-white/[0.06] shadow-ring-dark-strong" : "hover:bg-white/[0.03]"
-                }`}
-              >
-                <span className={`font-medium ${on ? "text-white" : "text-zinc-300"}`}>{f.title}</span>
-                <span className={`mt-1.5 block text-sm ${on ? "text-zinc-400" : "text-zinc-500"}`}>{f.body}</span>
-              </button>
-            </li>
-          );
-        })}
-      </ul>
-
-      <div className="relative min-h-[420px] overflow-hidden rounded-2xl bg-[#212126] shadow-[inset_0_1px_0_rgb(255_255_255/0.025),inset_0_0_0_1px_rgb(255_255_255/0.025)]">
-        <div aria-hidden className="pointer-events-none absolute inset-0" style={{ background: STAGE_LIGHT }} />
-        <div className="absolute inset-0 [mask-image:radial-gradient(ellipse_75%_75%_at_50%_50%,black_70%,transparent)]">
-          <div
-            className="absolute left-1/2 top-1/2 transition-transform duration-700 ease-[cubic-bezier(0.32,0.72,0,1)]"
-            style={{ transform: `translate(${-current.x}px, ${-current.y}px)` }}
-          >
-            {FEATURES.map((f) => (
-              <div
-                key={f.key}
-                inert={f.key !== active}
-                data-on={inView && f.key === active}
-                style={{ left: f.x, top: f.y }}
-                className={`absolute h-[380px] w-[min(600px,82vw)] -translate-x-1/2 -translate-y-1/2 transition-opacity duration-500 ${
-                  f.key === active ? "opacity-100" : "opacity-40"
-                }`}
-              >
-                <f.Visual />
-              </div>
-            ))}
+    <div className="safeguards">
+      <div className="safety-options" role="group" aria-label="Release safeguards">
+        {FEATURES.map(({ title, Icon, body }, i) => (
+          <button key={title} onClick={() => setActive(i)} aria-pressed={active === i}>
+            <Icon size={19} />
+            <span>
+              {title}
+              <span className="safety-detail">
+                <span>{body}</span>
+              </span>
+            </span>
+            <ChevronRight size={17} />
+          </button>
+        ))}
+      </div>
+      <div className="safety-stage" ref={ref}>
+        {FEATURES.map(({ title, Visual }, i) => (
+          <div key={title} data-on={inView && active === i} inert={i !== active}>
+            <Visual />
           </div>
-        </div>
+        ))}
       </div>
     </div>
   );

@@ -1,6 +1,6 @@
 // Soroq docs shell — "precision release field manual".
 // Warm off-white reading surface, deep-ink text, monospace code, signal colors
-// (green=verified, amber=staged, red=rollback, blue=nav). Persistent grouped
+// (green=verified, amber=staged, red=rollback, mint=nav). Persistent grouped
 // left nav, Cmd+K search, Android|iOS platform selector, right "On this page",
 // mobile drawer, breadcrumb, prev/next, deep-linkable headings, typed callouts,
 // and platform-specific code tabs. A single readable reading column.
@@ -94,11 +94,11 @@ const TONE: Record<
   { border: string; bg: string; icon: string; Icon: typeof Info; label: string }
 > = {
   note: { border: "border-l-blueprint", bg: "bg-blueprint/[0.08]", icon: "text-blueprint", Icon: Info, label: "Note" },
-  warning: { border: "border-l-[#d9a441]", bg: "bg-warning/25", icon: "text-[#b7791f]", Icon: AlertCircle, label: "Warning" },
+  warning: { border: "border-l-[#d9a441]", bg: "bg-warning/10", icon: "text-warning-foreground", Icon: AlertCircle, label: "Warning" },
   experimental: { border: "border-l-violet", bg: "bg-violet/[0.1]", icon: "text-violet", Icon: FlaskConical, label: "Experimental" },
   device: { border: "border-l-coral", bg: "bg-coral/[0.08]", icon: "text-coral", Icon: Smartphone, label: "Device only" },
   verified: { border: "border-l-signal", bg: "bg-signal/[0.1]", icon: "text-signal", Icon: CheckCircle2, label: "Verified" },
-  staged: { border: "border-l-[#d9a441]", bg: "bg-warning/20", icon: "text-[#b7791f]", Icon: Layers, label: "Staged" },
+  staged: { border: "border-l-[#d9a441]", bg: "bg-warning/10", icon: "text-warning-foreground", Icon: Layers, label: "Staged" },
   rollback: { border: "border-l-destructive", bg: "bg-destructive/[0.08]", icon: "text-destructive", Icon: RotateCcw, label: "Rollback" },
 };
 
@@ -340,7 +340,7 @@ function SearchPalette({ open, onClose }: { open: boolean; onClose: () => void }
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-start justify-center bg-primary/40 px-4 pt-[12vh] backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-start justify-center bg-black/65 px-4 pt-[12vh] backdrop-blur-sm"
       onClick={onClose}
     >
       <div
@@ -351,6 +351,7 @@ function SearchPalette({ open, onClose }: { open: boolean; onClose: () => void }
           <Search className="size-4 text-muted-foreground" />
           <input
             autoFocus
+            aria-label="Search the docs"
             value={q}
             onChange={(e) => setQ(e.target.value)}
             onKeyDown={(e) => {
@@ -402,8 +403,8 @@ function SearchButton({ onOpen }: { onOpen: () => void }) {
       className="focus-ring inline-flex items-center gap-2 rounded-lg border border-primary/12 bg-card px-3 py-1.5 text-sm text-muted-foreground transition-colors hover:bg-secondary/60"
     >
       <Search className="size-3.5" />
-      <span className="hidden sm:inline">Search</span>
-      <kbd className="hidden rounded border border-primary/15 px-1.5 font-mono text-[0.6rem] sm:inline">⌘K</kbd>
+      <span className="sr-only sm:not-sr-only">Search<span className="sr-only"> the docs</span></span>
+      <kbd aria-hidden="true" className="hidden rounded border border-primary/15 px-1.5 font-mono text-[0.6rem] sm:inline">⌘K</kbd>
     </button>
   );
 }
@@ -507,7 +508,7 @@ export function DocsShell({
 
         <div className="mx-auto flex max-w-[88rem] gap-8 px-4 sm:px-6">
           {/* left nav (desktop) */}
-          <aside className="sticky top-14 hidden h-[calc(100vh-3.5rem)] w-56 shrink-0 overflow-y-auto py-8 lg:block">
+          <aside aria-label="Documentation navigation" className="sticky top-14 hidden h-[calc(100vh-3.5rem)] w-56 shrink-0 overflow-y-auto py-8 lg:block">
             <LeftNav activeSlug={activeSlug} />
           </aside>
 
@@ -515,7 +516,7 @@ export function DocsShell({
           <div className="flex min-w-0 flex-1 gap-8">
             <main className="min-w-0 flex-1 py-8">{children}</main>
             {toc && toc.length > 0 ? (
-              <aside className="sticky top-14 hidden h-[calc(100vh-3.5rem)] w-52 shrink-0 overflow-y-auto py-10 xl:block">
+              <aside aria-label="On this page" className="sticky top-14 hidden h-[calc(100vh-3.5rem)] w-52 shrink-0 overflow-y-auto py-10 xl:block">
                 <p className="text-xs font-medium text-muted-foreground">
                   On this page
                 </p>
@@ -543,7 +544,7 @@ export function DocsShell({
         {/* mobile drawer */}
         {drawer ? (
           <div className="fixed inset-0 z-50 lg:hidden" onClick={() => setDrawer(false)}>
-            <div className="absolute inset-0 bg-primary/40 backdrop-blur-sm" />
+            <div className="absolute inset-0 bg-black/65 backdrop-blur-sm" />
             <div
               className="absolute left-0 top-0 h-full w-72 max-w-[82vw] overflow-y-auto border-r border-primary/10 bg-page p-5"
               onClick={(e) => e.stopPropagation()}

@@ -239,7 +239,7 @@ export function CliLogin() {
                 <button
                   type="button"
                   onClick={handleSignIn}
-                  className="mt-4 w-full rounded-lg bg-primary px-4 py-2.5 text-sm font-medium text-primary-foreground focus-ring hover:opacity-90"
+                  className="mt-4 w-full rounded-lg bg-brand px-4 py-2.5 text-sm font-medium text-primary-foreground focus-ring hover:opacity-90"
                 >
                   Continue with Google
                 </button>
@@ -247,7 +247,7 @@ export function CliLogin() {
             ) : (
               <div className="mt-6">
                 {mismatch ? (
-                  <div className="mb-4 rounded-xl border border-warning/50 bg-warning/20 p-3 text-sm">
+                  <div className="mb-4 rounded-xl border border-warning/50 bg-warning/10 p-3 text-sm">
                     <p className="font-medium text-warning-foreground">
                       You are signed in as {user.email}, not the requested {params.emailHint}.
                     </p>
@@ -269,7 +269,7 @@ export function CliLogin() {
                     type="button"
                     onClick={handleContinue}
                     disabled={phase === "authorizing" || phase === "redirecting"}
-                    className="flex-1 rounded-lg bg-primary px-4 py-2.5 text-sm font-medium text-primary-foreground focus-ring hover:opacity-90 disabled:opacity-60"
+                    className="flex-1 rounded-lg bg-brand px-4 py-2.5 text-sm font-medium text-primary-foreground focus-ring hover:opacity-90 disabled:opacity-60"
                   >
                     {phase === "authorizing" || phase === "redirecting" ? "Authorizing…" : "Continue"}
                   </button>

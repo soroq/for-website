@@ -6,17 +6,13 @@
 // The facts here follow docs/cli-quickstart.md, docs/STATE.md and
 // docs/ios-production-boundary.md of the engine repository.
 
-import { PRODUCT } from "@/lib/productConstants";
+import { installCommand, PRODUCT } from "@/lib/productConstants";
 import type { DocPage, NavGroup } from "./types";
 
 const API = PRODUCT.apiBaseUrl;
 const FLUTTER = PRODUCT.flutterVersion;
 
-// Public installer + PATH + version check. One canonical block reused across
-// pages so the install story never diverges.
-export const installCommand = `${PRODUCT.installCommand}
-export PATH="$HOME/.soroq/bin:$PATH"
-soroq version`;
+export { installCommand };
 
 // slug(heading) -> stable, deep-linkable anchor.
 export function anchorFor(heading: string): string {
