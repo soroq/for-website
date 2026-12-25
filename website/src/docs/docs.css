@@ -8,7 +8,7 @@
   top: -100px;
   left: 16px;
   padding: 10px;
-  background: white;
+  background: var(--background);
 }
 .skip-doc:focus {
   top: 12px;
@@ -21,7 +21,7 @@
   position: sticky;
   top: 0;
   z-index: 30;
-  background: #fff;
+  background: var(--background);
   border-bottom: 1px solid var(--border);
 }
 .docs-header .manual-width {
@@ -36,7 +36,7 @@
   align-items: center;
   gap: 22px;
 }
-.docs-tools button {
+.docs-tools button:not(.theme-switch) {
   min-width: 184px;
   min-height: 37px;
 }
@@ -102,13 +102,10 @@
 .guide-intro > div {
   padding-block: 22px 38px;
 }
-.guide-intro img {
-  width: 100%;
+.guide-intro .stack-print {
   max-width: 338px;
   align-self: end;
   justify-self: end;
-  filter: saturate(0.75);
-  mask: linear-gradient(to right, transparent, #000 12%, #000 92%, transparent);
 }
 .guide-intro p,
 .install-guide > p:first-of-type {
@@ -174,7 +171,7 @@
   color: var(--foreground);
   font-weight: 500;
   text-decoration: underline;
-  text-decoration-color: #c3c6cb;
+  text-decoration-color: var(--control-hover);
   text-underline-offset: 4px;
 }
 .guide-list ul {
@@ -221,7 +218,7 @@
   .guide-intro > div {
     padding: 10px 0 26px;
   }
-  .guide-intro img {
+  .guide-intro .stack-print {
     display: none;
   }
   .platform-guides {
@@ -250,7 +247,7 @@
   .docs-tools {
     gap: 14px;
   }
-  .docs-tools button {
+  .docs-tools button:not(.theme-switch) {
     min-width: auto;
     padding-inline: 10px;
   }
@@ -268,5 +265,20 @@
   }
   .manual pre code {
     font-size: 12px;
+  }
+}
+
+.docs-tools .theme-switch {
+  margin-inline: -6px;
+}
+@media (max-width: 360px) {
+  .docs-header .manual-width {
+    gap: 6px;
+  }
+  .docs-header .product-brand img {
+    width: 85px;
+  }
+  .docs-tools {
+    gap: 10px;
   }
 }

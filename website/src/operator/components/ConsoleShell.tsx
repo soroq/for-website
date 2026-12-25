@@ -24,6 +24,7 @@ import {
 import { Brand } from "@/shared/Brand";
 import { Overlay } from "@/shared/Overlay";
 import { CommandBlock, CopyButton } from "@/shared/primitives";
+import { ThemeToggle } from "@/shared/ThemeToggle";
 import { siteLinks } from "@/shared/siteLinks";
 import "@/console/console.css";
 import { compareVersionsDesc } from "@/console/model";
@@ -430,6 +431,7 @@ export function ConsoleSidebar({
           <Menu size={20} />
         </button>
         <Brand area="Console" />
+        <ThemeToggle />
       </div>
       <div className="hidden min-h-0 flex-1 flex-col lg:flex">{navigation}</div>
       {menuOpen && (
@@ -494,7 +496,7 @@ export function ConsoleTopBar({
         className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-border bg-card px-2.5 py-1 text-xs text-secondary-foreground"
         title={live ? "The control plane answered its health check" : "Control plane health not confirmed"}
       >
-        <span className={`size-1.5 rounded-full ${live ? "bg-[#2f7d4f]" : apiState === "error" ? "bg-[#c0392b]" : "bg-[#b8b8be]"}`} />
+        <span className={`size-1.5 rounded-full ${live ? "bg-[var(--status-dot)]" : apiState === "error" ? "bg-[#c0392b]" : "bg-[#b8b8be]"}`} />
         {live ? "Live" : apiState === "error" ? "Unreachable" : "Checking"}
       </span>
       <Button

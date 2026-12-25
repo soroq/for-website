@@ -1,4 +1,5 @@
 import { ArrowRight } from "lucide-react";
+import { StackPrint } from "@/shared/StackPrint";
 import { CommandBlock } from "@/shared/primitives";
 import { PRODUCT, installCommand } from "@/lib/productConstants";
 import { DocsShell } from "@/docs/DocsLayout";
@@ -20,7 +21,7 @@ export function DocsHome() {
               Get started <ArrowRight size={17} />
             </a>
           </div>
-          <img alt="" width="1254" height="1254" src="/patch-stack.webp" />
+          <StackPrint decorative />
         </section>
         <div className="platform-guides">
           <a href="/android-quickstart" className="focus-ring">

@@ -121,7 +121,7 @@ export function RollbackPage({
   return (
     <div className="grid gap-4">
       {done ? (
-        <div className="flex items-start gap-3 rounded-lg border border-[#2f7d4f]/30 bg-signal/10 px-4 py-3">
+        <div className="flex items-start gap-3 rounded-lg border border-signal/30 bg-signal/10 px-4 py-3">
           <CheckCircle2 className="mt-0.5 size-5 shrink-0 text-signal" />
           <div>
             <p className="text-sm font-semibold text-signal">Patch #{done.number} is rolled back</p>

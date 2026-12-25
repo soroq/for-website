@@ -1,5 +1,5 @@
 .entry {
-  --line: #e5e6e9;
+  --line: var(--hairline);
   --dim: var(--muted-foreground);
   --ink: var(--foreground);
   min-height: 100dvh;
@@ -24,7 +24,7 @@
 }
 .entry header .site-link {
   padding: 8px 14px;
-  border: 1px solid #d7d9df;
+  border: 1px solid var(--control-line);
   border-radius: 8px;
 }
 .entry footer {
@@ -96,7 +96,7 @@
   color: var(--ink);
   text-decoration: underline;
   text-underline-offset: 3px;
-  text-decoration-color: #b0b3bc;
+  text-decoration-color: var(--control-hover);
 }
 .entry-help a:hover {
   color: var(--brand);
@@ -155,5 +155,29 @@
   }
   .entry footer {
     font-size: 13px;
+  }
+}
+
+.entry header .theme-switch {
+  margin-left: auto;
+  margin-right: -12px;
+}
+@media (max-width: 480px) {
+  .entry header div.entry-width {
+    gap: 8px;
+  }
+  .entry header .theme-switch {
+    margin-right: 0;
+  }
+  .entry header .site-link {
+    padding-inline: 10px;
+  }
+}
+@media (max-width: 355px) {
+  .entry header .product-brand img {
+    width: 82px;
+  }
+  .entry header .site-link svg {
+    display: none;
   }
 }

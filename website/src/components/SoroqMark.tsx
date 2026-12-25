@@ -14,11 +14,21 @@ export function SoroqMark({ className }: { className?: string }) {
 
 export function Wordmark() {
   return (
-    <img
-      src="/assets/brand/soroq-horizontal.svg"
-      width="126"
-      height="36"
-      alt="Soroq"
-    />
+    <>
+      <img
+        className="show-on-light"
+        src="/assets/brand/soroq-horizontal.svg"
+        width="126"
+        height="36"
+        alt="Soroq"
+      />
+      <img
+        className="show-on-dark"
+        src="/assets/brand/soroq-horizontal-dark.svg"
+        width="126"
+        height="36"
+        alt="Soroq"
+      />
+    </>
   );
 }

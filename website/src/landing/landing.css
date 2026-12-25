@@ -189,8 +189,8 @@
 }
 .setup-panel {
   min-width: 0;
-  border: 1px solid #dddfe4;
-  background: #fff;
+  border: 1px solid var(--line);
+  background: var(--card);
   border-radius: 12px;
 }
 .step-list {
@@ -255,7 +255,7 @@
 .setup-command select {
   border: 1px solid var(--line);
   border-radius: 6px;
-  background: white;
+  background: var(--card);
   color: var(--soft);
   padding: 5px 8px;
   cursor: pointer;

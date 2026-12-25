@@ -61,6 +61,9 @@ export function OperatorConsolePage() {
     if (window.location.hostname === "127.0.0.1") {
       const url = new URL(window.location.href);
       url.hostname = "localhost";
+      // The two loopback hosts cannot share the preview's preference cookie.
+      const choice = document.documentElement.dataset.themeChoice;
+      if (choice) url.searchParams.set("theme", choice);
       window.location.replace(url.toString());
     }
   }, []);

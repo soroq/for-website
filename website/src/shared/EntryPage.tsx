@@ -1,6 +1,7 @@
 import { ArrowUpRight } from "lucide-react";
 import type { ReactNode } from "react";
 import { Brand } from "./Brand";
+import { ThemeToggle } from "@/shared/ThemeToggle";
 import { siteLinks } from "./siteLinks";
 import { PatchStack } from "@/landing/patch-stack";
 import { PRODUCT } from "@/lib/productConstants";
@@ -12,6 +13,7 @@ export function EntryPage({ area, children }: { area?: "Console" | "CLI"; childr
       <header>
         <div className="entry-width">
           <Brand area={area} />
+          <ThemeToggle />
           <a href={siteLinks.docs} className="site-link focus-ring">
             Docs <ArrowUpRight />
           </a>

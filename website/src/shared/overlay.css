@@ -2,7 +2,7 @@ html:has(.sheet[open]) {
   overflow: hidden;
 }
 .sheet {
-  background: white;
+  background: var(--popover);
   border-radius: 14px;
   color: var(--foreground);
   max-height: 80dvh;
@@ -30,7 +30,7 @@ html:has(.sheet[open]) {
 .sheet-heading {
   position: sticky;
   top: 0;
-  background: #fff;
+  background: var(--popover);
   z-index: 2;
   display: flex;
   align-items: center;
@@ -48,4 +48,8 @@ html:has(.sheet[open]) {
 }
 .sheet-heading button:hover {
   background: var(--muted);
+}
+
+[data-theme="dark"] .sheet::backdrop {
+  background: rgb(0 0 0 / 60%);
 }

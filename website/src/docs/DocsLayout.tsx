@@ -21,6 +21,7 @@ import {
 
 import { Brand } from "@/shared/Brand";
 import { Overlay } from "@/shared/Overlay";
+import { ThemeToggle } from "@/shared/ThemeToggle";
 import { siteLinks } from "@/shared/siteLinks";
 import "./docs.css";
 import { PRODUCT } from "@/lib/productConstants";
@@ -522,6 +523,7 @@ export function DocsShell({
             </a>
             <div className="docs-tools">
               <SearchButton onOpen={() => setSearch(true)} />
+              <ThemeToggle />
               <a href={siteLinks.console} className="site-link focus-ring">
                 Console <ArrowUpRight />
               </a>

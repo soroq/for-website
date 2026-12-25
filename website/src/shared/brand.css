@@ -18,7 +18,7 @@
   line-height: 1.1;
   padding-left: 15px;
   margin-left: 15px;
-  border-left: 1px solid #d7d9df;
+  border-left: 1px solid var(--control-line);
   color: var(--secondary-foreground);
 }
 .product-brand a:hover {
@@ -51,7 +51,7 @@
   justify-content: center;
   gap: 12px;
   background: var(--foreground);
-  color: #fff;
+  color: var(--primary-foreground);
   border-radius: 8px;
   font-weight: 540;
   font-size: 15px;
@@ -59,7 +59,7 @@
   transition: background-color 0.16s;
 }
 .ink-button:hover:not(:disabled) {
-  background: #34363b;
+  background: var(--primary-hover);
 }
 .ink-button:disabled {
   opacity: 0.55;

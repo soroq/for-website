@@ -1,6 +1,7 @@
 import { useInView } from "framer-motion";
 import { Pause, Play } from "lucide-react";
 import { useRef, useState } from "react";
+import { StackPrint } from "@/shared/StackPrint";
 import "./patch-stack.css";
 
 // Draw the update along the guides in the original print. Keeping the
@@ -11,13 +12,7 @@ export function PatchStack() {
   const visible = useInView(ref);
   return (
     <div ref={ref} className="stack" data-paused={paused || !visible}>
-      <img
-        src="/patch-stack.webp"
-        width="1254"
-        height="1254"
-        fetchPriority="high"
-        alt="A Flutter update passes through Soroq to the app, above a wireframe mountain range."
-      />
+      <StackPrint />
       <svg viewBox="0 0 1254 1254" aria-hidden="true">
         {[318, 934].map((x) => (
           <g key={x}>

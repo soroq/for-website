@@ -1,6 +1,7 @@
 import tailwindcss from "@tailwindcss/vite";
 import react from "@vitejs/plugin-react";
 import path from "node:path";
+import { readFileSync } from "node:fs";
 import { defineConfig, type PreviewServer, type ViteDevServer } from "vite";
 
 // Match the CLI's clean URL in vercel.json, preserving the login query.
@@ -21,6 +22,13 @@ export default defineConfig({
   plugins: [
     react(),
     tailwindcss(),
+    {
+      name: "soroq-theme",
+      transformIndexHtml() {
+        const script = readFileSync(path.resolve(__dirname, "website/src/shared/theme-init.js"), "utf8");
+        return [{ tag: "script", children: script, injectTo: "head" }];
+      },
+    },
     {
       name: "soroq-login-route",
       configureServer: localLoginRoute,

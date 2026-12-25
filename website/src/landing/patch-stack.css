@@ -7,17 +7,9 @@
   aspect-ratio: 1;
   isolation: isolate;
 }
-.stack img,
 .stack > svg {
-  display: block;
   width: 100%;
   height: 100%;
-}
-.stack img {
-  filter: saturate(0.75);
-  mask-image: linear-gradient(to right, transparent, #000 12%, #000 93%, transparent);
-}
-.stack > svg {
   position: absolute;
   inset: 0;
   fill: var(--brand);
@@ -25,7 +17,7 @@
 }
 .stack .packet {
   opacity: 0;
-  stroke: #fff;
+  stroke: var(--background);
   stroke-width: 3.5;
   animation: transfer var(--cycle) ease-in-out infinite;
 }
@@ -105,11 +97,11 @@
   height: 34px;
   border: 1px solid var(--line);
   border-radius: 50%;
-  background: #ffffffed;
+  background: color-mix(in srgb, var(--background) 94%, transparent);
   color: var(--dim);
 }
 .motion-control:hover {
-  background: #f5f7fa;
+  background: var(--muted);
   color: var(--ink);
 }
 @media (prefers-reduced-motion: reduce) {

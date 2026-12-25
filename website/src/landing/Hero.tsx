@@ -1,3 +1,4 @@
+import { ThemeToggle } from "@/shared/ThemeToggle";
 import { siteLinks } from "@/shared/siteLinks";
 import { useEffect, useRef, useState } from "react";
 import { ArrowRight, ArrowUpRight, CirclePlay, Menu, X } from "lucide-react";
@@ -82,6 +83,7 @@ export function Header() {
           ))}
         </div>
         <div className="account">
+          <ThemeToggle />
           <a className="action compact" href={siteLinks.console}>
             Sign in <ArrowUpRight size={16} />
           </a>

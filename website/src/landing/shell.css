@@ -1,12 +1,11 @@
 .site {
   --ink: var(--foreground);
-  --line: #e5e6e9;
-  --dim: #585d66;
-  --soft: #373b43;
-  --paper: #f8f9fa;
+  --line: var(--hairline);
+  --dim: var(--muted-foreground);
+  --soft: var(--secondary-foreground);
   --mono: "Geist Mono Variable", ui-monospace, monospace;
   --header: 76px;
-  background: #fff;
+  background: var(--background);
   color: var(--ink);
   overflow: clip;
   letter-spacing: -0.01em;
@@ -34,7 +33,7 @@
   position: fixed;
   top: -100px;
   padding: 12px;
-  background: white;
+  background: var(--background);
   z-index: 50;
 }
 .site .skip:focus {
@@ -45,7 +44,7 @@
   position: sticky;
   top: 0;
   z-index: 20;
-  background: white;
+  background: var(--background);
   border-bottom: 1px solid var(--line);
 }
 .mast nav,
@@ -57,6 +56,9 @@
 .account {
   display: flex;
   align-items: center;
+}
+.account {
+  gap: 13px;
 }
 .mast nav {
   height: var(--header);
@@ -81,7 +83,7 @@
   padding-block: 12px;
 }
 .links svg {
-  color: #747884;
+  color: var(--dim);
 }
 .links a:hover,
 .links a[aria-current],
@@ -96,8 +98,8 @@
   gap: 10px;
   min-height: 48px;
   padding: 0 21px;
-  border: 1px solid #d7d9df;
-  background: #fff;
+  border: 1px solid var(--control-line);
+  background: var(--background);
   color: var(--ink);
   border-radius: 8px;
   font-size: 15px;
@@ -113,18 +115,18 @@
 }
 .site .action:hover {
   background: var(--paper);
-  border-color: #b7bcc4;
+  border-color: var(--control-hover);
 }
 .site .action:active {
   transform: translateY(1px);
 }
 .site .primary {
   background: var(--ink);
-  color: #fff;
+  color: var(--primary-foreground);
   border-color: transparent;
 }
 .site .primary:hover {
-  background: #34363b;
+  background: var(--primary-hover);
   border-color: transparent;
 }
 .site .action svg,
@@ -192,12 +194,12 @@
   gap: 7px;
 }
 .platforms a:last-child {
-  border-left: 1px solid #d5d7db;
+  border-left: 1px solid var(--control-line);
   line-height: 1.15;
   padding-left: 20px;
 }
 .safeguards {
-  background: #fafafb;
+  background: var(--page);
   border-block: 1px solid var(--line);
 }
 .safeguards .frame {
@@ -210,7 +212,7 @@
   align-items: start;
   gap: 16px;
   padding-inline: 9%;
-  border-left: 1px solid #dedfe3;
+  border-left: 1px solid var(--line);
 }
 .safeguards article:first-child {
   border: 0;
@@ -284,7 +286,7 @@
     position: absolute;
     inset: 100% 0 auto;
     padding: 0 6% 15px;
-    background: white;
+    background: var(--background);
     border-bottom: 1px solid var(--line);
   }
   .links a {
@@ -325,7 +327,10 @@
     width: min(87%, 520px);
   }
   .mast nav {
-    gap: 14px;
+    gap: 10px;
+  }
+  .account {
+    gap: 9px;
   }
   .site .compact {
     font-size: 13px;
@@ -388,6 +393,18 @@
   }
 }
 @media (max-width: 360px) {
+  .mast nav {
+    gap: 6px;
+  }
+  .account {
+    gap: 4px;
+  }
+  .site .compact {
+    padding-inline: 9px;
+  }
+  .wordmark img {
+    width: 94px;
+  }
   .actions {
     gap: 14px;
   }

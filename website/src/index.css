@@ -46,6 +46,12 @@
 
 :root {
   color-scheme: light;
+  --hairline: #e5e6e9;
+  --control-line: #d7d9df;
+  --control-hover: #b7bcc4;
+  --primary-hover: #34363b;
+  --paper: #f8f9fa;
+  --status-dot: #2f7d4f;
   --radius: 0.625rem;
   --brand: #1947ce;
   --background: #fff;
@@ -80,6 +86,73 @@
   --electric: var(--brand);
 }
 
+/* Soft charcoal, cool gray text and blue ink. Keep the tonal steps small
+   across page, panels and code while giving text and controls high contrast. */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --background: #101114;
+  --page: #15161a;
+  --paper: #16171b;
+  --card: #191a1f;
+  --popover: #1c1d22;
+  --foreground: #f2f3f6;
+  --muted-foreground: #aeb1bc;
+  --secondary-foreground: #d1d3dc;
+  --muted: #1c1d23;
+  --secondary: #26282f;
+  --brand: #8aa9ff;
+  --accent: #202b45;
+  --border: #ffffff23;
+  --input: #ffffff47;
+  --hairline: #2a2c33;
+  --control-line: #3e4049;
+  --control-hover: #626673;
+  --primary-hover: #dce0ed;
+  --signal: #a0bcff;
+  --success: #a0bcff;
+  --status-dot: #809fff;
+  --destructive: #ff9990;
+  --warning: #f3bf64;
+  --warning-foreground: #f2c986;
+  --violet: #c8b8ff;
+  --violet-soft: #2b253c;
+}
+
+:root[data-theme="dark"] .show-on-light,
+:root:not([data-theme="dark"]) .show-on-dark {
+  display: none;
+}
+
+.theme-switch {
+  display: inline-grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  flex: none;
+  border-radius: 8px;
+  color: var(--muted-foreground);
+  transition:
+    background-color 160ms,
+    color 160ms;
+}
+.theme-switch:hover {
+  background: var(--muted);
+  color: var(--foreground);
+}
+.theme-switch svg {
+  stroke-width: 1.65;
+}
+.theme-switch:active svg {
+  transform: scale(0.9);
+}
+::view-transition-group(root) {
+  animation-duration: 180ms;
+}
+:root[data-theme="dark"] ::selection {
+  color: #fff;
+  background: #3456a4;
+}
+
 @layer base {
   * {
     @apply border-border outline-ring/50;
@@ -109,6 +182,13 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto }
-  *, *::before, *::after { animation: none !important; transition: none !important }
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
 }
