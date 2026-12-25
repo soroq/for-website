@@ -40,7 +40,7 @@ jobs:
           docker image ls soroq-website:test
           docker run -d --name website -p 127.0.0.1:3000:3000 soroq-website:test
           trap 'docker logs website && docker rm -f website' EXIT
-          curl --retry 10 --retry-connrefused --retry-delay 1 -fsS http://127.0.0.1:3000/ -o /dev/null
+          curl --retry 10 --retry-all-errors --retry-delay 1 --max-time 5 -fsS http://127.0.0.1:3000/ -o /dev/null
           for path in docs getting-started operator cli/login patch-stack.webp search-index.json; do
             curl -fsS "http://127.0.0.1:3000/$path" -o /dev/null
           done
