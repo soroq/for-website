@@ -1,34 +1,11 @@
-# Shroq Brand Assets
+# Soroq logo
 
-This logo system is built around the current product truth: Shroq/Soroq is a Flutter OTA release-control platform focused on patches, rollback, and operator confidence.
+Two matching layers form an S. The blue layer represents the patch. Keep the diagonal opening clear at every size.
 
-## Concept
+Use `soroq-horizontal.svg` on light backgrounds and `soroq-horizontal-dark.svg` on dark backgrounds. Both contain outlined Geist lettering and require no fonts. Use the square `soroq-mark` symbol for avatars and compact placements. For single-color printing use the mono or white variant.
 
-- The outer loop is the release cycle: shipped app, patch check, activation, rollback.
-- The check mark is the verified patch path.
-- The amber dot is the "dawn" cue behind the Shroq name and a small signal for a newly available update.
-- The diagonal tail gives the mark a subtle `q` shape, so it can work for both the current repo spelling, `Soroq`, and the requested `Shroq` wordmark while naming settles.
+Leave at least a quarter of the symbol height clear on every side. Use the symbol alone below 112 px of available width. The smallest recommended symbol is 16 px. Prefer SVG on the web. Transparent PNGs are provided for slides and social profiles.
 
-## Files
+Ink #10121B · Cobalt #063DF5 · Light blue #729AFF · White #FFFFFF
 
-- `shroq-mark.svg` - primary app/site mark with rounded-square background.
-- `shroq-symbol.svg` - transparent symbol for places where the background is controlled elsewhere.
-- `shroq-horizontal.svg` - primary Shroq wordmark for light backgrounds.
-- `shroq-horizontal-dark.svg` - Shroq wordmark for dark backgrounds.
-- `soroq-horizontal.svg` - compatibility wordmark for the current repo/site spelling.
-- `shroq-mark-1024.png`, `shroq-mark-512.png`, `shroq-mark-256.png` - ready-to-upload raster exports.
-- `shroq-horizontal-1440.png`, `shroq-horizontal-dark-1440.png`, `soroq-horizontal-1440.png` - raster wordmark exports for decks and social previews.
-- `../../favicon.svg` - website favicon.
-
-## Color Tokens
-
-- Ink: `#102129`
-- Deep teal: `#0B3B3D`
-- Brand teal: `#0B9A83`
-- Bright mint: `#28D2B4`
-- Dawn amber: `#F2B64B`
-- Light mint: `#E9FFF8`
-
-## Usage
-
-Use the mark alone for favicons, app icons, avatars, and compact nav. Use a horizontal wordmark for website headers, pitch decks, docs covers, and social previews. Keep clear space around the mark equal to at least one quarter of its width.
+Older files beginning with shroq are retained for existing links.

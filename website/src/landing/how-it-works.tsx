@@ -14,13 +14,13 @@ const STEPS = [
   {
     title: "Patch",
     body: "Fix the Dart code, then build the patch. Soroq lists exactly what changed.",
-    cmd: "soroq patch --platforms=ios",
+    cmd: "soroq patch --platforms=android",
     out: ["changed patchable (1):", "  package:my_app/cart.dart::Cart::total"],
   },
   {
     title: "Roll out",
     body: "Publish to a small part of your users first.",
-    cmd: "soroq patch --platforms=ios --rollout 10",
+    cmd: "soroq patch --platforms=android --rollout 10",
     out: ["hosted freehand patch published", "  rollout_percent: 10"],
   },
   {
@@ -74,12 +74,12 @@ export function HowItWorks() {
         ))}
       </ol>
 
-      <div className="relative">
+      <div className="relative min-w-0">
         <div className="relative overflow-hidden rounded-xl bg-white shadow-floating">
           <div className="hairline-b border-zinc-100 px-4 py-3">
             <span className="font-mono text-xs text-zinc-400">~/my_flutter_app</span>
           </div>
-          <div ref={ref} className="relative h-40 p-5 font-mono text-[13px] leading-6">
+          <div ref={ref} className="relative min-h-40 [overflow-wrap:anywhere] p-5 font-mono text-[13px] leading-6">
             <TypedLines
               key={active}
               play={inView}
