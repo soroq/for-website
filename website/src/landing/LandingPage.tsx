@@ -12,11 +12,16 @@ const docs = PRODUCT.docsUrl;
 const FAQ = [
   {
     q: "Can I patch an app that’s already in the store?",
-    a: "Only if you built that version with Soroq. For an existing Flutter app, build and ship one new store release with the Soroq CLI. Once users install that release, you can send it compatible Dart fixes.",
+    a: "Yes, once you ship a store release built with Soroq. Users need to install that version before they can receive Dart patches.",
   },
   {
     q: "When will users see a fix?",
-    a: "A device in your rollout downloads the patch while the app runs. The app starts the verified patch on its next launch. An active session keeps running the original code.",
+    a: "The app downloads the patch in the background and verifies it. Your users see the change the next time they open the app.",
+  },
+  {
+    q: "How does the app verify a patch?",
+    a: "The device checks the signature and file digest, then confirms the patch matches its build and channel. If any check fails, the app keeps running the current code.",
+    link: { label: "Read the security model", href: docs + "security-model" },
   },
   {
     q: "How do I limit the first rollout?",
@@ -41,11 +46,10 @@ function Compatibility() {
     <section className="block-section frame" id="patches">
       <div className="section-heading">
         <div>
-          <p className="kicker">Compatibility</p>
           <h2>What can you patch?</h2>
         </div>
         <a className="inline-link" href={docs + "compatibility-limitations"}>
-          Full compatibility guide <ArrowUpRight size={16} />
+          Compatibility guide <ArrowUpRight size={16} />
         </a>
       </div>
       <div className="compare">
@@ -88,20 +92,30 @@ function Questions() {
   return (
     <section className="block-section frame questions" id="faq">
       <div>
-        <p className="kicker">FAQ</p>
-        <h2>Before you ship.</h2>
+        <h2>Common questions</h2>
         <a className="inline-link" href={docs + "before-you-begin"}>
           Check requirements <ArrowUpRight size={16} />
         </a>
       </div>
       <div>
-        {FAQ.map(({ q, a }) => (
+        {FAQ.map(({ q, a, link }) => (
           <details key={q}>
             <summary>
               {q}
               <Plus aria-hidden size={20} />
             </summary>
-            <p>{a}</p>
+            <p>
+              {a}
+              {link && (
+                <>
+                  <br />
+                  <a href={link.href} className="inline-link">
+                    {link.label}
+                    <ArrowUpRight size={15} />
+                  </a>
+                </>
+              )}
+            </p>
           </details>
         ))}
       </div>
@@ -119,7 +133,7 @@ function Footer() {
         <nav aria-label="Footer">
           <a href={docs}>Docs</a>
           <a href={docs + "security-model"}>Security</a>
-          <a href={docs + "product-status"}>Versions</a>
+          <a href={docs + "product-status"}>CLI {PRODUCT.cliVersion}</a>
           <a href={PRODUCT.consoleUrl}>Console</a>
           <a href="https://github.com/soroq">GitHub</a>
         </nav>
@@ -143,12 +157,15 @@ export default function LandingPage() {
       <Header />
       <main id="main">
         <Hero />
+        <SafetyShelf />
         <section className="block-section frame" id="how">
           <div className="section-heading">
             <div>
-              <p className="kicker">Interactive demo</p>
-              <h2>Patch a checkout bug.</h2>
-              <p className="explain">This app misses a $20 discount. Fix it on the next launch.</p>
+              <h2>Try a Flutter patch</h2>
+              <p className="explain">
+                The checkout ignores a $20 discount. Choose a rollout, send the fix, and watch the total
+                change on relaunch.
+              </p>
             </div>
             <a className="inline-link" href={docs + "what-is-soroq"}>
               How Soroq works <ArrowUpRight size={16} />
@@ -156,30 +173,14 @@ export default function LandingPage() {
           </div>
           <HowItWorks />
         </section>
-        <section id="safety" className="band">
-          <div className="frame block-section">
-            <div className="section-heading">
-              <div>
-                <p className="kicker">Safety</p>
-                <h2>What protects each release?</h2>
-              </div>
-              <a className="inline-link" href={docs + "security-model"}>
-                Security model <ArrowUpRight size={16} />
-              </a>
-            </div>
-            <SafetyShelf />
-          </div>
-        </section>
         <Compatibility />
         <Questions />
         <section id="start" className="band">
           <div className="frame block-section setup" id="docs">
             <div>
-              <p className="kicker">Get started</p>
-              <h2>Try Soroq in your app.</h2>
+              <h2>Get started</h2>
               <p className="explain">
-                Check your project locally before you sign in. Soroq installs its own build tools and leaves
-                your Flutter SDK in place.
+                Install the CLI and check your project locally. Your existing Flutter SDK stays in place.
               </p>
               <ul className="requirements">
                 <li>
@@ -193,7 +194,7 @@ export default function LandingPage() {
                 </li>
               </ul>
               <a href={docs + "getting-started"} className="action primary">
-                Open quickstart <ArrowRight size={17} />
+                Read the quickstart <ArrowRight size={17} />
               </a>
             </div>
             <DevSequence />

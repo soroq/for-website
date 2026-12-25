@@ -63,7 +63,7 @@ export function PatchesTable({
       </thead>
       <tbody className="divide-y divide-white/[0.09]">
         {rows.map(({ patch, version, platform, platformRaw, delivery, health }) => (
-          <tr key={patch.id} className="hover:bg-white/5">
+          <tr key={patch.id} className="hover:bg-muted">
             <td className="px-4 py-3">
               <button type="button" className="focus-ring rounded text-left" onClick={() => onInspect(patch.id)}>
                 <span className={`block font-semibold ${patch.rolledBack ? "text-muted-foreground line-through" : ""}`}>#{patch.number}</span>

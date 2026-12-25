@@ -169,7 +169,7 @@ export function RollbackPage({
         </label>
 
         {chosen ? (
-          <dl className="mt-4 grid max-w-2xl gap-px overflow-hidden rounded-md border border-border bg-white/[0.06] sm:grid-cols-3">
+          <dl className="mt-4 grid max-w-2xl gap-px overflow-hidden rounded-md border border-border bg-border sm:grid-cols-3">
             {[
               ["Patch", `#${chosen.patch.number} on ${chosen.version}`],
               ["Devices booted", chosen.delivery?.observed ? formatCount(chosen.delivery.successfulDevices) : "No reports"],

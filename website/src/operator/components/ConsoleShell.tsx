@@ -228,7 +228,7 @@ function NavButton({ item, active, onClick }: { item: NavItem; active: boolean; 
       aria-current={active ? "page" : undefined}
       onClick={onClick}
       className={`focus-ring flex w-auto min-w-0 shrink-0 items-center gap-2.5 whitespace-nowrap rounded-md px-2.5 py-2 lg:w-full text-left text-sm transition lg:shrink ${
-        active ? "bg-accent font-medium text-brand" : "text-secondary-foreground hover:bg-white/5 hover:text-foreground"
+        active ? "bg-accent font-medium text-brand" : "text-secondary-foreground hover:bg-muted hover:text-foreground"
       }`}
     >
       <Icon className="size-4 shrink-0" />
@@ -264,7 +264,7 @@ function AppNavItem({
         onClick={() => onSelectApp(app.id)}
         title={app.name !== app.id ? `${app.name} (${app.id})` : app.id}
         className={`focus-ring flex w-full items-center gap-2.5 rounded-md px-2.5 py-1.5 text-left text-sm transition ${
-          selected ? "bg-white/[0.06] font-medium text-foreground" : "text-secondary-foreground hover:bg-white/5 hover:text-foreground"
+          selected ? "bg-secondary font-medium text-foreground" : "text-secondary-foreground hover:bg-muted hover:text-foreground"
         }`}
       >
         <HealthDot health={health} />
@@ -400,7 +400,7 @@ export function ConsoleSidebar({
               <button
                 type="button"
                 onClick={onSignOut}
-                className="focus-ring grid size-8 shrink-0 place-items-center rounded-md text-muted-foreground hover:bg-white/5 hover:text-foreground"
+                className="focus-ring grid size-8 shrink-0 place-items-center rounded-md text-muted-foreground hover:bg-muted hover:text-foreground"
                 aria-label="Sign out"
                 title="Sign out"
               >
@@ -411,7 +411,7 @@ export function ConsoleSidebar({
                 type="button"
                 onClick={onSignIn}
                 disabled={!configReady}
-                className="focus-ring grid size-8 shrink-0 place-items-center rounded-md text-muted-foreground hover:bg-white/5 hover:text-foreground disabled:opacity-40"
+                className="focus-ring grid size-8 shrink-0 place-items-center rounded-md text-muted-foreground hover:bg-muted hover:text-foreground disabled:opacity-40"
                 aria-label="Sign in"
                 title="Sign in"
               >
@@ -645,7 +645,7 @@ export function AppsHome({
                   <button
                     type="button"
                     onClick={() => onSelectApp(app.id)}
-                    className="focus-ring flex w-full items-center gap-3 px-4 py-2.5 text-left text-sm hover:bg-white/5"
+                    className="focus-ring flex w-full items-center gap-3 px-4 py-2.5 text-left text-sm hover:bg-muted"
                   >
                     <span className="min-w-0 flex-1 truncate">{app.name}</span>
                     {app.name !== app.id ? <span className="hidden truncate font-mono text-xs text-muted-foreground sm:block">{app.id}</span> : null}
@@ -809,7 +809,7 @@ export function PatchHealthPanel({
 
       <section>
         <h2 className="text-base font-semibold">Identity</h2>
-        <dl className="mt-3 grid gap-px overflow-hidden rounded-lg border border-border bg-white/10 sm:grid-cols-2 lg:grid-cols-3">
+        <dl className="mt-3 grid gap-px overflow-hidden rounded-lg border border-border bg-border sm:grid-cols-2 lg:grid-cols-3">
           {identity.map((row) => (
             <div key={row.label} className="min-w-0 bg-card px-4 py-3">
               <dt className="text-xs text-muted-foreground">{row.label}</dt>

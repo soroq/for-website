@@ -2,12 +2,9 @@
   display: grid;
   grid-template-columns: 1.12fr 1fr;
   grid-template-areas: "settings phone" "run phone";
-  background: var(--panel);
-  border: 1px solid #ffffff24;
-  border-radius: 19px;
-  box-shadow:
-    inset 0 1px 0 #fff1,
-    0 15px 38px #0003;
+  background: white;
+  border: 1px solid #dedfe3;
+  border-radius: 13px;
   overflow: hidden;
 }
 .sim-settings {
@@ -44,7 +41,7 @@
   color: var(--brand);
 }
 .segments {
-  background: #080a09;
+  background: var(--paper);
   padding: 3px;
   border: 1px solid var(--line);
   border-radius: 8px;
@@ -58,11 +55,11 @@
   font-weight: 500;
 }
 .segments button[aria-pressed="true"] {
-  background: #252927;
-  color: white;
+  background: white;
+  color: var(--ink);
   box-shadow:
-    0 1px 2px #0005,
-    inset 0 1px 0 #ffffff10;
+    0 1px 2px #0001,
+    0 0 0 1px #13151b12;
 }
 .segments button:hover:enabled {
   color: var(--brand);
@@ -78,15 +75,15 @@
   display: block;
   font: 13px/1.7 var(--mono);
   padding: 7px 14px;
-  color: #ffa49e;
-  background: #ff706a10;
+  color: #9d2e29;
+  background: #fff1ef;
   border-radius: 6px;
   overflow-wrap: anywhere;
 }
 .diff code + code {
   margin-top: 3px;
   color: var(--brand);
-  background: #5edc9112;
+  background: #eff4ff;
 }
 .diff code span {
   margin-right: 10px;
@@ -109,7 +106,7 @@
   height: 30px;
   width: 100%;
   margin: 2px 0 10px;
-  background: linear-gradient(to right, var(--brand) var(--percent), #333a36 var(--percent)) center / 100% 4px
+  background: linear-gradient(to right, var(--brand) var(--percent), #e2e4e8 var(--percent)) center / 100% 4px
     no-repeat;
   accent-color: var(--brand);
   cursor: pointer;
@@ -121,7 +118,7 @@
   border-radius: 50%;
   background: var(--brand);
   box-shadow:
-    0 0 0 4px #82f3b522,
+    0 0 0 4px #1743e014,
     0 2px 5px #0004;
 }
 .rollout input::-moz-range-thumb {
@@ -135,7 +132,7 @@
   gap: 6px;
 }
 .devices i {
-  background: #282e2b;
+  background: #e4e6eb;
   height: 7px;
   border-radius: 2px;
   transition:
@@ -161,12 +158,11 @@
   padding: 20px 5.5% 26px;
   border-top: 1px solid var(--line);
   flex-wrap: wrap;
-  background: #ffffff02;
 }
 .sim-run code {
   width: 100%;
   gap: 10px;
-  color: #e3e7e5;
+  color: var(--soft);
   font: 13px/1.65 var(--mono);
   overflow-wrap: anywhere;
 }
@@ -198,26 +194,19 @@
   place-items: center;
   border-left: 1px solid var(--line);
   position: relative;
-  background: radial-gradient(ellipse at 50% 55%, #21443483, transparent 70%), #0c100e;
+  background: var(--paper);
   padding: 32px;
-}
-.sim-device::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(#9adbb745 1px, transparent 1px) center/16px 16px;
-  mask-image: radial-gradient(closest-side, #000, transparent 150%);
 }
 .handset {
   position: relative;
   width: 245px;
   padding: 14px 16px 34px;
-  background: #141716;
+  background: white;
   box-shadow:
-    0 0 0 5px #050706,
-    0 0 0 6px #585e5a,
-    0 0 0 8px #393d3a,
-    0 22px 32px 10px #0008;
+    0 0 0 5px #222428,
+    0 0 0 6px #696b71,
+    0 0 0 8px #27292c,
+    0 14px 28px 4px #191d3015;
   border-radius: 28px;
   font-size: 13px;
   font-variant-numeric: tabular-nums;
@@ -233,7 +222,7 @@
   bottom: 8px;
   border-radius: 5px;
   left: 32.5%;
-  background: #adb4b0;
+  background: #28292d;
 }
 .phone-status {
   gap: 4px;
@@ -250,7 +239,7 @@
   left: 50%;
   transform: translateX(-50%);
   border-radius: 99px;
-  background: #010201;
+  background: #121212;
   width: 10px;
   height: 10px;
 }
@@ -275,11 +264,11 @@
   left: 12px;
   font-size: 14px;
   font-weight: 580;
-  text-shadow: 0 1px 7px #000;
+  color: white;
 }
 .checkout dl {
   margin-top: 18px;
-  color: #c1c8c4;
+  color: var(--dim);
 }
 .checkout dl div {
   display: flex;
@@ -287,20 +276,24 @@
   margin-top: 9px;
 }
 .checkout dl .order-total {
-  border-top: 1px dashed #ffffff30;
+  border-top: 1px dashed #d2d4db;
   margin-top: 15px;
   padding-top: 12px;
   font-size: 17px;
   font-weight: 600;
-  color: white;
+  color: var(--ink);
 }
 .order-total dd,
 .phone-message {
-  color: #ffaa9d;
+  color: #ac3028;
 }
 [data-phase="patched"] .order-total dd,
 [data-phase="patched"] .phone-message {
   color: var(--brand);
+}
+[data-phase="restored"] .order-total dd,
+[data-phase="restored"] .phone-message {
+  color: var(--soft);
 }
 .order-total dd {
   animation: enter 0.42s ease-out;
@@ -311,14 +304,14 @@
   margin-top: 20px;
   border-radius: 7px;
   padding: 10px 0;
-  background: #ffffff08;
+  background: #f3f4f7;
   font-size: 12px;
   font-weight: 520;
 }
 [data-phase="sending"] .phone-message,
 [data-phase="launching"] .phone-message,
 [data-phase="reverting"] .phone-message {
-  color: white;
+  color: var(--ink);
 }
 .loader {
   width: 14px;
@@ -408,7 +401,7 @@
     border-radius: 12px;
     box-shadow:
       0 0 0 1px var(--line),
-      0 6px 15px #0003;
+      0 2px 5px #0001;
   }
   .checkout dl,
   .checkout dl div:first-child {
@@ -444,7 +437,7 @@
     text-align: center;
   }
 }
-@media (min-width: 761px) and (max-width: 960px), (max-width: 380px) {
+@media (min-width: 761px) and (max-width: 960px), (max-width: 410px) {
   .sim-run code {
     min-height: 3.3em;
   }
@@ -458,11 +451,8 @@
   .site #how .section-heading {
     margin-bottom: 20px;
   }
-  .site #how .kicker {
-    margin-bottom: 10px;
-  }
   .site #how h2 {
-    font-size: clamp(32px, 3.4vw, 39px);
+    font-size: clamp(29px, 2.85vw, 37px);
   }
   .site #how .explain {
     margin-top: 9px;
@@ -490,9 +480,6 @@
   }
   .site #how .section-heading {
     margin-bottom: 14px;
-  }
-  .site #how .kicker {
-    display: none;
   }
   .site #how h2 {
     font-size: clamp(24px, 7vw, 30px);

@@ -287,7 +287,7 @@ function VersionRowView({ row, split, loading, onOpen }: { row: VersionRow; spli
     installs && installs.split ? formatCount(value ?? 0) : loading ? <span className="text-muted-foreground">…</span> : <Absent />;
   const latest = row.patches.latest;
   return (
-    <tr className="cursor-pointer hover:bg-white/5" onClick={onOpen}>
+    <tr className="cursor-pointer hover:bg-muted" onClick={onOpen}>
       <td className="px-4 py-3">
         <button type="button" className="focus-ring rounded text-left" onClick={onOpen}>
           <span className="flex items-center gap-2">

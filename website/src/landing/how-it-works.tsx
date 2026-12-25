@@ -23,7 +23,7 @@ const STATES = {
   launching: "Relaunching app…",
   patched: "Discount applied",
   reverting: "Restoring store build…",
-  restored: "Store build restored",
+  restored: "Original total restored",
 };
 
 const TRANSITIONS: Partial<Record<Phase, Phase>> = {
@@ -49,13 +49,13 @@ function Checkout({ phase, ios }: { phase: Phase; ios: boolean }) {
           <p>Checkout</p>
           <div className="ticket">
             <svg viewBox="0 0 220 86" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-              <rect width="220" height="86" fill="#9be7be" />
-              <circle cx="152" cy="30" r="20" fill="#f2ffdb" />
-              <path d="M0 35L35 17L86 48L117 30L174 54L198 22L220 38V86H0Z" fill="#70bd99" />
-              <path d="M0 61L26 54L75 12L114 51L131 41L187 64L220 48V86H0Z" fill="#37765c" />
-              <path d="M46 37L75 12L105 42L83 30L80 38L69 23L61 32L62 28Z" fill="#d2ffe6" />
-              <path d="M0 39L56 63L90 51L131 74L178 54L194 57L220 36V86H0Z" fill="#153d32" />
-              <path d="M0 54L47 69L115 78L154 68L190 73L220 61V86H0Z" fill="#0f241f" />
+              <rect width="220" height="86" fill="#d6e2ff" />
+              <circle cx="152" cy="30" r="20" fill="#fffdf5" />
+              <path d="M0 35L35 17L86 48L117 30L174 54L198 22L220 38V86H0Z" fill="#849ecd" />
+              <path d="M0 61L26 54L75 12L114 51L131 41L187 64L220 48V86H0Z" fill="#3f63ac" />
+              <path d="M46 37L75 12L105 42L83 30L80 38L69 23L61 32L62 28Z" fill="#edf4ff" />
+              <path d="M0 39L56 63L90 51L131 74L178 54L194 57L220 36V86H0Z" fill="#1d3a74" />
+              <path d="M0 54L47 69L115 78L154 68L190 73L220 61V86H0Z" fill="#102650" />
             </svg>
             <b>Alpine day pass</b>
           </div>
@@ -75,7 +75,15 @@ function Checkout({ phase, ios }: { phase: Phase; ios: boolean }) {
           </dl>
         </div>
         <div className="phone-message" role="status" aria-atomic="true">
-          {pending ? <span className="loader" /> : fixed ? <Check size={15} /> : <CircleAlert size={14} />}
+          {pending ? (
+            <span className="loader" />
+          ) : fixed ? (
+            <Check size={15} />
+          ) : phase === "restored" ? (
+            <RotateCcw size={14} />
+          ) : (
+            <CircleAlert size={14} />
+          )}
           {STATES[phase]}
           <span className="sr-only">. Total {fixed ? "$100" : "$120"}.</span>
         </div>

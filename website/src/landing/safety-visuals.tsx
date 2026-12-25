@@ -1,4 +1,5 @@
 import { PRODUCT } from "@/lib/productConstants";
+import "./safety-visuals.css";
 
 const at = (ms: number, more: Record<string, string | number> = {}) => ({ "--t": `${ms}ms`, ...more }) as React.CSSProperties;
 

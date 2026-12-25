@@ -23,7 +23,7 @@ export function CopyButton({ value }: { value: string }) {
     <button
       type="button"
       onClick={copy}
-      className="focus-ring inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-white/10 bg-white/[0.06] px-2.5 py-1.5 text-xs text-white/75 transition-colors hover:bg-white/[0.12]"
+      className="focus-ring inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-border bg-card px-2.5 py-1.5 text-xs text-secondary-foreground transition-colors hover:bg-secondary"
       aria-live="polite"
     >
       {feedback === "Copied" ? (
@@ -38,9 +38,9 @@ export function CopyButton({ value }: { value: string }) {
 
 export function CommandBlock({ code }: { code: string }) {
   return (
-    <div className="flex flex-col-reverse items-end gap-2 rounded-xl border border-border bg-[#070909] p-2 sm:flex-row sm:items-start">
+    <div className="flex flex-col-reverse items-end gap-2 rounded-xl border border-border bg-muted p-2 sm:flex-row sm:items-start">
       <pre className="w-full min-w-0 p-2 sm:flex-1">
-        <code className="block whitespace-pre-wrap font-mono text-[0.8rem] leading-6 text-white/90 [overflow-wrap:anywhere]">
+        <code className="block whitespace-pre-wrap font-mono text-[0.8rem] leading-6 text-foreground [overflow-wrap:anywhere]">
           {code}
         </code>
       </pre>

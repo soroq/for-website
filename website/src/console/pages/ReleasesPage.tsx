@@ -69,7 +69,7 @@ export function ReleasesPage({
             </td>
           </tr>
           {v.releases.map((release) => (
-            <tr key={release.id} className="cursor-pointer hover:bg-white/5" onClick={() => onOpenRelease(release.id)}>
+            <tr key={release.id} className="cursor-pointer hover:bg-muted" onClick={() => onOpenRelease(release.id)}>
               <td className="px-4 py-2.5">
                 <button type="button" className="focus-ring rounded text-left font-mono text-xs" onClick={() => onOpenRelease(release.id)}>
                   {release.id}
@@ -120,7 +120,7 @@ function RegistrationCard({ release }: { release: Release }) {
         <p className="text-sm font-semibold">{platformName(release.platform, release.platformRaw)}</p>
         <p className="text-xs text-muted-foreground">Registered {formatDateTime(release.createdAt)}</p>
       </div>
-      <dl className="grid gap-px bg-white/[0.06] sm:grid-cols-2">
+      <dl className="grid gap-px bg-border sm:grid-cols-2">
         {rows.map(([label, value]) => (
           <div key={label} className="min-w-0 bg-card px-4 py-2.5">
             <dt className="text-xs text-muted-foreground">{label}</dt>
