@@ -1,0 +1,12 @@
+node_modules/
+.next/
+out/
+build/
+dist/
+coverage/
+.vercel/
+next-env.d.ts
+*.tsbuildinfo
+package-lock.json
+# Maintained by the Next.js CLI.
+AGENTS.md
