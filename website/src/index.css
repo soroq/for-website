@@ -44,7 +44,7 @@
 }
 
 :root {
-  /* Ink on white, with the blue of the logo's patch tile as the only accent. */
+  --brand: #063df5;
   --radius: 0.75rem;
   --background: #ffffff;
   --page: #ffffff;
@@ -64,9 +64,9 @@
   --destructive: #b42318;
   --border: rgba(19, 19, 22, 0.12);
   --input: rgba(19, 19, 22, 0.18);
-  --ring: #0034fc;
+  --ring: var(--brand);
   --signal: #0f7a4d;
-  --coral: #0034fc;
+  --coral: var(--brand);
   --coral-soft: #eef1ff;
   --coral-foreground: #ffffff;
   --violet: #6d4fc4;
@@ -74,8 +74,8 @@
   --success: #bff0c8;
   --warning: #ffd98f;
   --warning-foreground: #3d2c00;
-  --blueprint: #0034fc;
-  --electric: #0034fc;
+  --blueprint: var(--brand);
+  --electric: var(--brand);
 }
 
 @layer base {
@@ -114,7 +114,7 @@
   }
 
   .operator-backdrop {
-    --op-bg: #f7f7f8;
+    --op-bg: #f6f8fd;
     --op-sidebar: #ffffff;
     --op-topbar: rgba(255, 255, 255, 0.94);
     --op-panel: #ffffff;
@@ -126,11 +126,11 @@
     --op-text: #0f0f10;
     --op-muted: #69696f;
     --op-dim: #9a9aa1;
-    --op-accent: #0f0f10;
-    --op-accent-soft: #eeeeef;
+    --op-accent: var(--brand);
+    --op-accent-soft: #edf2ff;
     --op-danger: #1f1f21;
     --op-warning: #505056;
-    --op-radius: 8px;
+    --op-radius: 10px;
     --op-shadow: 0 1px 2px rgba(15, 15, 16, 0.035);
     background: var(--op-bg);
     color: var(--op-text);
@@ -194,7 +194,7 @@
   }
 
   .operator-table-row:hover:not(:disabled) {
-    background: #f7f7f8;
+    background: #f6f8fd;
   }
 
   .operator-summary-tile {
@@ -271,4 +271,14 @@
   .operator-backdrop .rounded-full {
     border-radius: 9999px;
   }
+}
+
+.manual h1 { font-size: clamp(2.1rem, 3.6vw, 3rem); letter-spacing: -.045em; line-height: 1.1 }
+.manual header { background: #f8fafff2 }
+.manual a[aria-current=page] { background: #ebf0ff; color: var(--brand) }
+.login-scene { background: #f8faff url('/terrain.svg') center bottom / 100% auto no-repeat }
+.login-scene > :first-child { box-shadow: 0 18px 70px #0b399512; border-radius: 18px }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto }
+  *, *::before, *::after { animation: none !important; transition: none !important }
 }

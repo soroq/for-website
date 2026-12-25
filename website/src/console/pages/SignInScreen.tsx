@@ -7,7 +7,7 @@ import type { OperatorAuth } from "../useOperatorAuth";
 
 function Frame({ children }: { children: ReactNode }) {
   return (
-    <main className="operator-backdrop grid min-h-screen place-items-center overflow-x-hidden px-4 py-10 text-[#111111]">
+    <main className="login-scene operator-backdrop grid min-h-screen place-items-center overflow-x-hidden px-4 py-10 text-[#111111]">
       <section className="operator-panel w-full max-w-md p-6 sm:p-8">
         <a href="https://soroq.dev/" className="focus-ring inline-flex items-center gap-3" aria-label="Back to soroq.dev home">
           <SoroqMark className="size-9" />
@@ -44,7 +44,7 @@ export function SignInScreen({ auth }: { auth: OperatorAuth }) {
 
       <Button
         type="button"
-        className="focus-ring mt-6 h-10 w-full bg-black px-5 text-white hover:bg-[#2b2b2d]"
+        className="focus-ring mt-6 h-10 w-full bg-coral px-5 text-white hover:bg-[#092ebf]"
         disabled={!auth.configReady}
         onClick={() => void auth.signIn()}
       >

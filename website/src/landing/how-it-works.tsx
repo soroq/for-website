@@ -1,10 +1,9 @@
-
 import { useInView } from "framer-motion";
 import { useRef, useState } from "react";
 import { TypedLines } from "./typed-lines";
 
 // Commands and output lines are the CLI's own (v0.17.1), shortened. The app is an example.
-const STEPS = [
+const steps = (percent: number) => [
   {
     title: "Release",
     body: "Build the version you send to the store. Soroq keeps a record of it.",
@@ -19,15 +18,18 @@ const STEPS = [
   },
   {
     title: "Roll out",
-    body: "Publish to a small part of your users first.",
-    cmd: "soroq patch --platforms=android --rollout 10",
-    out: ["hosted freehand patch published", "  rollout_percent: 10"],
+    body: "Drag the slider to preview a staged rollout.",
+    cmd: `soroq patch --platforms=android --rollout ${percent}`,
+    out: ["hosted freehand patch published", `  rollout_percent: ${percent}`],
   },
   {
     title: "Watch",
     body: "See how many devices started the patch, how many failed, and why.",
     cmd: "soroq analytics",
-    out: ["PATCH  CHANNEL  BOOTED  FAILED  SUCCESS", "#1     stable   48      0       100%"],
+    out: [
+      "PATCH  CHANNEL  BOOTED  FAILED  SUCCESS",
+      "#1     stable   48      0       100%",
+    ],
   },
   {
     title: "Roll back",
@@ -39,7 +41,10 @@ const STEPS = [
 
 export function HowItWorks() {
   const [active, setActive] = useState(0);
-  const s = STEPS[active];
+  const [percent, setPercent] = useState(10);
+  const sequence = steps(percent);
+  const s = sequence[active];
+  const rollout = active === 2;
   const ref = useRef(null);
   // Types the first command once the terminal is on screen; after that, clicking a step replays.
   const inView = useInView(ref, { once: true, amount: 0.6 });
@@ -47,7 +52,7 @@ export function HowItWorks() {
   return (
     <div className="grid items-start gap-12 md:grid-cols-[1fr_1.1fr]">
       <ol className="hairline-t border-zinc-200">
-        {STEPS.map((step, i) => (
+        {sequence.map((step, i) => (
           <li key={step.title} className="hairline-b border-zinc-200">
             <button
               onClick={() => setActive(i)}
@@ -59,7 +64,9 @@ export function HowItWorks() {
                   i === active ? "border-accent bg-accent" : "border-zinc-300"
                 }`}
               />
-              <span className="font-medium text-zinc-800 transition-colors duration-150 group-hover:text-zinc-500">{step.title}</span>
+              <span className="font-medium text-zinc-800 transition-colors duration-150 group-hover:text-zinc-500">
+                {step.title}
+              </span>
             </button>
             <div
               className={`grid transition-[grid-template-rows] duration-200 ease-out ${
@@ -77,16 +84,51 @@ export function HowItWorks() {
       <div className="relative min-w-0">
         <div className="relative overflow-hidden rounded-xl bg-white shadow-floating">
           <div className="hairline-b border-zinc-100 px-4 py-3">
-            <span className="font-mono text-xs text-zinc-400">~/my_flutter_app</span>
+            <span className="font-mono text-xs text-zinc-400">
+              ~/my_flutter_app
+            </span>
           </div>
-          <div ref={ref} className="relative min-h-40 [overflow-wrap:anywhere] p-5 font-mono text-[13px] leading-6">
+          <div
+            ref={ref}
+            className="relative min-h-40 [overflow-wrap:anywhere] p-5 font-mono text-[13px] leading-6"
+          >
             <TypedLines
               key={active}
               play={inView}
-              lines={[{ text: s.cmd, tone: "cmd" }, ...s.out.map((t) => ({ text: t, tone: t.startsWith("✔") ? ("ok" as const) : ("muted" as const) }))]}
+              instant={rollout}
+              lines={[
+                { text: s.cmd, tone: "cmd" },
+                ...s.out.map((t) => ({
+                  text: t,
+                  tone: t.startsWith("✔")
+                    ? ("ok" as const)
+                    : ("muted" as const),
+                })),
+              ]}
             />
           </div>
         </div>
+        {rollout && (
+          <div className="rollout">
+            <label htmlFor="rollout-percent">
+              Example rollout <strong>{percent} of 100 devices</strong>
+            </label>
+            <input
+              id="rollout-percent"
+              type="range"
+              min="1"
+              max="100"
+              value={percent}
+              aria-valuetext={percent + "%"}
+              onChange={(event) => setPercent(event.target.valueAsNumber)}
+            />
+            <div className="devices" aria-hidden="true">
+              {Array.from({ length: 100 }, (_, i) => (
+                <span key={i} data-selected={(i * 37) % 100 < percent} />
+              ))}
+            </div>
+          </div>
+        )}
       </div>
     </div>
   );

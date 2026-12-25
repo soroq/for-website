@@ -1,11 +1,9 @@
-# Soroq logo
+# Soroq fox
 
-Two matching layers form an S. The blue layer represents the patch. Keep the diagonal opening clear at every size.
+Use soroq-horizontal.svg on light surfaces and soroq-horizontal-dark.svg on dark surfaces. The lowercase wordmark is outlined. Use soroq-mark.svg for small placements. The mono and white variants work in one color. PNG exports have transparent backgrounds.
 
-Use `soroq-horizontal.svg` on light backgrounds and `soroq-horizontal-dark.svg` on dark backgrounds. Both contain outlined Geist lettering and require no fonts. Use the square `soroq-mark` symbol for avatars and compact placements. For single-color printing use the mono or white variant.
+Leave space equal to a quarter of the fox height on all sides. Preserve the opening between the tail and body. Use the fox alone below 112 px of available width.
 
-Leave at least a quarter of the symbol height clear on every side. Use the symbol alone below 112 px of available width. The smallest recommended symbol is 16 px. Prefer SVG on the web. Transparent PNGs are provided for slides and social profiles.
+Ink #10121B · Cobalt #063DF5 · Light blue #769BFF · White #FFFFFF
 
-Ink #10121B · Cobalt #063DF5 · Light blue #729AFF · White #FFFFFF
-
-Older files beginning with shroq are retained for existing links.
+Legacy shroq files remain available for existing links.

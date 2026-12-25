@@ -31,11 +31,13 @@ export function CopyButton({ value }: { value: string }) {
 
 export function CommandBlock({ code }: { code: string }) {
   return (
-    <div className="relative overflow-hidden rounded-xl bg-[#18181b]">
-      <pre className="overflow-x-auto py-4 pl-4 pr-24">
-        <code className="block whitespace-pre font-mono text-[0.8rem] leading-6 text-white/90">{code}</code>
+    <div className="flex items-start gap-2 overflow-hidden rounded-xl bg-[#101729] p-2">
+      <pre className="min-w-0 flex-1 overflow-x-auto p-2">
+        <code className="block whitespace-pre font-mono text-[0.8rem] leading-6 text-white/90">
+          {code}
+        </code>
       </pre>
-      <div className="absolute right-2 top-2 rounded-lg bg-[#18181b]">
+      <div className="shrink-0">
         <CopyButton value={code} />
       </div>
     </div>

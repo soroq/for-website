@@ -168,7 +168,7 @@ function CodeTabs({ section }: { section: DocSection }) {
             onClick={() => !locked && setPlatform(tab.platform)}
             className={`focus-ring rounded-md px-3 py-1.5 text-sm font-medium transition-colors ${
               tab.platform === active.platform
-                ? "bg-primary text-primary-foreground"
+                ? "bg-coral text-coral-foreground"
                 : "bg-card text-muted-foreground hover:bg-accent"
             }`}
           >
@@ -473,7 +473,7 @@ export function DocsShell({
 
   return (
     <PlatformContext.Provider value={{ platform, setPlatform, locked: !!lockPlatform }}>
-      <div className="min-h-screen bg-page text-foreground">
+      <div className="manual min-h-screen bg-page text-foreground">
         {/* top bar */}
         <header className="sticky top-0 z-40 border-b border-primary/10 bg-page/85 backdrop-blur-xl">
           <div className="mx-auto flex h-14 max-w-[88rem] items-center gap-3 px-4 sm:px-6">

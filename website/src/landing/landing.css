@@ -9,7 +9,7 @@
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 
-  --color-accent: #111;
+  --color-accent: var(--brand);
 
   /* Elevation. Light surfaces: a 1px ring standing in for a border, plus layered translucent depth.
      Dark surfaces: depth shadows vanish on dark, so they get a single low-opacity white ring. */
@@ -55,24 +55,6 @@ html {
 body {
   background: #fff;
   color: #131316;
-}
-
-/* Faint grid behind the hero, faded out at the edges */
-.bg-grid {
-  background-image:
-    linear-gradient(to right, rgb(0 0 0 / 0.04) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(0 0 0 / 0.04) 1px, transparent 1px);
-  background-size: 48px 48px;
-  mask-image: radial-gradient(ellipse at 50% 30%, black 30%, transparent 75%);
-}
-
-/* Dark band with a raised center tab, like Clerk's feature section */
-.band {
-  --n: 40px;
-  clip-path: polygon(
-    0 var(--n), 38% var(--n), calc(38% + var(--n)) 0, calc(62% - var(--n)) 0, 62% var(--n), 100% var(--n),
-    100% calc(100% - var(--n)), 62% calc(100% - var(--n)), calc(62% - var(--n)) 100%, calc(38% + var(--n)) 100%, 38% calc(100% - var(--n)), 0 calc(100% - var(--n))
-  );
 }
 
 /* FAQ answer fades in when a <details> opens */
@@ -192,7 +174,7 @@ details[open] .faq-body {
 }
 
 .site {
-  --blue: #063df5;
+  --blue: var(--brand);
   --line: #e3e6ef;
   color: #10121b;
   background: white;
@@ -213,8 +195,8 @@ details[open] .faq-body {
   align-items: center;
 }
 .mast nav { height: 80px; justify-content: space-between; font-size: 14px; font-weight: 520 }
-.wordmark { gap: 8px; font-size: 30px; font-weight: 720; letter-spacing: -.04em; padding-bottom: 4px }
-.wordmark svg { margin-top: 5px }
+.wordmark { gap: 8px; font-size: 30px; font-weight: 720; letter-spacing: -.04em; padding-bottom: 0 }
+
 .links { gap: clamp(18px,2.6vw,40px); color: #424754 }
 .links a { gap: 3px }
 .account { gap: 25px }
@@ -234,9 +216,9 @@ details[open] .faq-body {
   font-weight: 550;
 }
 .site .action:hover { transform: translateY(-2px); background: #f6f8ff }
-.site .dark { background: #11141c; height: 40px; font-size: 14px; padding-inline: 16px; color: white; border: none }
+.site .compact { background: var(--blue); height: 40px; font-size: 14px; padding-inline: 16px; color: white; border: none }
 .site .primary { background: var(--blue); border: none; color: white; box-shadow: 0 3px 7px #003cf521 }
-.site :is(.dark,.primary):hover { background: #002ed3 }
+.site :is(.compact,.primary):hover { background: #002ed3 }
 .toggle { display: none }
 .intro { position: relative; display: flex; align-items: center; min-height: clamp(555px,46vw,665px) }
 .pitch { position: relative; z-index: 1; padding: 64px 0; width: 56% }
@@ -267,9 +249,9 @@ details[open] .faq-body {
   top: 50%;
   transform: translateY(-47%);
   mask-image: linear-gradient(to left, transparent, black 11%,black 90%,transparent);
-  animation: settle .72s ease-out;
+
 }
-@keyframes settle { from { opacity: 0; transform: translateY(-50%) } }
+
 .capabilities { position: relative; background: #f9faff; border-block: 1px solid var(--line) }
 .capabilities .frame { display: grid; grid-template-columns: repeat(3,1fr); padding-block: 38px }
 .capabilities .feature { display: flex; gap: 16px; padding-inline: 9%; border-left: 1px solid #dae0ef }
@@ -309,12 +291,102 @@ details[open] .faq-body {
   .capabilities p { max-width: none }
   .site section.py-24 { padding-block: 60px }
   .wordmark { font-size: 26px; gap: 5px }
-  .wordmark svg { width: 30px }
+  .wordmark img { width: 102px }
   .account { gap: 13px; margin-right: 11px }
-  .account .dark { padding-inline: 11px; height: 36px; font-size: 13px }
-  .account .dark svg { display: none }
+  .account .compact { padding-inline: 11px; height: 36px; font-size: 13px }
+  .account .compact svg { display: none }
 }
 @media (max-width: 380px) {
-  .account .dark { display: none }
+  .account .compact { display: none }
   .actions .action { font-size: 13px; padding-inline: 9px }
+}
+
+@keyframes arrive { from { opacity: 0; transform: translateY(15px) } }
+.pitch > * { animation: arrive .62s cubic-bezier(.2,.6,.3,1) backwards }
+.pitch h1 { animation-delay: .07s }
+.pitch p { animation-delay: .14s }
+.pitch .actions, .pitch .platforms { animation-delay: .21s }
+@supports (animation-timeline: view()) {
+  .site .kicker, .site h2, .site .feature {
+    animation: arrive linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 100%;
+  }
+}
+.rollout { padding: 24px 8px 0; animation: arrive .28s ease-out }
+.rollout label { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px; font-size: 14px }
+.rollout strong { color: var(--blue); font-weight: 550 }
+.rollout input { width: 100%; margin-block: 12px; accent-color: var(--blue); cursor: pointer }
+.devices { display: grid; grid-template-columns: repeat(20,1fr); gap: 6px }
+.devices span { background: #dce4f6; height: 9px; border-radius: 3px; transition: background .18s,transform .18s }
+.devices [data-selected=true] { background: var(--blue); transform: translateY(-1px) }
+
+.mast { backdrop-filter: blur(15px) }
+.site .action svg { transition: transform .25s }
+.site :is(.compact,.primary):hover svg { transform: translateX(3px) }
+.site .feature svg { transition: transform .4s }
+.feature:hover svg { transform: translateY(-3px) rotate(-9deg) }
+.site .kicker { display: flex; align-items: center; gap: 12px; margin-bottom: 18px }
+.kicker::before { content: ""; width: 28px; height: 1px; background: currentColor }
+.site section[data-comment=Platforms] .group:hover, .site #patches .rounded-xl:first-child {
+  border-color: #c5d5ff; background: #f6f9ff;
+}
+.site #how .shadow-floating, .site #docs .shadow-floating {
+  background: #101729; color: #f7f9ff;
+  box-shadow: 0 15px 36px -14px #10245940;
+}
+.site .shadow-floating .text-zinc-500 { color: #bcc9e7 }
+.site .shadow-floating .text-zinc-400 { color: #89adff }
+.site #how .border-zinc-100 { border-color: #ffffff24 }
+.site #how button, .site summary { font-size: 17px }
+.site #how button:hover span:last-child, .site summary:hover, .site footer a:hover { color: var(--blue) }
+.site #docs button[aria-pressed=true] { background-color: #f6f8ff }
+.site .faq-body { color: #505a70; font-size: 16px; line-height: 1.65 }
+.site #start { padding: 95px 0 max(140px,12vw) }
+.terrain { background: url('/terrain.svg') no-repeat center bottom / 100% auto }
+.stack { --cycle: 5.6s }
+.stack svg { display: block }
+.stack .flutter { animation: apply-patch var(--cycle) ease-in-out infinite }
+.stack .circuit { animation: process-patch var(--cycle) ease-in-out infinite }
+.stack .packet {
+  opacity: 0; fill: #003bff; stroke: white; stroke-width: 3;
+  animation: transfer var(--cycle) ease-in-out infinite;
+}
+.stack .second { animation-delay: .85s }
+.stack .received {
+  fill: #245bff; opacity: 0; transform-origin: 626px 844px;
+  animation: acknowledge var(--cycle) ease-out infinite;
+}
+@keyframes apply-patch {
+  0%, 74%, 100% { transform: translateY(0) }
+  22%, 46% { transform: translateY(41px) }
+}
+@keyframes process-patch {
+  0%, 21%, 74%, 100% { transform: translateY(0) }
+  37%, 46% { transform: translateY(21px) }
+}
+@keyframes transfer {
+  0%, 21% { transform: translateY(25px); opacity: 0 }
+  24%, 33% { opacity: 1 }
+  36%, 100% { transform: translateY(128px); opacity: 0 }
+}
+@keyframes acknowledge {
+  0%, 49% { transform: scale(.5); opacity: 0 }
+  53% { opacity: .95 }
+  67%, 100% { transform: scale(1.7); opacity: 0 }
+}
+.stack[data-paused=true] * { animation-play-state: paused }
+.motion-control {
+  position: absolute; bottom: 12%; left: 15%;
+  display: grid; place-items: center; width: 36px; height: 36px;
+  border-radius: 50%; border: 1px solid #c8d6ff;
+  background: #fffffff2; color: var(--blue);
+}
+.motion-control:hover { background: #edf3ff }
+@media (prefers-reduced-motion: reduce) {
+  .motion-control { display: none }
+}
+@media (max-width: 760px) {
+  .site .band { padding-block: 60px }
+  .site #start { padding: 64px 0 105px }
 }

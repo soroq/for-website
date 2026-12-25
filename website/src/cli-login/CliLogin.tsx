@@ -185,7 +185,7 @@ export function CliLogin() {
     user && params.emailHint && !sameEmail(user.email, params.emailHint) ? true : false;
 
   return (
-    <main className="min-h-screen w-full surface-grid flex items-center justify-center px-4 py-12">
+    <main className="min-h-screen w-full login-scene flex items-center justify-center px-4 py-12">
       <div className="w-full max-w-md rounded-2xl border border-border bg-card text-card-foreground shadow-card p-8">
         <div className="flex items-center gap-3">
           <SoroqMark className="size-9" />

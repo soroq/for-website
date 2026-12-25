@@ -1,4 +1,5 @@
-import { SoroqMark } from "@/components/SoroqMark";
+import { PatchStack } from "./patch-stack";
+import { Wordmark } from "@/components/SoroqMark";
 import { PRODUCT } from "@/lib/productConstants";
 import "./landing.css";
 import { CopyCommand } from "./copy-command";
@@ -88,8 +89,7 @@ export default function LandingPage() {
           }}
         >
           <a href="/" className="wordmark">
-            <SoroqMark />
-            soroq
+            <Wordmark />
           </a>
           <button
             ref={menu}
@@ -112,7 +112,7 @@ export default function LandingPage() {
           </div>
           <div className="account">
             <a href={PRODUCT.consoleUrl}>Sign in</a>
-            <a href={START} className="action dark">
+            <a href={START} className="action compact">
               Get started <ArrowRight size={16} />
             </a>
           </div>
@@ -151,14 +151,7 @@ export default function LandingPage() {
               </a>
             </div>
           </div>
-          <img
-            className="stack"
-            src="/patch-stack.webp"
-            width="1254"
-            height="1254"
-            fetchPriority="high"
-            alt=""
-          />
+          <PatchStack />
         </section>
         <div className="capabilities">
           <div className="frame">
@@ -203,11 +196,11 @@ export default function LandingPage() {
         <section
           id="safety"
           data-comment="Safety"
-          className="band scroll-mt-20 bg-[#131316] py-32 text-white"
+          className="band scroll-mt-20 bg-[#101729] py-24 text-white"
         >
           <div className="mx-auto max-w-6xl px-6">
             <h2 className="mx-auto mb-14 max-w-2xl text-center text-3xl font-display text-balance md:text-4xl">
-              How Soroq handles a failed patch
+              A safety net for every patch
             </h2>
             <SafetyShelf />
           </div>
@@ -216,7 +209,7 @@ export default function LandingPage() {
         {/* What fits in a patch */}
         <Section
           id="patches"
-          eyebrow="What you can patch"
+          eyebrow="Compatibility"
           title="What can you patch?"
         >
           <div className="grid gap-4 md:grid-cols-2">
@@ -304,7 +297,7 @@ export default function LandingPage() {
           className="relative scroll-mt-20 overflow-hidden bg-zinc-50 py-32 text-center"
         >
           <div
-            className="bg-grid pointer-events-none absolute inset-0"
+            className="terrain pointer-events-none absolute inset-0"
             aria-hidden
           />
           <div className="relative px-6">
@@ -331,8 +324,7 @@ export default function LandingPage() {
       >
         <div className="mx-auto flex max-w-6xl flex-wrap justify-between gap-4 px-6 py-10 text-sm text-zinc-500">
           <span className="flex items-center gap-2 font-bold tracking-tight text-zinc-900">
-            <SoroqMark className="size-5" />
-            soroq
+            <Wordmark />
           </span>
           <div className="flex gap-6">
             <a href={PRODUCT.docsUrl} className={link}>
@@ -405,7 +397,7 @@ function PatchList({
           <li key={item} className="flex gap-3">
             <span
               aria-hidden
-              className={muted ? "text-zinc-400" : "text-blue-700"}
+              className={muted ? "text-zinc-400" : "text-coral"}
             >
               {mark}
             </span>

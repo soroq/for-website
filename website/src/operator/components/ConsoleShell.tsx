@@ -228,7 +228,7 @@ function NavButton({ item, active, onClick }: { item: NavItem; active: boolean; 
       aria-current={active ? "page" : undefined}
       onClick={onClick}
       className={`focus-ring flex w-auto min-w-0 shrink-0 items-center gap-2.5 whitespace-nowrap rounded-md px-2.5 py-2 lg:w-full text-left text-sm transition lg:shrink ${
-        active ? "bg-black font-medium text-white" : "text-[#4d4d52] hover:bg-black/[0.05] hover:text-black"
+        active ? "bg-coral font-medium text-white" : "text-[#4d4d52] hover:bg-black/[0.05] hover:text-black"
       }`}
     >
       <Icon className="size-4 shrink-0" />
