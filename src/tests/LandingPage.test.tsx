@@ -20,6 +20,10 @@ describe("the public landing page", () => {
         }
     });
 
+    it("links directly to the Google consent screen privacy policy", () => {
+        expect(links).toContain("https://soroq.dev/privacy");
+    });
+
     it("points to published guides and existing evidence sections", () => {
         for (const href of links.filter((href) => href.startsWith(PRODUCT.docsUrl))) {
             const [slug, anchor] = href.slice(PRODUCT.docsUrl.length).split("#");

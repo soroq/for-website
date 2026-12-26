@@ -17,6 +17,7 @@ export function Footer() {
                 <nav aria-label="Footer">
                     <a href={siteLinks.docs}>Docs</a>
                     <a href={siteLinks.guide("security-model")}>Security</a>
+                    <a href={siteLinks.privacy}>Privacy Policy</a>
                     <a href={siteLinks.guide("product-status")}>CLI {PRODUCT.cliVersion}</a>
                     <a href={siteLinks.console}>Console</a>
                     <a href="https://github.com/soroq">GitHub</a>

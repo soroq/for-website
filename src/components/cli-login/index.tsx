@@ -4,6 +4,7 @@ import { Approval } from "@/components/cli-login/Approval";
 import { SignInPrompt } from "@/components/cli-login/SignInPrompt";
 import { CommandBlock } from "@/components/shared/commands/CommandBlock";
 import { EntryPage } from "@/components/shared/entry";
+import { GoogleSignInNotice } from "@/components/shared/entry/GoogleSignInNotice";
 import { useCliLogin } from "@/hooks/cli-login/useCliLogin";
 import { siteLinks } from "@/lib/config/links";
 
@@ -83,6 +84,7 @@ export function CliLogin() {
                     </div>
 
                     {renderSignIn()}
+                    <GoogleSignInNotice />
 
                     {error ? (
                         <p className="mt-5 rounded-lg border border-destructive/40 bg-destructive/10 px-3 py-2 text-sm text-destructive">

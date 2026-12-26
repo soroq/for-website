@@ -1,5 +1,6 @@
 import { StateNotice } from "@/components/console/shared/notice/StateNotice";
 import { EntryPage } from "@/components/shared/entry";
+import { GoogleSignInNotice } from "@/components/shared/entry/GoogleSignInNotice";
 import { siteLinks } from "@/lib/config/links";
 import { type OperatorAuth } from "@/types/hooks/console/useOperatorAuth";
 import { ArrowRight, Loader2 } from "lucide-react";
@@ -25,6 +26,7 @@ export function SignInScreen({ auth }: { auth: OperatorAuth }) {
                     <ArrowRight size={17} />
                 )}
             </button>
+            <GoogleSignInNotice />
             <div className="grid gap-2 empty:hidden mt-5">
                 {auth.localPreview && (
                     <StateNotice
