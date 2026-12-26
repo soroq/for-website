@@ -18,7 +18,10 @@ export function AccessPanel({ view }: AccessPanelProps) {
                     <CommandBlock code={command} />
                 </div>
             ))}
-            <a className="site-link focus-ring" href={siteLinks.guide("cli")}>
+            <a
+                className="site-link focus-ring"
+                href={siteLinks.guide("cli")}
+            >
                 CLI reference <ArrowUpRight />
             </a>
         </section>

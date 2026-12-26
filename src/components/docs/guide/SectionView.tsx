@@ -13,7 +13,10 @@ export function SectionView({ section }: { section: DocSection }) {
     const id = section.anchor || anchorFor(section.heading);
 
     return (
-        <section id={id} className="scroll-mt-24 pt-10">
+        <section
+            id={id}
+            className="scroll-mt-24 pt-10"
+        >
             <h2 className="group relative">
                 <a
                     href={`#${id}`}
@@ -65,7 +68,10 @@ export function SectionView({ section }: { section: DocSection }) {
             {section.callouts && section.callouts.length > 0 ? (
                 <div className="mt-4 space-y-3">
                     {section.callouts.map((c) => (
-                        <Callout key={c.body} callout={c} />
+                        <Callout
+                            key={c.body}
+                            callout={c}
+                        />
                     ))}
                 </div>
             ) : null}
@@ -81,7 +87,10 @@ function Examples({ section }: { section: DocSection }) {
             {section.commands && section.commands.length > 0 ? (
                 <div className="mt-4 space-y-3">
                     {section.commands.map((code) => (
-                        <CommandBlock key={code} code={code} />
+                        <CommandBlock
+                            key={code}
+                            code={code}
+                        />
                     ))}
                 </div>
             ) : null}

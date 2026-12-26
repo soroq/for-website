@@ -13,14 +13,21 @@ export function DocsLayout({ page }: { page: DocPage }) {
         .map((s) => ({ heading: s.heading, anchor: s.anchor || anchorFor(s.heading) }));
 
     return (
-        <DocsShell activeSlug={page.slug} lockPlatform={page.platform} toc={toc}>
+        <DocsShell
+            activeSlug={page.slug}
+            lockPlatform={page.platform}
+            toc={toc}
+        >
             <article className={READING}>
                 <Breadcrumb page={page} />
                 <h1 className="mt-4">{page.title}</h1>
                 <p className="mt-3 text-base leading-7 text-muted-foreground">{page.summary}</p>
 
                 {page.sections.map((section) => (
-                    <SectionView key={section.anchor || section.heading} section={section} />
+                    <SectionView
+                        key={section.anchor || section.heading}
+                        section={section}
+                    />
                 ))}
 
                 {page.related && page.related.length > 0 ? (

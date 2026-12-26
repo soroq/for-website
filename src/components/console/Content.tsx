@@ -89,7 +89,10 @@ export function Content({ dashboard }: DashboardProps) {
                     ) : null
                 }
             />
-            <AppSection dashboard={dashboard} current={app} />
+            <AppSection
+                dashboard={dashboard}
+                current={app}
+            />
         </div>
     );
 }

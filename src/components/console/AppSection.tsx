@@ -63,7 +63,12 @@ export function AppSection({ dashboard, current }: DashboardProps & { current: A
 
     switch (route.tab) {
         case "releases":
-            return <Releases dashboard={dashboard} current={current} />;
+            return (
+                <Releases
+                    dashboard={dashboard}
+                    current={current}
+                />
+            );
         case "patches":
             return (
                 <PatchesPage

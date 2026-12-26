@@ -12,7 +12,11 @@ export function DeliveryFilters({
 }: DeliveryFiltersProps) {
     return (
         <div className="flex flex-col gap-3 border-b border-border p-4 md:flex-row md:items-center md:justify-between">
-            <div className="flex flex-wrap gap-1.5" role="group" aria-label="Filter patches">
+            <div
+                className="flex flex-wrap gap-1.5"
+                role="group"
+                aria-label="Filter patches"
+            >
                 {(
                     [
                         ["all", "All", rows.length],

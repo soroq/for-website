@@ -3,12 +3,18 @@ import { ArrowUpRight, FileCode2, Package, Smartphone } from "lucide-react";
 
 export function Compatibility() {
     return (
-        <section className="block-section frame" id="patches">
+        <section
+            className="block-section frame"
+            id="patches"
+        >
             <div className="section-heading">
                 <div>
                     <h2>What can you patch?</h2>
                 </div>
-                <a className="inline-link" href={siteLinks.guide("compatibility-limitations")}>
+                <a
+                    className="inline-link"
+                    href={siteLinks.guide("compatibility-limitations")}
+                >
                     Compatibility guide <ArrowUpRight size={16} />
                 </a>
             </div>

@@ -44,12 +44,30 @@ export function OperatorAnalyticsPage({
                 state={state}
             />
 
-            {!selectedAppId ? <AppChoices apps={apps} onSelectApp={onSelectApp} /> : null}
+            {!selectedAppId ? (
+                <AppChoices
+                    apps={apps}
+                    onSelectApp={onSelectApp}
+                />
+            ) : null}
 
-            {state.error ? <StateNotice tone="error" message={state.error} /> : null}
-            {view.unavailable ? <StateNotice tone="warning" message={view.unavailable} /> : null}
+            {state.error ? (
+                <StateNotice
+                    tone="error"
+                    message={state.error}
+                />
+            ) : null}
+            {view.unavailable ? (
+                <StateNotice
+                    tone="warning"
+                    message={view.unavailable}
+                />
+            ) : null}
             {selectedAppId && loading && !ready ? (
-                <div className="grid gap-3" aria-hidden="true">
+                <div
+                    className="grid gap-3"
+                    aria-hidden="true"
+                >
                     <div className="h-20 animate-pulse rounded-lg bg-secondary" />
                     <div className="h-40 animate-pulse rounded-lg bg-muted" />
                 </div>
@@ -73,7 +91,10 @@ export function OperatorAnalyticsPage({
                             setSelectedPatchId={setSelectedPatchId}
                         />
                     ) : null}
-                    <Delivery delivery={delivery} onOpenRollback={onOpenRollback} />
+                    <Delivery
+                        delivery={delivery}
+                        onOpenRollback={onOpenRollback}
+                    />
                     {view.notice ? (
                         <p className="text-xs leading-5 text-muted-foreground">{view.notice}</p>
                     ) : null}

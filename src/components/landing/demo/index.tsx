@@ -58,7 +58,10 @@ export function HowItWorks() {
                 percent={percent}
                 setPercent={setPercent}
             />
-            <Checkout phase={phase} ios={ios} />
+            <Checkout
+                phase={phase}
+                ios={ios}
+            />
             <div className="sim-run">
                 <code>
                     <Terminal size={16} />
@@ -81,7 +84,10 @@ export function HowItWorks() {
                     {actionLabel()}
                 </button>
                 {applied || phase === "restored" || phase === "reverting" ? (
-                    <a className="inline-link sim-caption" href="#start">
+                    <a
+                        className="inline-link sim-caption"
+                        href="#start"
+                    >
                         Try it in your app <ArrowRight size={15} />
                     </a>
                 ) : (

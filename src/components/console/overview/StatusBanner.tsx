@@ -67,7 +67,10 @@ export function StatusBanner({ digest, onOpenDeviceHealth }: StatusBannerProps) 
                         {digest.health === "failing" ? (
                             <AlertTriangle className="size-5 shrink-0" />
                         ) : (
-                            <HealthDot health={digest.health} className="size-2.5" />
+                            <HealthDot
+                                health={digest.health}
+                                className="size-2.5"
+                            />
                         )}
                         {digest.verdict}
                     </p>

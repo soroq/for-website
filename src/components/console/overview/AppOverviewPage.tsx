@@ -9,7 +9,10 @@ export function AppOverviewPage(props: Props) {
 
     return (
         <div className="grid min-w-0 grid-cols-[minmax(0,1fr)] gap-7">
-            <StatusBanner digest={digest} onOpenDeviceHealth={props.onOpenDeviceHealth} />
+            <StatusBanner
+                digest={digest}
+                onOpenDeviceHealth={props.onOpenDeviceHealth}
+            />
             {digest.failing.length ? (
                 <NeedsAttention
                     digest={digest}

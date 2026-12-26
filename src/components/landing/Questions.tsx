@@ -4,10 +4,16 @@ import { ArrowUpRight, Plus } from "lucide-react";
 
 export function Questions() {
     return (
-        <section className="block-section frame questions" id="faq">
+        <section
+            className="block-section frame questions"
+            id="faq"
+        >
             <div>
                 <h2>Common questions</h2>
-                <a className="inline-link" href={siteLinks.guide("before-you-begin")}>
+                <a
+                    className="inline-link"
+                    href={siteLinks.guide("before-you-begin")}
+                >
                     Check requirements <ArrowUpRight size={16} />
                 </a>
             </div>
@@ -16,14 +22,20 @@ export function Questions() {
                     <details key={q}>
                         <summary>
                             {q}
-                            <Plus aria-hidden size={20} />
+                            <Plus
+                                aria-hidden
+                                size={20}
+                            />
                         </summary>
                         <p>
                             {a}
                             {link && (
                                 <>
                                     <br />
-                                    <a href={link.href} className="inline-link">
+                                    <a
+                                        href={link.href}
+                                        className="inline-link"
+                                    >
                                         {link.label}
                                         <ArrowUpRight size={15} />
                                     </a>

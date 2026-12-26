@@ -6,5 +6,10 @@ export function DocsShell({
     activeSlug,
     ...props
 }: Omit<ComponentProps<typeof DocsReader>, "navigation"> & { activeSlug: string }) {
-    return <DocsReader {...props} navigation={<LeftNav activeSlug={activeSlug} />} />;
+    return (
+        <DocsReader
+            {...props}
+            navigation={<LeftNav activeSlug={activeSlug} />}
+        />
+    );
 }

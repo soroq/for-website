@@ -40,7 +40,10 @@ export function ReleaseRow({ release, onOpenRelease, patchRows }: ReleaseRowProp
                 {formatDateTime(release.createdAt)}
             </td>
             <td className="px-3 py-2.5 text-right">
-                <ChevronRight className="ml-auto size-4 text-muted-foreground" aria-hidden="true" />
+                <ChevronRight
+                    className="ml-auto size-4 text-muted-foreground"
+                    aria-hidden="true"
+                />
             </td>
         </tr>
     );

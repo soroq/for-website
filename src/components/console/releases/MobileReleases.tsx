@@ -41,7 +41,10 @@ export function MobileReleases({ versions, patchRows, onOpenRelease }: MobileRel
                                         {formatDateTime(release.createdAt)}
                                     </span>
                                 </span>
-                                <ChevronRight size={16} aria-hidden="true" />
+                                <ChevronRight
+                                    size={16}
+                                    aria-hidden="true"
+                                />
                             </button>
                         );
                     })}

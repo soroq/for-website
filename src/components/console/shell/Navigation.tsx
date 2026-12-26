@@ -35,7 +35,10 @@ export function Navigation({
                     <SectionLabel>Apps</SectionLabel>
                     <ul className="grid min-w-0 gap-px">
                         {active.map((app) => (
-                            <AppNavItem key={app.id} {...itemProps(app)} />
+                            <AppNavItem
+                                key={app.id}
+                                {...itemProps(app)}
+                            />
                         ))}
                     </ul>
                     {inactive.length ? (
@@ -55,7 +58,10 @@ export function Navigation({
                             {inactiveOpen ? (
                                 <ul className="grid min-w-0 gap-px">
                                     {inactive.map((app) => (
-                                        <AppNavItem key={app.id} {...itemProps(app)} />
+                                        <AppNavItem
+                                            key={app.id}
+                                            {...itemProps(app)}
+                                        />
                                     ))}
                                 </ul>
                             ) : null}

@@ -21,11 +21,19 @@ export function ReleasesPage({ versions, patchRows, loading, onOpenRelease }: Re
     }
 
     const compact = (
-        <MobileReleases versions={versions} patchRows={patchRows} onOpenRelease={onOpenRelease} />
+        <MobileReleases
+            versions={versions}
+            patchRows={patchRows}
+            onOpenRelease={onOpenRelease}
+        />
     );
 
     return (
-        <TableShell label="Releases" compact={compact} minWidth={820}>
+        <TableShell
+            label="Releases"
+            compact={compact}
+            minWidth={820}
+        >
             <thead className="border-b border-border">
                 <tr>
                     <Th>Release</Th>
@@ -37,9 +45,15 @@ export function ReleasesPage({ versions, patchRows, loading, onOpenRelease }: Re
                 </tr>
             </thead>
             {versions.map((v) => (
-                <tbody key={v.key} className="border-b border-border last:border-b-0">
+                <tbody
+                    key={v.key}
+                    className="border-b border-border last:border-b-0"
+                >
                     <tr className="bg-muted">
-                        <td colSpan={6} className="px-4 py-2">
+                        <td
+                            colSpan={6}
+                            className="px-4 py-2"
+                        >
                             <span className="flex items-center gap-2">
                                 <span className="font-semibold">{v.version}</span>
                                 {v.disambiguator ? (

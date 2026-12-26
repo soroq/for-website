@@ -18,7 +18,11 @@ export function RolloutControls({
                 <span>
                     <CodeXml size={18} /> lib/cart.dart
                 </span>
-                <div className="segments" role="group" aria-label="Demo platform">
+                <div
+                    className="segments"
+                    role="group"
+                    aria-label="Demo platform"
+                >
                     <button
                         aria-pressed={!ios}
                         disabled={pending || applied}
@@ -60,9 +64,15 @@ export function RolloutControls({
                     onChange={(event) => setPercent(event.target.valueAsNumber)}
                     style={{ "--percent": ((percent - 1) / 99) * 100 + "%" } as CSSProperties}
                 />
-                <div className="devices" aria-hidden="true">
+                <div
+                    className="devices"
+                    aria-hidden="true"
+                >
                     {Array.from({ length: 100 }, (_, i) => (
-                        <i key={i} data-selected={(i * 37) % 100 < percent} />
+                        <i
+                            key={i}
+                            data-selected={(i * 37) % 100 < percent}
+                        />
                     ))}
                 </div>
                 <p>{percent} of 100 sample devices selected.</p>

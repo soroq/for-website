@@ -13,7 +13,10 @@ export function EntryPage({ area, children }: EntryPageProps) {
                 <div className="entry-width">
                     <Brand area={area} />
                     <ThemeToggle />
-                    <a href={siteLinks.docs} className="site-link focus-ring">
+                    <a
+                        href={siteLinks.docs}
+                        className="site-link focus-ring"
+                    >
                         Docs <ArrowUpRight />
                     </a>
                 </div>
@@ -24,13 +27,22 @@ export function EntryPage({ area, children }: EntryPageProps) {
             </main>
             <footer>
                 <div className="entry-width">
-                    <a className="focus-ring" href={siteLinks.home}>
+                    <a
+                        className="focus-ring"
+                        href={siteLinks.home}
+                    >
                         Soroq
                     </a>
-                    <a className="focus-ring" href={siteLinks.guide("security-model")}>
+                    <a
+                        className="focus-ring"
+                        href={siteLinks.guide("security-model")}
+                    >
                         Security
                     </a>
-                    <a className="focus-ring" href={siteLinks.guide("product-status")}>
+                    <a
+                        className="focus-ring"
+                        href={siteLinks.guide("product-status")}
+                    >
                         CLI {PRODUCT.cliVersion}
                     </a>
                 </div>

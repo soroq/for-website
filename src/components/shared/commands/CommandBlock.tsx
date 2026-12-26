@@ -8,7 +8,10 @@ export function CommandBlock({ code }: { code: string }) {
                     {code}
                 </code>
             </pre>
-            <CopyButton key={code} value={code} />
+            <CopyButton
+                key={code}
+                value={code}
+            />
         </div>
     );
 }

@@ -20,7 +20,10 @@ export function AppHeader({ app, digest, section, actions }: AppHeaderProps) {
                     ) : null}
                     <span className="inline-flex min-w-0 items-center gap-1.5">
                         <span className="truncate font-mono text-xs">{app.id}</span>
-                        <CopyButton value={app.id} label="Copy app id" />
+                        <CopyButton
+                            value={app.id}
+                            label="Copy app id"
+                        />
                     </span>
                     {app.owner ? <span className="truncate">Owner {app.owner}</span> : null}
                 </div>

@@ -10,7 +10,10 @@ export function MobilePatches({ rows, showVersion, status, actions }: MobilePatc
     return (
         <ul aria-label="Patches">
             {rows.map(({ patch, version, platform, platformRaw, delivery, health }) => (
-                <li key={patch.id} className="grid min-w-0 gap-3 p-4 text-sm">
+                <li
+                    key={patch.id}
+                    className="grid min-w-0 gap-3 p-4 text-sm"
+                >
                     <div className="flex flex-wrap justify-between gap-2">
                         <div className="min-w-0">
                             <p className="font-semibold">Patch #{patch.number}</p>

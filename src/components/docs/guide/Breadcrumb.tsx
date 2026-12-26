@@ -8,7 +8,10 @@ export function Breadcrumb({ page }: { page: DocPage }) {
             aria-label="Breadcrumb"
             className="flex items-center gap-1.5 text-xs text-muted-foreground"
         >
-            <a href={siteLinks.docs} className="focus-ring rounded hover:text-foreground">
+            <a
+                href={siteLinks.docs}
+                className="focus-ring rounded hover:text-foreground"
+            >
                 Docs
             </a>
             <ChevronRight className="size-3" />

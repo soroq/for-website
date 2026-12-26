@@ -40,7 +40,10 @@ export function PatchFilters({
                     >
                         <option value="">All platforms</option>
                         {platforms.map((p) => (
-                            <option key={p} value={p}>
+                            <option
+                                key={p}
+                                value={p}
+                            >
                                 {platformName(p)}
                             </option>
                         ))}
@@ -70,7 +73,10 @@ export function PatchFilters({
                     >
                         <option value="">All channels</option>
                         {channels.map((c) => (
-                            <option key={c} value={c}>
+                            <option
+                                key={c}
+                                value={c}
+                            >
                                 {c}
                             </option>
                         ))}
@@ -112,7 +118,10 @@ function VersionFilter({ version, setVersion, versionLabels }: VersionFilterProp
             >
                 <option value="">All versions</option>
                 {versionLabels.map((v) => (
-                    <option key={v} value={v}>
+                    <option
+                        key={v}
+                        value={v}
+                    >
                         {v}
                     </option>
                 ))}

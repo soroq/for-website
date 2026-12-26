@@ -26,14 +26,23 @@ export function RegistrationCard({ release }: { release: Release }) {
             </div>
             <dl className="grid gap-px bg-border sm:grid-cols-2">
                 {rows.map(([label, value]) => (
-                    <div key={label} className="min-w-0 bg-card px-4 py-2.5">
+                    <div
+                        key={label}
+                        className="min-w-0 bg-card px-4 py-2.5"
+                    >
                         <dt className="text-xs text-muted-foreground">{label}</dt>
                         <dd className="mt-0.5 flex min-w-0 items-center gap-1.5">
-                            <span className="truncate font-mono text-xs" title={value}>
+                            <span
+                                className="truncate font-mono text-xs"
+                                title={value}
+                            >
                                 {value}
                             </span>
                             {label === "Release id" || label === "Runtime" ? (
-                                <CopyButton value={value} label={`Copy ${label.toLowerCase()}`} />
+                                <CopyButton
+                                    value={value}
+                                    label={`Copy ${label.toLowerCase()}`}
+                                />
                             ) : null}
                         </dd>
                     </div>

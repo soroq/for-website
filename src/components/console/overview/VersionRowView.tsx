@@ -26,7 +26,10 @@ export function VersionRowView({ row, split, loading, onOpen }: VersionRowViewPr
     }
 
     return (
-        <tr className="cursor-pointer hover:bg-muted" onClick={onOpen}>
+        <tr
+            className="cursor-pointer hover:bg-muted"
+            onClick={onOpen}
+        >
             <td className="px-4 py-3">
                 <button
                     type="button"
@@ -84,7 +87,10 @@ export function VersionRowView({ row, split, loading, onOpen }: VersionRowViewPr
                 )}
             </td>
             <td className="px-3 py-3 text-right">
-                <ChevronRight className="ml-auto size-4 text-muted-foreground" aria-hidden="true" />
+                <ChevronRight
+                    className="ml-auto size-4 text-muted-foreground"
+                    aria-hidden="true"
+                />
             </td>
         </tr>
     );

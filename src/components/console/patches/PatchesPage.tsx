@@ -52,7 +52,11 @@ export function PatchesPage({
         if (shown.length)
             return (
                 <div className="grid gap-2">
-                    <PatchesTable rows={visible} onInspect={onInspect} onRollback={onRollback} />
+                    <PatchesTable
+                        rows={visible}
+                        onInspect={onInspect}
+                        onRollback={onRollback}
+                    />
                     {shown.length > visible.length ? (
                         <Button
                             type="button"

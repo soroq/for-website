@@ -15,9 +15,16 @@ export function Checkout({ phase, ios }: CheckoutProps) {
     }
 
     return (
-        <div className="sim-device" data-ios={ios} data-phase={phase}>
+        <div
+            className="sim-device"
+            data-ios={ios}
+            data-phase={phase}
+        >
             <div className="handset">
-                <div className="phone-status" aria-hidden="true">
+                <div
+                    className="phone-status"
+                    aria-hidden="true"
+                >
                     <span>9:41</span>
                     <span />
                     <Signal size={13} />
@@ -32,8 +39,17 @@ export function Checkout({ phase, ios }: CheckoutProps) {
                             preserveAspectRatio="xMidYMid slice"
                             aria-hidden="true"
                         >
-                            <rect width="220" height="86" fill="#d6e2ff" />
-                            <circle cx="152" cy="30" r="20" fill="#fffdf5" />
+                            <rect
+                                width="220"
+                                height="86"
+                                fill="#d6e2ff"
+                            />
+                            <circle
+                                cx="152"
+                                cy="30"
+                                r="20"
+                                fill="#fffdf5"
+                            />
                             <path
                                 d="M0 35L35 17L86 48L117 30L174 54L198 22L220 38V86H0Z"
                                 fill="#849ecd"
@@ -72,7 +88,11 @@ export function Checkout({ phase, ios }: CheckoutProps) {
                         </div>
                     </dl>
                 </div>
-                <div className="phone-message" role="status" aria-atomic="true">
+                <div
+                    className="phone-message"
+                    role="status"
+                    aria-atomic="true"
+                >
                     {renderMessage()}
                     {STATES[phase]}
                     <span className="sr-only">. Total {fixed ? "$100" : "$120"}.</span>

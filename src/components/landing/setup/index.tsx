@@ -13,7 +13,11 @@ export function DevSequence() {
 
     return (
         <div className="setup-panel">
-            <div className="step-list" role="group" aria-label="Setup steps">
+            <div
+                className="step-list"
+                role="group"
+                aria-label="Setup steps"
+            >
                 {SETUP.map(({ title }, i) => (
                     <button
                         key={title}
@@ -25,7 +29,10 @@ export function DevSequence() {
                     </button>
                 ))}
             </div>
-            <div key={step.title} className="setup-detail">
+            <div
+                key={step.title}
+                className="setup-detail"
+            >
                 <p>{step.body}</p>
                 <div className="setup-command">
                     <div>
@@ -36,7 +43,10 @@ export function DevSequence() {
                                 onChange={(event) => setTarget(Number(event.target.value))}
                             >
                                 {step.targets.map(({ label }, i) => (
-                                    <option key={label} value={i}>
+                                    <option
+                                        key={label}
+                                        value={i}
+                                    >
                                         {label}
                                     </option>
                                 ))}
@@ -46,13 +56,19 @@ export function DevSequence() {
                                 <Terminal size={16} /> Terminal
                             </span>
                         )}
-                        <CopyButton key={code} value={code} />
+                        <CopyButton
+                            key={code}
+                            value={code}
+                        />
                     </div>
                     <pre>
                         <code>{code}</code>
                     </pre>
                 </div>
-                <a className="inline-link" href={step.link}>
+                <a
+                    className="inline-link"
+                    href={step.link}
+                >
                     {step.label}
                     <ArrowUpRight size={15} />
                 </a>

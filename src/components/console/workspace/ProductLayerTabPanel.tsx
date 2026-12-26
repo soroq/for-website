@@ -62,7 +62,10 @@ export function ProductLayerTabPanel({
         <section className="workspace-page">
             <div className="flex flex-wrap items-center justify-between gap-3">
                 <h1>{page.title}</h1>
-                <a className="site-link focus-ring" href={siteLinks.guide(page.guide)}>
+                <a
+                    className="site-link focus-ring"
+                    href={siteLinks.guide(page.guide)}
+                >
                     {page.link}
                     <ArrowUpRight />
                 </a>

@@ -7,7 +7,10 @@ import { ArrowRight, CirclePlay } from "lucide-react";
 
 export function Hero() {
     return (
-        <section className="intro" aria-label="Flutter updates">
+        <section
+            className="intro"
+            aria-label="Flutter updates"
+        >
             <div className="frame">
                 <div className="pitch">
                     <h1>
@@ -20,11 +23,21 @@ export function Hero() {
                         store release.
                     </p>
                     <div className="actions">
-                        <a className="action primary" href="#start">
+                        <a
+                            className="action primary"
+                            href="#start"
+                        >
                             Get started <ArrowRight size={18} />
                         </a>
-                        <a className="action try" href="#how">
-                            <CirclePlay size={19} strokeWidth={1.65} /> Try the demo
+                        <a
+                            className="action try"
+                            href="#how"
+                        >
+                            <CirclePlay
+                                size={19}
+                                strokeWidth={1.65}
+                            />{" "}
+                            Try the demo
                         </a>
                     </div>
                     <div className="platforms">

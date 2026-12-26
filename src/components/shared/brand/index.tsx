@@ -7,12 +7,19 @@ export function Brand({ area }: { area?: Area }) {
 
     return (
         <div className="product-brand">
-            <a href={siteLinks.home} className="focus-ring" aria-label="Soroq home">
+            <a
+                href={siteLinks.home}
+                className="focus-ring"
+                aria-label="Soroq home"
+            >
                 <Wordmark />
             </a>
             {area &&
                 (href ? (
-                    <a className="focus-ring" href={href}>
+                    <a
+                        className="focus-ring"
+                        href={href}
+                    >
                         {area}
                     </a>
                 ) : (

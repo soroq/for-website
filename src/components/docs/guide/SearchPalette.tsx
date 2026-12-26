@@ -29,7 +29,10 @@ export function SearchPalette({ onClose }: { onClose: () => void }) {
     }
 
     return (
-        <Overlay title="Search documentation" onDismiss={onClose}>
+        <Overlay
+            title="Search documentation"
+            onDismiss={onClose}
+        >
             <div className="flex items-center gap-3 border-b border-border px-4">
                 <Search className="size-4 text-muted-foreground" />
                 <input
@@ -99,7 +102,10 @@ export function SearchPalette({ onClose }: { onClose: () => void }) {
                 ))}
             </ul>
             {!hits.length && (
-                <p role="status" className="px-5 py-4 text-sm text-muted-foreground">
+                <p
+                    role="status"
+                    className="px-5 py-4 text-sm text-muted-foreground"
+                >
                     {searchStatus()}
                 </p>
             )}

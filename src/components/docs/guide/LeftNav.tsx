@@ -6,7 +6,10 @@ export function LeftNav({ activeSlug }: { activeSlug: string }) {
     const groups = navModel();
 
     return (
-        <nav aria-label="Docs" className="space-y-6 text-sm">
+        <nav
+            aria-label="Docs"
+            className="space-y-6 text-sm"
+        >
             <a
                 href={siteLinks.docs}
 

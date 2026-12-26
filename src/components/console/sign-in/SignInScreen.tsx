@@ -32,12 +32,25 @@ export function SignInScreen({ auth }: { auth: OperatorAuth }) {
                         message="Sign-in is unavailable in this local preview."
                     />
                 )}
-                {auth.configProblem && <StateNotice tone="error" message={auth.configProblem} />}
-                {auth.authError && <StateNotice tone="error" message={auth.authError} />}
+                {auth.configProblem && (
+                    <StateNotice
+                        tone="error"
+                        message={auth.configProblem}
+                    />
+                )}
+                {auth.authError && (
+                    <StateNotice
+                        tone="error"
+                        message={auth.authError}
+                    />
+                )}
             </div>
             <p className="entry-help">
                 Using the CLI?{" "}
-                <a href={siteLinks.guide("authentication")} className="focus-ring">
+                <a
+                    href={siteLinks.guide("authentication")}
+                    className="focus-ring"
+                >
                     Read the sign-in guide
                 </a>
             </p>

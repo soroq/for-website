@@ -12,7 +12,11 @@ export function PatchDetails({ row, onClose, onOpenRollback }: PatchDetailsProps
 
     return (
         <div className="grid min-w-0 grid-cols-[minmax(0,1fr)] gap-4">
-            <PatchHeading row={row} h={h} onClose={onClose} />
+            <PatchHeading
+                row={row}
+                h={h}
+                onClose={onClose}
+            />
 
             <dl className="grid grid-cols-3 gap-3 rounded-md bg-muted p-3">
                 <div>
@@ -83,7 +87,10 @@ export function PatchDetails({ row, onClose, onOpenRollback }: PatchDetailsProps
                     >
                         {row.patchId}
                     </code>
-                    <CopyButton value={row.patchId} label="Copy patch id" />
+                    <CopyButton
+                        value={row.patchId}
+                        label="Copy patch id"
+                    />
                 </div>
             </div>
 

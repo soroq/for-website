@@ -17,7 +17,10 @@ export function RollbackAction({ rollbackCommand, onOpenRollback, row }: Rollbac
                 >
                     {rollbackCommand}
                 </code>
-                <CopyButton value={rollbackCommand} label="Copy rollback command" />
+                <CopyButton
+                    value={rollbackCommand}
+                    label="Copy rollback command"
+                />
             </div>
             <Button
                 type="button"

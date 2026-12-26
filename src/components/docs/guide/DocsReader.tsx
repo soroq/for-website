@@ -77,10 +77,16 @@ export function DocsReader({ navigation, lockPlatform, toc, children }: DocsRead
     return (
         <PlatformContext.Provider value={{ platform, setPlatform, locked: !!lockPlatform }}>
             <div className="manual min-h-screen bg-background text-foreground">
-                <a className="skip-doc" href="#article">
+                <a
+                    className="skip-doc"
+                    href="#article"
+                >
                     Skip to content
                 </a>
-                <DocsHeader setDrawer={setDrawer} setSearch={setSearch} />
+                <DocsHeader
+                    setDrawer={setDrawer}
+                    setSearch={setSearch}
+                />
 
                 <ReadingPane
                     navigation={navigation}
@@ -92,9 +98,16 @@ export function DocsReader({ navigation, lockPlatform, toc, children }: DocsRead
                 </ReadingPane>
 
                 {drawer && (
-                    <Overlay drawer title="Documentation" onDismiss={() => setDrawer(false)}>
+                    <Overlay
+                        drawer
+                        title="Documentation"
+                        onDismiss={() => setDrawer(false)}
+                    >
                         {navigation}
-                        <a href={siteLinks.console} className="site-link focus-ring mt-5 px-3">
+                        <a
+                            href={siteLinks.console}
+                            className="site-link focus-ring mt-5 px-3"
+                        >
                             Console <ArrowUpRight />
                         </a>
                     </Overlay>

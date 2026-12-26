@@ -25,7 +25,13 @@ export function CliLogin() {
     function renderSignIn() {
         if (phase === "loading")
             return <p className="mt-6 text-sm text-muted-foreground">Loading sign-in…</p>;
-        if (!user) return <SignInPrompt params={params} handleSignIn={handleSignIn} />;
+        if (!user)
+            return (
+                <SignInPrompt
+                    params={params}
+                    handleSignIn={handleSignIn}
+                />
+            );
 
         return (
             <Approval
@@ -87,7 +93,10 @@ export function CliLogin() {
             )}
             <p className="entry-help">
                 Need help?{" "}
-                <a className="focus-ring" href={siteLinks.guide("authentication")}>
+                <a
+                    className="focus-ring"
+                    href={siteLinks.guide("authentication")}
+                >
                     Read the sign-in guide
                 </a>
             </p>

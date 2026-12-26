@@ -39,7 +39,10 @@ export function Header() {
 
     return (
         <header className="mast">
-            <a className="skip" href="#main">
+            <a
+                className="skip"
+                href="#main"
+            >
                 Skip to content
             </a>
             <nav
@@ -55,7 +58,11 @@ export function Header() {
                     if (!event.currentTarget.contains(event.relatedTarget)) setOpen(false);
                 }}
             >
-                <Link prefetch={false} href="/" className="wordmark">
+                <Link
+                    prefetch={false}
+                    href="/"
+                    className="wordmark"
+                >
                     <Wordmark />
                 </Link>
                 <button
@@ -69,7 +76,10 @@ export function Header() {
                 >
                     {open ? <X /> : <Menu />}
                 </button>
-                <div id="navigation" className={open ? "links expanded" : "links"}>
+                <div
+                    id="navigation"
+                    className={open ? "links expanded" : "links"}
+                >
                     {links.map(([label, href]) => (
                         <a
                             key={label}
@@ -84,7 +94,10 @@ export function Header() {
                 </div>
                 <div className="account">
                     <ThemeToggle />
-                    <a className="action compact" href={siteLinks.console}>
+                    <a
+                        className="action compact"
+                        href={siteLinks.console}
+                    >
                         Sign in <ArrowUpRight size={16} />
                     </a>
                 </div>

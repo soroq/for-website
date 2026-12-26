@@ -11,11 +11,18 @@ export function ReadingPane({ navigation, children, toc, activeAnchor }: Reading
             </aside>
 
             <div className="flex min-w-0 flex-1 gap-8">
-                <main id="article" tabIndex={-1} className="min-w-0 flex-1 pb-14 pt-8 lg:pt-10">
+                <main
+                    id="article"
+                    tabIndex={-1}
+                    className="min-w-0 flex-1 pb-14 pt-8 lg:pt-10"
+                >
                     {children}
                 </main>
                 {toc && toc.length > 0 ? (
-                    <aside aria-label="On this page" className="guide-rail hidden w-52 xl:block">
+                    <aside
+                        aria-label="On this page"
+                        className="guide-rail hidden w-52 xl:block"
+                    >
                         <p className="text-xs font-medium text-muted-foreground">On this page</p>
                         <ul className="mt-3 space-y-1 border-l border-primary/10 text-sm">
                             {toc.map((item) => (

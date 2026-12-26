@@ -10,11 +10,17 @@ export default function NotFound() {
             <p className="lead">
                 This link may be out of date. Try searching the docs or return to the homepage.
             </p>
-            <a href={siteLinks.docs} className="ink-button focus-ring mt-7">
+            <a
+                href={siteLinks.docs}
+                className="ink-button focus-ring mt-7"
+            >
                 Browse the docs <ArrowRight size={17} />
             </a>
             <p className="entry-help">
-                <a className="focus-ring" href={siteLinks.home}>
+                <a
+                    className="focus-ring"
+                    href={siteLinks.home}
+                >
                     Back to Soroq
                 </a>
             </p>

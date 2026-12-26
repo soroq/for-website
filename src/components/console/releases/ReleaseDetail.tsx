@@ -70,8 +70,14 @@ export function ReleaseDetail({
                                     : undefined
                             }
                         />
-                        <Fact label="Opened today" value={formatCount(installs.active24h)} />
-                        <Fact label="Opened this week" value={formatCount(installs.active7d)} />
+                        <Fact
+                            label="Opened today"
+                            value={formatCount(installs.active24h)}
+                        />
+                        <Fact
+                            label="Opened this week"
+                            value={formatCount(installs.active7d)}
+                        />
                     </dl>
                 ) : (
                     <p className="text-sm text-muted-foreground">
@@ -88,7 +94,10 @@ export function ReleaseDetail({
                 />
                 <div className="mt-3 grid gap-3 lg:grid-cols-2">
                     {version.releases.map((release) => (
-                        <RegistrationCard key={release.id} release={release} />
+                        <RegistrationCard
+                            key={release.id}
+                            release={release}
+                        />
                     ))}
                 </div>
             </section>
@@ -100,7 +109,11 @@ export function ReleaseDetail({
                 />
                 <div className="mt-3">
                     {rows.length ? (
-                        <PatchesTable rows={rows} onInspect={onInspect} onRollback={onRollback} />
+                        <PatchesTable
+                            rows={rows}
+                            onInspect={onInspect}
+                            onRollback={onRollback}
+                        />
                     ) : (
                         <EmptyCard title="No patches on this build yet" />
                     )}

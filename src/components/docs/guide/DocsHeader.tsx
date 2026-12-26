@@ -31,7 +31,10 @@ export function DocsHeader({ setDrawer, setSearch }: DocsHeaderProps) {
                 <div className="docs-tools">
                     <SearchButton onOpen={() => setSearch(true)} />
                     <ThemeToggle />
-                    <a href={siteLinks.console} className="site-link focus-ring">
+                    <a
+                        href={siteLinks.console}
+                        className="site-link focus-ring"
+                    >
                         Console <ArrowUpRight />
                     </a>
                 </div>

@@ -19,7 +19,10 @@ export function PatchPicker({ patchId, onChoose, choices, chosen }: PatchPickerP
                     </option>
                 ) : null}
                 {choices.map((c) => (
-                    <option key={c.patch.id} value={c.patch.id}>
+                    <option
+                        key={c.patch.id}
+                        value={c.patch.id}
+                    >
                         #{c.patch.number} on {c.version} · {platformName(c.platform, c.platformRaw)}
                         {c.health === "failing" && c.delivery
                             ? ` · failing on ${formatCount(c.delivery.failedDevices)}`

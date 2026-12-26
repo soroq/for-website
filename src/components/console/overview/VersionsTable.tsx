@@ -41,9 +41,15 @@ export function VersionsTable({
             <div className="mt-3">
                 {versions.length ? (
                     <>
-                        <MobileVersions versions={versions} onOpenVersion={onOpenVersion} />
+                        <MobileVersions
+                            versions={versions}
+                            onOpenVersion={onOpenVersion}
+                        />
                         <div className="hidden sm:block">
-                            <TableShell label="App versions" minWidth={760}>
+                            <TableShell
+                                label="App versions"
+                                minWidth={760}
+                            >
                                 <thead className="border-b border-border">
                                     <tr>
                                         <Th>Version</Th>

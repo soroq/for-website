@@ -54,11 +54,20 @@ export function PatchesTable({
     );
 
     const compact = (
-        <MobilePatches rows={rows} showVersion={showVersion} status={status} actions={actions} />
+        <MobilePatches
+            rows={rows}
+            showVersion={showVersion}
+            status={status}
+            actions={actions}
+        />
     );
 
     return (
-        <TableShell label="Patches" compact={compact} minWidth={860}>
+        <TableShell
+            label="Patches"
+            compact={compact}
+            minWidth={860}
+        >
             <thead className="border-b border-border">
                 <tr>
                     <Th>Patch</Th>

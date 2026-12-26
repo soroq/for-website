@@ -30,10 +30,18 @@ export function DocsHome() {
                     <StackPrint decorative />
                 </section>
                 <div className="platform-guides">
-                    <Link prefetch={false} href="/android-quickstart" className="focus-ring">
+                    <Link
+                        prefetch={false}
+                        href="/android-quickstart"
+                        className="focus-ring"
+                    >
                         <AndroidLogo className="size-6" /> Android guide <ArrowRight size={17} />
                     </Link>
-                    <Link prefetch={false} href="/ios-quickstart" className="focus-ring">
+                    <Link
+                        prefetch={false}
+                        href="/ios-quickstart"
+                        className="focus-ring"
+                    >
                         <AppleLogo className="size-5" /> iOS guide <ArrowRight size={17} />
                     </Link>
                 </div>
@@ -42,19 +50,28 @@ export function DocsHome() {
                     <p>For macOS and Linux. You can set up your project before you sign in.</p>
                     <CommandBlock code={installCommand} />
                     <p className="docs-version">
-                        <Link prefetch={false} href="/product-status">
+                        <Link
+                            prefetch={false}
+                            href="/product-status"
+                        >
                             CLI {PRODUCT.cliVersion} · Flutter {PRODUCT.flutterVersion}
                         </Link>
                         <a href={PRODUCT.installScriptUrl}>Inspect the installer</a>
                     </p>
                 </section>
                 {navModel().map((group) => (
-                    <section className="guide-list" key={group.group}>
+                    <section
+                        className="guide-list"
+                        key={group.group}
+                    >
                         <h2>{group.group}</h2>
                         <ul>
                             {group.pages.map((p) => (
                                 <li key={p.slug}>
-                                    <a href={"/" + p.slug} className="focus-ring">
+                                    <a
+                                        href={"/" + p.slug}
+                                        className="focus-ring"
+                                    >
                                         <span>{p.title}</span>
                                         <span>{p.summary}</span>
                                         <ArrowRight size={16} />

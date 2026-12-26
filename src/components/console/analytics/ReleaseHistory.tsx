@@ -15,7 +15,10 @@ export function ReleaseHistory({
                 <h2 className="text-base font-semibold">Patch timeline</h2>
                 <ul className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted-foreground">
                     {(Object.keys(HEALTH) as Health[]).map((h) => (
-                        <li key={h} className="flex items-center gap-1.5">
+                        <li
+                            key={h}
+                            className="flex items-center gap-1.5"
+                        >
                             <span className={`size-2.5 rounded-sm border ${HEALTH[h].block}`} />
                             {HEALTH[h].label}{" "}
                             <span className="tabular-nums text-muted-foreground">{counts[h]}</span>

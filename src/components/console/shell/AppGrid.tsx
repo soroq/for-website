@@ -40,7 +40,12 @@ export function AppGrid({ shown, digests, onSelectApp }: AppGridProps) {
                             </div>
                             <ArrowUpRight className="size-4 shrink-0 text-muted-foreground transition group-hover:text-foreground" />
                         </div>
-                        {d.patches ? <DeliveryPulse rows={d.pulse} size="sm" /> : null}
+                        {d.patches ? (
+                            <DeliveryPulse
+                                rows={d.pulse}
+                                size="sm"
+                            />
+                        ) : null}
                         <div className="flex min-w-0 flex-wrap items-center justify-between gap-x-4 gap-y-2">
                             <p
                                 className={`flex min-w-0 items-center gap-2 text-sm font-medium ${APP_HEALTH_TEXT[d.health]}`}

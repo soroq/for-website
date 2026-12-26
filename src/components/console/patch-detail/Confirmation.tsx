@@ -34,7 +34,10 @@ export function Confirmation({
                 </p>
             ) : null}
             {rollbackState.error ? (
-                <StateNotice tone="error" message={`Rollback failed: ${rollbackState.error}`} />
+                <StateNotice
+                    tone="error"
+                    message={`Rollback failed: ${rollbackState.error}`}
+                />
             ) : null}
             <div>
                 <Button

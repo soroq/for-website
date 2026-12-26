@@ -57,7 +57,10 @@ export function AppsHome({
                     </p>
                     <CommandBlock code={"soroq init\nsoroq doctor"} />
                     <p>Follow the guide to sign in and register your first release.</p>
-                    <a className="ink-button focus-ring" href={siteLinks.guide("getting-started")}>
+                    <a
+                        className="ink-button focus-ring"
+                        href={siteLinks.guide("getting-started")}
+                    >
                         Open setup guide <ArrowRight size={17} />
                     </a>
                 </section>
@@ -65,7 +68,10 @@ export function AppsHome({
         if (query && !shown.length)
             return (
                 <div className="flex flex-wrap items-center gap-3 border-y border-border py-6 text-sm">
-                    <span role="status" className="text-muted-foreground">
+                    <span
+                        role="status"
+                        className="text-muted-foreground"
+                    >
                         No apps match this search.
                     </span>
                     <button
@@ -78,7 +84,13 @@ export function AppsHome({
                 </div>
             );
         if (shown.length)
-            return <AppGrid shown={shown} digests={digests} onSelectApp={onSelectApp} />;
+            return (
+                <AppGrid
+                    shown={shown}
+                    digests={digests}
+                    onSelectApp={onSelectApp}
+                />
+            );
 
         return null;
     }

@@ -65,7 +65,10 @@ export function Adoption({ versions }: { versions: VersionRow[] }) {
             </div>
             <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-1.5 text-xs text-secondary-foreground">
                 {segments.map((s) => (
-                    <li key={s.key} className="flex items-center gap-1.5">
+                    <li
+                        key={s.key}
+                        className="flex items-center gap-1.5"
+                    >
                         <span className={`size-2 rounded-full ${s.tone}`} />
                         {s.label}
                         <span className="tabular-nums text-muted-foreground">

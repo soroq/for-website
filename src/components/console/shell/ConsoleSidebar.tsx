@@ -51,7 +51,10 @@ export function ConsoleSidebar({
     });
 
     const navigation = (
-        <nav className="workspace-links" aria-label="Console">
+        <nav
+            className="workspace-links"
+            aria-label="Console"
+        >
             <Navigation
                 selectTab={selectTab}
                 homeActive={homeActive}
@@ -93,7 +96,11 @@ export function ConsoleSidebar({
             </div>
             <div className="hidden min-h-0 flex-1 flex-col lg:flex">{navigation}</div>
             {menuOpen && (
-                <Overlay drawer title="Console" onDismiss={() => setMenuOpen(false)}>
+                <Overlay
+                    drawer
+                    title="Console"
+                    onDismiss={() => setMenuOpen(false)}
+                >
                     {navigation}
                 </Overlay>
             )}

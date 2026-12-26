@@ -20,7 +20,10 @@ export function PatchTableRow({
     actions,
 }: PatchTableRowProps) {
     return (
-        <tr key={patch.id} className="hover:bg-muted">
+        <tr
+            key={patch.id}
+            className="hover:bg-muted"
+        >
             <td className="px-4 py-3">
                 <button
                     type="button"

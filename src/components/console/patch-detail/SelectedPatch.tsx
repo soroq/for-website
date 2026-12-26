@@ -19,7 +19,10 @@ export function SelectedPatch({ chosen }: SelectedPatchProps) {
                         : "No reports",
                 ],
             ].map(([label, value]) => (
-                <div key={label} className="bg-card px-3 py-2">
+                <div
+                    key={label}
+                    className="bg-card px-3 py-2"
+                >
                     <dt className="text-xs text-muted-foreground">{label}</dt>
                     <dd className="mt-0.5 text-sm font-semibold">{value}</dd>
                 </div>

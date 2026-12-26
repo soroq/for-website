@@ -51,7 +51,10 @@ export function PatchHealthPanel({
                         <p className="text-sm font-semibold">Why devices failed</p>
                         <ul className="mt-2 grid gap-2">
                             {delivery.failureClasses.map((c) => (
-                                <li key={c.label} className="text-sm">
+                                <li
+                                    key={c.label}
+                                    className="text-sm"
+                                >
                                     <span className="font-medium">{c.title}</span>
                                     <span className="text-muted-foreground">
                                         {" "}
@@ -71,7 +74,10 @@ export function PatchHealthPanel({
                 <h2 className="text-base font-semibold">Identity</h2>
                 <dl className="mt-3 grid gap-px overflow-hidden rounded-lg border border-border bg-border sm:grid-cols-2 lg:grid-cols-3">
                     {identity.map((row) => (
-                        <div key={row.label} className="min-w-0 bg-card px-4 py-3">
+                        <div
+                            key={row.label}
+                            className="min-w-0 bg-card px-4 py-3"
+                        >
                             <dt className="text-xs text-muted-foreground">{row.label}</dt>
                             <dd
                                 className="mt-0.5 truncate font-mono text-xs text-foreground"

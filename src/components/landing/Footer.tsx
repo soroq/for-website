@@ -7,7 +7,11 @@ export function Footer() {
     return (
         <footer>
             <div className="frame">
-                <Link prefetch={false} className="wordmark" href="/">
+                <Link
+                    prefetch={false}
+                    className="wordmark"
+                    href="/"
+                >
                     <Wordmark />
                 </Link>
                 <nav aria-label="Footer">
