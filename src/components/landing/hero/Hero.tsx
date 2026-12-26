@@ -19,8 +19,8 @@ export function Hero() {
                         over the air.
                     </h1>
                     <p>
-                        Send signed Dart updates to iOS and Android without waiting for another
-                        store release.
+                        Soroq helps Flutter developers send signed bug fixes to their iOS and
+                        Android apps, track each rollout and roll back a patch if it fails.
                     </p>
                     <div className="actions">
                         <a

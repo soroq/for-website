@@ -24,6 +24,13 @@ describe("the public landing page", () => {
         expect(links).toContain("https://soroq.dev/privacy");
     });
 
+    it("explains the product and Google sign-in outside collapsed questions", () => {
+        const visible = html.replace(/<details[\s\S]*?<\/details>/g, "");
+        expect(visible).toContain("Soroq helps Flutter developers");
+        expect(visible).toContain("Sign in with Google to manage your releases");
+        expect(visible).toContain("Firebase Authentication");
+    });
+
     it("points to published guides and existing evidence sections", () => {
         for (const href of links.filter((href) => href.startsWith(PRODUCT.docsUrl))) {
             const [slug, anchor] = href.slice(PRODUCT.docsUrl.length).split("#");

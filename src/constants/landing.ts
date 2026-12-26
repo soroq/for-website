@@ -30,4 +30,9 @@ export const FAQ = [
         q: "Do I need an account to try Soroq?",
         a: "You can run the demo, install the CLI, initialize a project and run soroq doctor without signing in. Publishing patches and reading device reports require a Google account enabled for Soroq.",
     },
+    {
+        q: "What does Soroq access through Google?",
+        a: "Soroq uses Google Sign-In for developer authentication. Firebase receives your account ID, verified email and basic profile. Soroq uses your identity to authorize releases and show who published each patch. We don’t request access to your photos, files or messages. We don’t use Google APIs to generate or edit images.",
+        link: { label: "Read the Privacy Policy", href: siteLinks.privacy },
+    },
 ];

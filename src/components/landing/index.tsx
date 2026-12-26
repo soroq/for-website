@@ -51,8 +51,13 @@ export default function LandingPage() {
                         <div>
                             <h2>Get started</h2>
                             <p className="explain">
-                                Install the CLI and check your project locally. Your existing
-                                Flutter SDK stays in place.
+                                Install the Soroq CLI to build and sign a patch locally. Use the
+                                console to see which devices installed it and how the app launched.
+                            </p>
+                            <p className="explain">
+                                Sign in with Google to manage your releases. Soroq uses Firebase
+                                Authentication to verify your email and check which projects you can
+                                access in the console and CLI.
                             </p>
                             <ul className="requirements">
                                 <li>
