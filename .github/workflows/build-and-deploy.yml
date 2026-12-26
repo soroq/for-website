@@ -3,7 +3,7 @@ name: Build, Push and Deploy Soroq Web (Soroq VM)
 on:
     push:
         branches:
-            - v2
+            - main
     workflow_dispatch:
 
 permissions:
