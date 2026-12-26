@@ -3,7 +3,7 @@ import { Button } from "@/components/ui/button";
 import { PAGE, selectClass } from "@/constants/console/patches";
 import { type Status } from "@/types/console/patches";
 import type { PatchFiltersProps } from "@/types/console/patches/PatchFilters";
-import type { VersionFilterProps } from "@/types/console/patches/VersionFilter";
+import type { LabelFilterProps } from "@/types/console/patches/LabelFilter";
 
 export function PatchFilters({
     version,
@@ -25,11 +25,12 @@ export function PatchFilters({
 }: PatchFiltersProps) {
     return (
         <div className="flex flex-wrap items-end gap-3">
-            <VersionFilter
-                version={version}
-                setVersion={setFilter(setVersion)}
-                versionLabels={versionLabels}
-            />{" "}
+            <LabelFilter
+                label="Version"
+                value={version}
+                onChange={setFilter(setVersion)}
+                options={versionLabels}
+            />
             {platforms.length > 1 ? (
                 <label className="grid gap-1 text-xs text-muted-foreground">
                     Platform
@@ -64,24 +65,12 @@ export function PatchFilters({
                 </select>
             </label>
             {channels.length > 1 ? (
-                <label className="grid gap-1 text-xs text-muted-foreground">
-                    Channel
-                    <select
-                        value={channel}
-                        onChange={(e) => setFilter(setChannel)(e.target.value)}
-                        className={selectClass}
-                    >
-                        <option value="">All channels</option>
-                        {channels.map((c) => (
-                            <option
-                                key={c}
-                                value={c}
-                            >
-                                {c}
-                            </option>
-                        ))}
-                    </select>
-                </label>
+                <LabelFilter
+                    label="Channel"
+                    value={channel}
+                    onChange={setFilter(setChannel)}
+                    options={channels}
+                />
             ) : null}
             {filtered ? (
                 <Button
@@ -107,17 +96,17 @@ export function PatchFilters({
     );
 }
 
-function VersionFilter({ version, setVersion, versionLabels }: VersionFilterProps) {
+function LabelFilter({ label, value, onChange, options }: LabelFilterProps) {
     return (
         <label className="grid gap-1 text-xs text-muted-foreground">
-            Version
+            {label}
             <select
-                value={version}
-                onChange={(e) => setVersion(e.target.value)}
+                value={value}
+                onChange={(e) => onChange(e.target.value)}
                 className={selectClass}
             >
-                <option value="">All versions</option>
-                {versionLabels.map((v) => (
+                <option value="">All {label.toLowerCase()}s</option>
+                {options.map((v) => (
                     <option
                         key={v}
                         value={v}

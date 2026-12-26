@@ -15,7 +15,6 @@ export function ReleaseDetail({
     onInspect,
     onRollback,
 }: ReleaseDetailProps) {
-    const installs = version.installs;
     const releaseIds = new Set(version.releases.map((r) => r.id));
     const rows = patchRows.filter((r) => releaseIds.has(r.patch.releaseId));
 
@@ -46,46 +45,7 @@ export function ReleaseDetail({
                 </div>
             </div>
 
-            <section className="rounded-lg border border-border bg-card p-5">
-                {installs ? (
-                    <dl className="grid grid-cols-2 gap-x-6 gap-y-3 sm:grid-cols-3 lg:grid-cols-5">
-                        {installs.split ? (
-                            <>
-                                <Fact
-                                    label="Android phones"
-                                    value={formatCount(installs.android?.devices ?? 0)}
-                                />
-                                <Fact
-                                    label="iPhones"
-                                    value={formatCount(installs.ios?.devices ?? 0)}
-                                />
-                            </>
-                        ) : null}
-                        <Fact
-                            label="Phones"
-                            value={formatCount(installs.total)}
-                            sub={
-                                installs.unattributed
-                                    ? `incl. ${formatCount(installs.unattributed)} not yet attributed`
-                                    : undefined
-                            }
-                        />
-                        <Fact
-                            label="Opened today"
-                            value={formatCount(installs.active24h)}
-                        />
-                        <Fact
-                            label="Opened this week"
-                            value={formatCount(installs.active7d)}
-                        />
-                    </dl>
-                ) : (
-                    <p className="text-sm text-muted-foreground">
-                        No phone has checked in on this build yet. Phones appear the first time it
-                        is opened.
-                    </p>
-                )}
-            </section>
+            <InstallSummary version={version} />
 
             <section>
                 <SectionHeader
@@ -120,5 +80,52 @@ export function ReleaseDetail({
                 </div>
             </section>
         </div>
+    );
+}
+
+function InstallSummary({ version }: Pick<ReleaseDetailProps, "version">) {
+    const { installs } = version;
+
+    return (
+        <section className="rounded-lg border border-border bg-card p-5">
+            {installs ? (
+                <dl className="grid grid-cols-2 gap-x-6 gap-y-3 sm:grid-cols-3 lg:grid-cols-5">
+                    {installs.split ? (
+                        <>
+                            <Fact
+                                label="Android phones"
+                                value={formatCount(installs.android?.devices ?? 0)}
+                            />
+                            <Fact
+                                label="iPhones"
+                                value={formatCount(installs.ios?.devices ?? 0)}
+                            />
+                        </>
+                    ) : null}
+                    <Fact
+                        label="Phones"
+                        value={formatCount(installs.total)}
+                        sub={
+                            installs.unattributed
+                                ? `incl. ${formatCount(installs.unattributed)} not yet attributed`
+                                : undefined
+                        }
+                    />
+                    <Fact
+                        label="Opened today"
+                        value={formatCount(installs.active24h)}
+                    />
+                    <Fact
+                        label="Opened this week"
+                        value={formatCount(installs.active7d)}
+                    />
+                </dl>
+            ) : (
+                <p className="text-sm text-muted-foreground">
+                    No phone has checked in on this build yet. Phones appear the first time it is
+                    opened.
+                </p>
+            )}
+        </section>
     );
 }

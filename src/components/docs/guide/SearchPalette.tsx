@@ -20,14 +20,6 @@ export function SearchPalette({ onClose }: { onClose: () => void }) {
         window.location.assign(new URL(`/${hit.slug}#${hit.anchor}`, window.location.origin).href);
     }
 
-    function searchStatus() {
-        if (failed) return "Search is unavailable. Reopen search to try again.";
-        if (!index) return "Loading guides…";
-        if (q.trim()) return "No results. Try a command or a platform name.";
-
-        return "Search for a command, platform, or topic.";
-    }
-
     return (
         <Overlay
             title="Search documentation"
@@ -106,9 +98,17 @@ export function SearchPalette({ onClose }: { onClose: () => void }) {
                     role="status"
                     className="px-5 py-4 text-sm text-muted-foreground"
                 >
-                    {searchStatus()}
+                    {searchStatus(failed, !!index, q)}
                 </p>
             )}
         </Overlay>
     );
+}
+
+function searchStatus(failed: boolean, ready: boolean, query: string) {
+    if (failed) return "Search is unavailable. Reopen search to try again.";
+    if (!ready) return "Loading guides…";
+    if (query.trim()) return "No results. Try a command or a platform name.";
+
+    return "Search for a command, platform, or topic.";
 }

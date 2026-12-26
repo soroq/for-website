@@ -36,17 +36,7 @@ export function AppsHome({
     const failingApps = apps.filter((app) => digests.get(app.id)?.health === "failing").length;
 
     function renderApps() {
-        if (loading && !apps.length)
-            return (
-                <div className="grid gap-3 md:grid-cols-2">
-                    {[0, 1].map((i) => (
-                        <div
-                            key={i}
-                            className="h-[196px] animate-pulse rounded-lg border border-border bg-card"
-                        />
-                    ))}
-                </div>
-            );
+        if (loading && !apps.length) return <LoadingApps />;
         if (!apps.length)
             return (
                 <section className="workspace-start">
@@ -116,6 +106,19 @@ export function AppsHome({
                     onSelectApp={onSelectApp}
                 />
             ) : null}
+        </div>
+    );
+}
+
+function LoadingApps() {
+    return (
+        <div className="grid gap-3 md:grid-cols-2">
+            {[0, 1].map((i) => (
+                <div
+                    key={i}
+                    className="h-[196px] animate-pulse rounded-lg border border-border bg-card"
+                />
+            ))}
         </div>
     );
 }
